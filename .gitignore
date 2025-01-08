@@ -1,0 +1,22 @@
+# Ignore Python bytecode files
+*.pyc
+*.pyo
+__pycache__
+
+# Ignore virtual environment directory (common name for venv)
+venv/
+flask_env/
+
+# Ignore environment configuration files (e.g., config.py with sensitive info)
+config.py
+
+# Ignore logs and other sensitive files
+*.log
+*.env
+*.db
+
+# Ignore IDE/editor specific files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
