@@ -1,0 +1,36 @@
+user scenario's
+
+scenario: je wilt een game spelen met je vrienden
+1) speel een game
+	Remarks
+	- 
+
+scenario: je wilt tijdens het spelen stoppen omdat je weg moet
+2) Stop een game
+	Remarks
+	-
+
+scenario: je wil na het spelen van een game nog eens spelen om je score te verhogen
+3) herstart een game
+	Remarks
+	-
+
+scenario: je wilt weten hoe lang de game al bezig is
+4) hoelang is de game al bezig?
+	Remarks
+	-
+
+scenario: je wilt weten hoeveel punten je reeds hebt gescoort
+5) Hoeveel punten heb je reeds gescoord?
+	Remarks
+	-
+
+Scenario: je wilt puzzel 2 oplossen
+6) hoe los je puzzle 2 op?
+	Remarks
+	-
+
+Scenario: je wilt puzzle 7 oplossen
+7) hoe los je puzzel 7 op?
+	Remarks
+	-
