@@ -4,6 +4,10 @@ scenario: je wilt een game spelen met je vrienden
 1) speel een game
 	Remarks
 	- 
+scenario: de verbinding van een speler verbreekt
+3) prober terug verbinding te maken
+	Remarks
+	-
 
 scenario: je wilt tijdens het spelen stoppen omdat je weg moet
 2) Stop een game
