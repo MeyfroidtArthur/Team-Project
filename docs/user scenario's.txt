@@ -3,12 +3,13 @@ user scenario's
 scenario: je wilt een makkelijke game spelen met 3
 1) speel een game
 	Remarks
-	- 
+	-
 
 scenario: je wilt een moeilijke game spelen met 2
 1) speel een game
 	Remarks
 	-
+
 scenario: de verbinding van een speler verbreekt
 3) prober terug verbinding te maken
 	Remarks
@@ -39,7 +40,7 @@ Scenario: je wilt puzzel 2 oplossen
 	Remarks
 	-
 
-Scenario: je wilt puzzle 7 oplossen
+Scenario: je wilt puzzel 7 oplossen
 7) hoe los je puzzel 7 op?
 	Remarks
 	-
