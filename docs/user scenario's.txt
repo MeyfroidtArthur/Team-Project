@@ -2,45 +2,92 @@ user scenario's
 
 scenario: je wilt een makkelijke game spelen met 3
 1) speel een game
-	Remarks
-	-
-
+    Remarks:
+groep 1:
+Morse code wat groter zetten
+Dolhof onduidelijk
+afsluiten gelukt
+    groep 2:
+    morsecode mss beetj grooter zette
+    maak het misschien wat duidelijker
+    goed gezien van tijd (duideijk)
+    doolhof onduidelijk
+    gummy bearen mss moeilijker maken
+    voor deze
+    mss wa tips toeveogen als als iemand vast zit(nice to have)\
+    code is duidelijkerhersterten is duidelijker
+    Wat meer uitleg oiver de oefeningen
+    wat meer kleur(mss)
+    groep 3:
+    moorse code oplossen en spaties tussen zetten
+    fixn moeilijke versie van moorse code
+    fixn doolhof
+    punten check duidelijker
+    meer verhaal van escape game maken
+    meer gebruik van heartrate met logische dingen
+    doolhof tip  bij memorygame
+    instructies duidelijker
+    nummers versprijden
+    bij de gummeyberen was het niet duidelijk of er 1 of meerdere cijfers in een kader moesten ingeven worden.
+    visueler wat leuker maken en meer gebruik maken van de hartslag
+    groep 4:
+    bij instellen wisten niet iederen welke bandjes beschikbaar waren
+    slashes gebruiken per pletter 2 slashes pebruiken per 2 letters
+    begin pagina noterer dat ze mogen alles van blaadjes gebruiken maar het is niet noodzeklijk nodig
+    memorygame dachten ze dat ze de puzzel moesten gebruiken
+    tijdtest gelukt
+    onthoud de cijfer
+    docenten:
+    checklist nog wat beter nadekenen(tonene allen maar gene eie werken)
+    extra spaties bij moorse code game
+    reset leaderboard
+    leaderbord meer odygeven zodat je ziet hoeveelste plaats
 scenario: je wilt een moeilijke game spelen met 2
 1) speel een game
-	Remarks
-	-
+    Remarks
+
 
 scenario: de verbinding van een speler verbreekt
 3) prober terug verbinding te maken
-	Remarks
-	-
+    Remarks
+
 
 scenario: je wilt tijdens het spelen stoppen omdat je weg moet
 2) Stop een game
-	Remarks
-	-
+    Remarks
+    -
 
 scenario: je wil na het spelen van een game nog eens spelen om je score te verhogen
 3) herstart een game
-	Remarks
-	-
+    Remarks
+    groep1:
+    niet echt gelukt om herstaren
+    groep2:
+    gelukt mo te herstaren
 
 scenario: je wilt weten hoe lang de game al bezig is
 4) hoelang is de game al bezig?
-	Remarks
-	-
+    Remarks
+
 
 scenario: je wilt weten hoeveel punten je reeds hebt gescoort
 5) Hoeveel punten heb je reeds gescoord?
-	Remarks
-	-
+    Remarks
+    groep 1:
+niet wisten waar ze moesten kijken
+    groep 2:
+
 
 Scenario: je wilt puzzel 2 oplossen
 6) hoe los je puzzle 2 op?
-	Remarks
-	-
+    Remarks
+    -
 
 Scenario: je wilt puzzel 7 oplossen
 7) hoe los je puzzel 7 op?
+    Remarks
+    -
+
+8) morsecode:
 	Remarks
-	-
+	- morsecode verstoppen en er moet worden gelopen om de juiste code in te geven binnen de tijd
