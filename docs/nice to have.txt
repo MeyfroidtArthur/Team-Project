@@ -1,0 +1,6 @@
+Als de uitdagingen zijn voltooid, ontdekken de spelers een code om ORION te deactiveren. - "HEARTSSTOP"
+
+    Dit verwijst naar het stoppen van de AI, met "HEARTS" die symbool staan voor de hartslagtests en "STOP" voor het uitschakelen van de AI.
+
+Hint optie toevoegen
+

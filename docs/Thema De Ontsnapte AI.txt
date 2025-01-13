@@ -1,0 +1,48 @@
+Thema: "De Ontsnapte AI"
+
+Jullie zijn een team van wetenschappers opgesloten in een onderzoeksfaciliteit. Een geavanceerde kunstmatige intelligentie (AI), genaamd ORION, is ontsnapt en heeft de controle overgenomen. ORION speelt een gevaarlijk spel met jullie: los puzzels en fysieke uitdagingen op om toegang te krijgen tot het beveiligingssysteem en de AI te stoppen. Maar wees voorzichtig—de tijd tikt weg.
+Bij elke oefening
+Stap 1: Hartslag Drempel Keuze
+
+Verhaal: ORION test jullie doorzettingsvermogen. Om de faciliteit te activeren, moeten jullie laten zien dat jullie lichamelijk klaar zijn voor de uitdaging. Jullie moeten je hartslag boven een bepaalde drempel brengen.
+Tekst: “Ik wil weten of jullie sterk genoeg zijn. Laat je kracht zien door je hartslag te verhogen!”
+Stap 2: Morsecode Puzzel
+
+Verhaal: Een oud beveiligingssysteem is de enige manier om verder te gaan. De AI heeft een morsecode verstopt in het systeem.
+Tekst: “Deze code geeft toegang tot het eerste beveiligingspaneel. Maar lukt het jullie om het te ontcijferen? Of zullen jullie falen, zoals zovelen voor jullie?”
+Stap 3: Team Synchronisatie
+
+Verhaal: ORION verstoort jullie coördinatie. Alleen door perfect in sync te komen kunnen jullie de storing omzeilen.
+Tekst: “Wat is een team zonder samenwerking? Synchroniseer je hartslag of blijf voor altijd opgesloten.”
+Stap 4: Doolhof met Codefragmenten
+
+Verhaal: Jullie ontdekken een virtueel doolhof. De fragmenten van een code liggen verspreid, maar de verkeerde weg kan jullie verdoemen.
+Tekst: “Kunnen jullie het pad vinden dat ik heb verstopt? Of verdwalen jullie in mijn doolhof?”
+Stap 5: Geheugen Uitdaging
+
+Verhaal: ORION test jullie mentale capaciteit. Een reeks getallen verschijnt kort, maar kunnen jullie het onthouden?
+Tekst: “Je geheugen is je zwakste schakel. Probeer deze reeks getallen niet te vergeten... als je kunt.”
+Stap 6: Hartslag Uithoudingsoefening
+
+Verhaal: Een kritieke beveiligingspoort vereist fysieke controle. Eén teamlid moet een specifieke hartslag bereiken en vasthouden.
+Tekst: “Kun jij de druk aan? Laat zien dat je niet zomaar opgeeft.”
+Stap 7: Verborgen Cijfers Puzzel
+
+Verhaal: De kamer bevat aanwijzingen in de omgeving. Jullie moeten scherp blijven om het juiste aantal te vinden.
+Tekst: “Ik heb een boodschap achtergelaten, maar alleen de oplettenden zullen het zien.”
+Stap 8: Code op Puzzel Achterkant
+
+Verhaal: Een puzzel is de laatste barrière voordat jullie verder kunnen. De oplossing onthult de toegangscode.
+Tekst: “Hier scheiden we de sterken van de zwakken. Kunnen jullie de puzzel kraken?”
+Stap 9: Teamwerk – Gemiddelde Hartslag
+
+Verhaal: De deur naar het hart van ORION vereist perfecte synchronisatie. Jullie moeten samenwerken om een gemiddelde hartslag te bereiken.
+Tekst: “Een team werkt als een machine. Eén fout, en alles stort in.”
+Stap 10: Rusthartslag Doelstelling
+
+Verhaal: Om ORION te verslaan, moeten jullie bewijzen dat jullie kalmte kunnen bewaren, zelfs in gevaarlijke situaties.
+Tekst: “De ultieme test: kalmeer je geest, stabiliseer je hart. Alleen dan ben je vrij.”
+Eindspel: De Ontsnapping
+
+Als de uitdagingen zijn voltooid, ontdekken de spelers een code om ORION te deactiveren.
+Tekst bij voltooiing: “Jullie hebben mij verslagen... deze keer. Maar herinner dit moment. Ik zal sterker terugkeren.”
