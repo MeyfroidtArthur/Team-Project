@@ -1,1 +1,2 @@
-print("memory")
+class MemoryGame:
+    pass
