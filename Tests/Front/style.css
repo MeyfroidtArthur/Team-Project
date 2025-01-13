@@ -1,0 +1,34 @@
+main {
+    display: flex;
+    justify-content: center; /* Horizontaal centreren */
+    align-items: center; /* Verticaal centreren */
+    height: 100vh; /* Zorg ervoor dat de main-container de volledige hoogte van het scherm inneemt */
+}
+
+html{
+    font-family: "Roboto", serif;
+}
+.bol{
+    width: 200px;
+    height: 200px;
+    border: solid red 5px;
+    border-radius: 100%;
+    display: flex;
+    justify-content: center; /* Horizontaal centreren */
+    align-items: center; /* Verticaal centreren */
+}
+.normal{
+    border-color: #4F46E5;
+}
+.active{
+    border-color: green;
+}
+.bollen{display: flex;flex-wrap: wrap;}
+.StartGame{
+    width: 50vw;
+}
+
+.harslag-css{
+    font-weight: 900;
+    color: #4F46E5;
+}
