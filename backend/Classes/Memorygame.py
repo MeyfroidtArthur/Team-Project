@@ -1,2 +1,4 @@
 class MemoryGame:
-    pass
+    @staticmethod
+    def printtest():
+        print("test")
