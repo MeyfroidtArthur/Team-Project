@@ -1,20 +1,33 @@
-import bluetooth
+import asyncio
+from bleak import BleakClient
 
-def list_nearby_devices():
-    try:
-        # Scan for nearby devices (duration is the scanning time in seconds)
-        nearby_devices = bluetooth.discover_devices(duration=8)
-
-        if not nearby_devices:
-            print("No devices found.")
+async def read_heart_rate(address):
+    async with BleakClient(address) as client:
+        if await client.is_connected():
+            heart_rate = await client.read_gatt_char('CHARACTERISTIC_UUID')
+            return heart_rate
         else:
-            print("Nearby Bluetooth devices:")
-            for addr in nearby_devices:
-                print(f"Device Address: {addr}")
+            raise Exception(f"Failed to connect to {address}")
 
-    except bluetooth.BluetoothError as e:
-        print(f"Bluetooth error: {e}")
+async def main():
+    address1 = "A0:9E:1A:91:18:BC"
+    address2 = "A0:9E:1A:91:18:DB"
 
-# Call the function to display nearby devices
-list_nearby_devices()
+    try:
+        # Eerst de verbinding maken met apparaat 1
+        result1 = await read_heart_rate(address1)
+        print(f"Heart rate from device 1: {result1}")
+
+        # Voeg hier een kleine vertraging toe
+        await asyncio.sleep(0.5)  # bijvoorbeeld 0.5 seconde
+
+        # Daarna de verbinding maken met apparaat 2
+        result2 = await read_heart_rate(address2)
+        print(f"Heart rate from device 2: {result2}")
+
+    except Exception as e:
+        print(f"Error: {e}")
+
+if __name__ == "__main__":
+    asyncio.run(main())
 
