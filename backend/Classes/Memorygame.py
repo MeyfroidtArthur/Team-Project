@@ -1,4 +1,5 @@
+import random
+import time
+
 class MemoryGame:
-    @staticmethod
-    def printtest():
-        print("test")
+    pass
