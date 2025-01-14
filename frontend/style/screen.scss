@@ -307,6 +307,10 @@ input::placeholder {
  # OBJECTS
 /*---------------------------------------*/
 
+.c-reset {
+  margin-bottom: 0;
+}
+
 /*
     Objects: list reset
     ---
@@ -597,6 +601,10 @@ input::placeholder {
   display: flex;
   align-items: center;
   flex-direction: column;
+}
+
+.c-timer__clock{
+  margin: 1rem 0;
 }
 
 /*
