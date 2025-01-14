@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .game-container {
+            text-align: center;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        .btn {
+            padding: 10px 20px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+        .btn:hover {
+            background-color: #45a049;
+        }
+        input {
+            padding: 10px;
+            font-size: 16px;
+            margin: 10px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+        .message {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="game-container">
+        <h1>Welcome to the Memory Game</h1>
+        <p id="gameMessage">Press the button to start the game</p>
+        
+        <!-- Start button -->
+        <button class="btn" id="startButton">Start Game</button>
+
+        <!-- Display the memorized number -->
+        <div id="gameNumber" style="display: none;">
+            <p id="numberToMemorize" style="font-size: 24px;"></p>
+            <p id="levelInfo" style="font-size: 20px;"></p>
+            <input type="text" id="userInput" placeholder="Enter the number" disabled />
+            <!-- Initially hide the submit button -->
+            <button class="btn" id="submitButton" style="display: none;">Submit</button>
+        </div>
+
+        <!-- Restart Game Button (Initially Hidden) -->
+        <button class="btn" id="restartButton" style="display: none;">Restart Game</button>
+    </div>
+
+    <script>
+        document.getElementById('startButton').addEventListener('click', startGame);
+        document.getElementById('submitButton').addEventListener('click', checkNumber);
+        document.getElementById('restartButton').addEventListener('click', restartGame);
+
+        function startGame() {
+            fetch('/start', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' } })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('gameMessage').textContent = "Game Started! Memorize the number.";
+                    startRound();
+                });
+        }
+
+        function startRound() {
+            fetch('/play', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' } })
+                .then(response => response.json())
+                .then(data => {
+                    let number = data.number;
+                    let level = data.level;
+
+                    document.getElementById('gameNumber').style.display = 'block';
+                    document.getElementById('numberToMemorize').textContent = number;
+                    document.getElementById('levelInfo').textContent = "Level: " + level;
+
+                    // Initially hide the submit button
+                    document.getElementById('submitButton').style.display = 'none';
+                    // Disable the input field while the number is displayed
+                    document.getElementById('userInput').disabled = true;
+
+                    // Hide the number after the specified time and show the submit button
+                    setTimeout(() => {
+                        document.getElementById('numberToMemorize').textContent = "";
+                        document.getElementById('submitButton').style.display = 'block';  // Show submit button
+                        // Enable the input field for the user to type
+                        document.getElementById('userInput').disabled = false;
+                        // Clear the input field
+                        document.getElementById('userInput').value = '';
+                    }, 3000);  // Display the number for 3 seconds (based on the `display_time`)
+
+                    // Store the correct number for comparison later
+                    sessionStorage.setItem('correctNumber', number);
+                });
+        }
+
+        function checkNumber() {
+            let userInput = document.getElementById('userInput').value;
+            let correctNumber = sessionStorage.getItem('correctNumber');
+
+            fetch('/check', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                body: new URLSearchParams({ 'user_input': userInput })
+            })
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('gameMessage').textContent = data.message;
+
+                if (data.level <= 10) {
+                    // Continue to the next round if the level is still below 10
+                    startRound();
+                } else {
+                    // Game over, congratulations
+                    document.getElementById('submitButton').style.display = 'none';
+                    document.getElementById('restartButton').style.display = 'block';  // Show the restart button
+                }
+
+                // Clear the input after submitting the answer
+                document.getElementById('userInput').value = '';
+            });
+        }
+
+        function restartGame() {
+            fetch('/start', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' } })
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('gameMessage').textContent = data.message;
+                    document.getElementById('restartButton').style.display = 'none';  // Hide the restart button
+                    startGame();  // Start the game again from level 1
+                });
+        }
+    </script>
+</body>
+</html>
