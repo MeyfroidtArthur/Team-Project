@@ -461,6 +461,14 @@ input::placeholder {
 }
 
 /*
+  Components: Stop
+*/
+.c-stop {
+  display: flex;
+  justify-content: center;
+}
+
+/*
   Components: Header
   ---
   The header component is used to display the header of the sitec-header__logo
@@ -468,7 +476,7 @@ input::placeholder {
 .c-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
 }
 @media (max-width: 36.0625em) {
   .c-header {
