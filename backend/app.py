@@ -1,6 +1,8 @@
-from flask import Flask,jsonify, request
+from flask import Flask, jsonify, request
 from Repositories.DataRepository import DataRepository
+from Classes.Memorygame import MemoryGame
 import mysql.connector
+
 
 app = Flask(__name__)
 endpoint = '/api/v1'
@@ -48,6 +50,25 @@ def updategame_endtime():
         else:
             return jsonify({'success': False, 'message': 'Failed to update end time'}), 500
 
+@app.route("/memorygame", methods=['POST'])
+def play_memorygame():
+    try:
+        data = request.get_json()
+        display_time = data.get("display_time", 3)
+        game = MemoryGame(display_time=display_time)
+        game.level = data.get("level", 1)
+
+        number = game.play_level()
+        return jsonify({
+            "level": game.level,
+            "number": number,
+            "message": f"Memorize this number for {game.display_time} seconds!"
+        })
+
+    except ValueError as ve:
+        return jsonify({"error": str(ve)}), 400
+    except Exception as e:
+        return jsonify({"error": f"Unexpected error: {e}"}), 500
 
 
 @app.route("/scoreboard", methods=['GET'])
