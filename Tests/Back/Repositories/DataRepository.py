@@ -16,8 +16,8 @@ class DataRepository:
         params = [groepName, starttijd, eindtijd]
         return Database.execute_sql(sql, params)
     @staticmethod
-    def create_device(name, macAdres):
-        sql = "insert into devices(name,macadres) values (%s,%s)"
+    async def create_device(name, macAdres):
+        sql = "insert into devices(name,macadres) values (%s,%s) order by name"
         params = [name, macAdres]
         return Database.execute_sql(sql, params)
     @staticmethod
@@ -45,7 +45,7 @@ class DataRepository:
     @staticmethod
     def get_devices():
         try:
-            sql = "SELECT * from devices"
+            sql = "SELECT * from devices order by name"
             return Database.get_rows(sql)
         except Exception as e:
             print(f"Error getting devices: {e}")

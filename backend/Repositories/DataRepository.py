@@ -18,7 +18,7 @@ class DataRepository:
     
     @staticmethod
     def create_device(name, macAdres):
-        sql = "insert into devices(name,macadres) values (%s,%s)"
+        sql = "insert into devices(name,macadres) values (%s,%s) order by name"
         params = [name, macAdres]
         return Database.execute_sql(sql, params)
     

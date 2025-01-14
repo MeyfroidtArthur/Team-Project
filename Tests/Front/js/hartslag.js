@@ -9,6 +9,12 @@ socketio.on('B2F_connected', (arg) => {
       `Backend is connected`
     );
 });
+
+socketio.on('BF2_Disconnected', (arg) => {
+  console.log(`${arg.Device} is disconnected`);
+}
+);
+
 socketio.on('BF2_HeartRate', (arg) => {
   console.log(
     arg
@@ -24,7 +30,7 @@ socketio.on('B2F_Found_Devices', (arg) => {
   
   for (const key in arg.Devices) {
     console.log(arg.Devices[key]);
-    newDevice += `<div class="bol js-bol" data-device="${arg.Devices[key]}"> <h2>Player <span>${arg.Devices[key]}</span></h2> </div>`;
+    newDevice += `<div class="bol js-bol" data-device="${arg.Devices[key]}"> <h2>${arg.Devices[key]}</h2> </div>`;
   }
   
   bollen.innerHTML = newDevice;

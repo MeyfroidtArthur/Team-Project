@@ -4,17 +4,14 @@ from flask_socketio import SocketIO, emit
 from flask import Flask
 from flask_cors import CORS
 from threading import Thread
-
+from Repositories.DataRepository import DataRepository
 class BluetoothScanner:
     async def scan_knowndevices(self):
         self.scanner = BleakScanner()
-        DevicesKnown = {
-            1: "A0:9E:1A:91:18:BC",
-            2: "A0:9E:1A:91:18:DB",
-            3: "A0:9E:1A:91:18:E4",
-            4: "A0:9E:1A:91:18:72",
-            5: "A0:9E:1A:91:18:91"
-        }
+        DevicesKnown = {}
+        for devices in DataRepository.get_devices():
+            DevicesKnown[devices['name']] = devices['macadres']
+
         devices = await self.scanner.discover()
         FoundDevices = []
         if devices:
