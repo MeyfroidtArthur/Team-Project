@@ -434,10 +434,20 @@ input::placeholder {
 */
 .c-logo {
   display: flex;
+  align-items: center;
+  gap: 1rem;
+  max-width: 100%;
+}
+
+.c-logo__icon {
+  width: 40px;
+  height: auto;
 }
 
 .c-logo__title {
   margin-bottom: 0;
+  font-size: 1.3rem;
+  font-weight: bold;
 }
 
 .c-logo__link {
@@ -459,13 +469,28 @@ input::placeholder {
   Components: Timer
 */
 .c-timer {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
   display: flex;
   align-items: center;
   flex-direction: column;
+  text-align: center;
+}
+@media (max-width: 36.0625em) {
+  .c-timer {
+    position: static;
+    transform: none;
+  }
 }
 
 .c-timer__clock {
   margin: 1rem 0;
+}
+
+.c-timer__name {
+  margin-bottom: 1rem;
+  font-weight: bold;
 }
 
 /*
@@ -477,10 +502,15 @@ input::placeholder {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  position: relative;
+  padding: 0 1rem;
+  height: 6rem;
+  border-bottom: 1px solid rgba(79, 70, 229, 0.5);
 }
 @media (max-width: 36.0625em) {
   .c-header {
     justify-content: space-between;
+    position: static;
   }
 }
 
@@ -665,6 +695,29 @@ input::placeholder {
   }
 }
 
+.c-btn__small {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the content (text and arrow) initially */
+  padding: 0.5714285714rem 2.2857142857rem;
+  background-color: #4f46e5;
+  border-radius: 2.2857142857rem;
+  color: white;
+  border: 2px solid;
+  position: relative;
+  transition: background-color 0.3s ease; /* Smooth background transition */
+}
+@media (max-width: 36.0625em) {
+  .c-btn__small {
+    width: auto;
+  }
+}
+
+.c-btn__small:hover {
+  cursor: pointer;
+  background-color: #291fd9; /* Darken background color */
+}
+
 .c-btn:hover {
   cursor: pointer;
   background-color: #291fd9; /* Darken background color */
@@ -685,6 +738,34 @@ input::placeholder {
 .c-btn:hover > span {
   transform: translateX(-0.5rem); /* Move the text to the left */
   transition: transform 0.3s ease; /* Smooth transition */
+}
+
+.c-buttons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/*
+  Components: Points
+*/
+.c-points {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the content (text and arrow) initially */
+  padding: 0.5714285714rem 1.1428571429rem;
+  background-color: #eef2ff;
+  border-radius: 2.2857142857rem;
+  color: black;
+  border: 2px solid #4f46e5;
+  position: relative;
+  transition: background-color 0.3s ease; /* Smooth background transition */
+}
+@media (max-width: 36.0625em) {
+  .c-points {
+    width: auto;
+  }
 }
 
 /*
