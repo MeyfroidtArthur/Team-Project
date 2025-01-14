@@ -15,7 +15,7 @@ connect = ConnectBluetooth()
 # Flask and SocketIO setup
 app = Flask(__name__)
 CORS(app)
-socketio = SocketIO(app, cors_allowed_origins="*")
+socketio = SocketIO(app, cors_allowed_origins="*", transports=["websocket"])
 
 # Custom endpoint
 endpoint = '/api/v1'

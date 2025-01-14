@@ -6,7 +6,7 @@ from flask_cors import CORS
 from threading import Thread
 
 class BluetoothScanner:
-    async def scan_devices(self):
+    async def scan_knowndevices(self):
         self.scanner = BleakScanner()
         DevicesKnown = {
             1: "A0:9E:1A:91:18:BC",
@@ -33,10 +33,20 @@ class BluetoothScanner:
             loop = asyncio.new_event_loop()  # Maak een nieuwe eventloop
             asyncio.set_event_loop(loop)    # Stel deze loop in voor de huidige thread
             try:
-                devices = loop.run_until_complete(self.scan_devices())
+                devices = loop.run_until_complete(self.scan_knowndevices())
                 devices.sort()
                 print(devices)
                 socketio.emit('B2F_Found_Devices', {"Devices":devices})
             finally:
                 loop.close()  # Sluit de eventloop als je klaar bent
+    async def scan_devices(self):
+        self.scanner = BleakScanner()
+        devices = await self.scanner.discover()
+        FoundDevices = []
+        if devices:
+            for device in devices:
+                if "Polar" in device.name:
+                    FoundDevices.append(device)
+        return FoundDevices
+
 

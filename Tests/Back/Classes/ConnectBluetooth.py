@@ -7,7 +7,6 @@ class ConnectBluetooth:
         async def heart_rate_callback(sender, data):
             heart_rate = data[1]
             print(f"Heart Rate for device {device}: {heart_rate}")
-            print(device)
             self.socketio.emit('BF2_HeartRate', {'Device': device, 'Heart_rate': heart_rate})
         # Ensure the client is connected
         if not client.is_connected:
@@ -15,8 +14,6 @@ class ConnectBluetooth:
             await client.connect()
         # Start the heart rate notification
         await client.start_notify(heart_rate_data, heart_rate_callback)
-        # Limiting the duration of the reading (e.g., 5 seconds)
-        await asyncio.sleep(1)
         await client.stop_notify(heart_rate_data)
 
     async def connecting(self, client, device):

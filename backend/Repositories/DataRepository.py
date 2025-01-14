@@ -17,6 +17,12 @@ class DataRepository:
         return Database.execute_sql(sql, params)
     
     @staticmethod
+    def create_device(name, macAdres):
+        sql = "insert into devices(name,macadres) values (%s,%s)"
+        params = [name, macAdres]
+        return Database.execute_sql(sql, params)
+    
+    @staticmethod
     def update_end_time(sessionID, new_end_time):
         sql = "UPDATE sessions SET eindtijd = %s WHERE  = %s"
         params = [new_end_time, sessionID]
@@ -36,7 +42,7 @@ class DataRepository:
             print(f"Error getting scores: {e}")
             return False
 
-    
+   
     #devices methods
     @staticmethod
     def get_devices():

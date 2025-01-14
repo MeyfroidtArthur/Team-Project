@@ -5,14 +5,24 @@ import mysql.connector
 app = Flask(__name__)
 endpoint = '/api/v1'
 
-@app.route('/devices', methods=['GET'])
+@app.route('/devices', methods=['GET', 'POST'])
 def get_devices():
     if request.method == 'GET':
         data = DataRepository.get_devices()
         if data is None:
             return jsonify({'Devices': False}), 404
         return jsonify({'Devices': data}), 200
-    
+    elif request.method == 'POST':
+        payload = DataRepository.json_or_formdata(request)
+        name = payload.get('name')
+        macAdres = payload.get('macadres')
+        if not name or not macAdres:
+            return jsonify({'success': False, 'message': 'Missing required fields'}), 400
+        try:
+            DataRepository.create_device(name, macAdres)
+            return jsonify({'success': True, 'message': 'Device created successfully'}), 201
+        except Exception as e:
+            return jsonify({'success': False, 'message': str(e)}), 500
 
 @app.route("/session",methods=['GET','POST'])
 def createsession():

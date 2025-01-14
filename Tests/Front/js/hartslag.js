@@ -1,18 +1,20 @@
 const lanIP = `${window.location.hostname}:5000`;
-const socketio = io(lanIP);
+const socketio = io(lanIP, {
+  transports: ["websocket"]
+});
+
 let players = []
 socketio.on('B2F_connected', (arg) => {
     console.log(
       `Backend is connected`
     );
 });
-socketio.on('B2F_heart_rate', (arg) => {
+socketio.on('BF2_HeartRate', (arg) => {
   console.log(
     arg
   );
-  const heartrate = document.querySelector('.harslag-js');
-  console.log(heartrate.innerHTML);
-  heartrate.innerHTML = arg.data;
+  const device = document.querySelector(`.js-boldata[data-device="${arg.Device}"]`);
+  device.innerHTML = `${arg.Heart_rate} BPM`;
 });
 socketio.on('B2F_Found_Devices', (arg) => {
   console.log(arg.Devices);
@@ -51,7 +53,7 @@ const AddBol = function() {
 const Search = function(){
   document.querySelector('.js-search').addEventListener('click' , function(){
     socketio.emit('start');
-    document.querySelector('main').innerHTML = '<div><h2>Selecteer je spelers</h2><div class="bollen js-bollen"><p>Efkes geduld de devices worden ingeladen ....</p></div><button class="js-search">Search</button><br><button class="js-start">Start</button></div>'
+    document.querySelector('main').innerHTML = '<div><h2>Selecteer je spelers</h2><div class="bollen js-bollen"><p>Efkes geduld de devices worden ingeladen ....</p></div><button class="js-search">Koppel Hartslagmeters</button><br><button class="js-start">Start</button></div>'
     Search();
     Start();
   })
@@ -61,7 +63,7 @@ const Stop = function(){
   stopbutton.addEventListener('click', function(){
     socketio.emit('BF2_Stop');
     players = []
-    document.querySelector('main').innerHTML = '<div><h2>Selecteer je spelers</h2><div class="bollen js-bollen"><p>Efkes geduld de devices worden ingeladen ....</p></div><button class="js-search">Search</button><br><button class="js-start">Start</button></div>'
+    document.querySelector('main').innerHTML = '<div><h2>Selecteer je spelers</h2><div class="bollen js-bollen"><p>Efkes geduld de devices worden ingeladen ....</p></div><button class="js-search">Koppel Hartslagmeters</button><br><button class="js-start">Start</button></div>'
     socketio.emit('start');
     Search();
     Start();
@@ -75,7 +77,7 @@ const Start = function(){
   const bollen = document.querySelector('.js-bollen');
   let bol = '';
   for(const key in players ){
-    bol += `<div class="bol js-bol normal" data-device="${players[key]}"> <h2><span>300 BPM</span></h2> </div>`
+    bol += `<div class="bol js-bol normal"> <h2 class="js-boldata" data-device="${players[key]}" >0 BPM</h2> </div>`
   }
   bollen.innerHTML = bol
   socketio.emit('BF2_Playing_Devices', {"players":players});
@@ -86,6 +88,7 @@ const Start = function(){
 
 const init = () => {
     console.log('Hartslag.js loaded V2');
+    socketio.emit('BF2_Stop');
     Search();
 }
 
