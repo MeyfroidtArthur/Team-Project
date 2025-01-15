@@ -488,7 +488,7 @@ input::placeholder {
   margin: 1rem 0;
 }
 
-.c-timer__name {
+.c-bold {
   margin-bottom: 1rem;
   font-weight: bold;
 }
@@ -630,25 +630,55 @@ input::placeholder {
 }
 
 /*
+  Components: c-player_checkbox
+*/
+.c-player_checkbox {
+  display: flex;
+}
+
+/*
   Components: form
 */
 .c-form {
-  background-color: white;
-  border-radius: 0.8571428571rem;
-  box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.1);
-  /* Schaduw met zachtere randen */
   display: flex;
+}
+
+.c-form__link {
+  display: flex;
+  align-items: center;
   justify-content: center;
-  flex-direction: column;
+  background-color: white;
+  color: #4f46e5;
+  padding: 0.5rem 4rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  border-radius: 1rem;
+  border: 2px solid #4f46e5;
 }
 
-.c-form__status {
-  text-align: center;
+.c-form__link:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
 }
 
-.c-form__list {
-  display: flex;
-  flex-direction: column;
+.c-form__link:nth-child(2) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: 0;
+}
+
+.c-form__link--select {
+  display: none;
+}
+
+.c-form__link:has(.c-form__link--select:checked) {
+  background-color: #4f46e5;
+  color: white;
+}
+
+.c-form__link span {
+  display: inline-block;
+  width: 100%;
 }
 
 /*
@@ -681,11 +711,11 @@ input::placeholder {
   align-items: center;
   justify-content: center; /* Center the content (text and arrow) initially */
   padding: 0.8571428571rem 3.4285714286rem;
-  background-color: #4f46e5;
   border-radius: 2.2857142857rem;
+  background-color: #4f46e5;
   color: white;
   border: 2px solid;
-  width: 15.5rem;
+  min-width: 15.5rem; /* Stel een minimale breedte in */
   position: relative;
   transition: background-color 0.3s ease; /* Smooth background transition */
 }
@@ -693,6 +723,41 @@ input::placeholder {
   .c-btn {
     width: auto;
   }
+}
+.c-btn--white {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the content (text and arrow) initially */
+  padding: 0.8571428571rem 3.4285714286rem;
+  border-radius: 2.2857142857rem;
+  background-color: white;
+  color: #4f46e5;
+  border: 2px solid #4f46e5;
+  gap: 0.5rem;
+  min-width: 15.5rem; /* Stel een minimale breedte in */
+  position: relative;
+  transition: background-color 0.3s ease; /* Smooth background transition */
+}
+.c-btn:hover {
+  cursor: pointer;
+  background-color: #291fd9; /* Darken background color */
+}
+.c-btn::after {
+  content: "→"; /* Unicode arrow */
+  opacity: 0; /* Initially hidden */
+  margin-left: -0.5rem; /* No space reserved initially */
+  transition: opacity 0.3s ease, margin-left 0.3s ease; /* Smooth appearance and movement */
+}
+.c-btn:hover::after {
+  opacity: 1; /* Make the arrow visible */
+  margin-left: 0.5rem; /* Add space between text and arrow */
+}
+.c-btn:hover > span .c-btn:hover > span {
+  transform: translateX(-0.5rem); /* Move the text to the left */
+  transition: transform 0.3s ease; /* Smooth transition */
+}
+.c-btn--white:hover {
+  cursor: pointer;
 }
 
 .c-btn__small {
@@ -716,28 +781,6 @@ input::placeholder {
 .c-btn__small:hover {
   cursor: pointer;
   background-color: #291fd9; /* Darken background color */
-}
-
-.c-btn:hover {
-  cursor: pointer;
-  background-color: #291fd9; /* Darken background color */
-}
-
-.c-btn::after {
-  content: "→"; /* Unicode arrow */
-  opacity: 0; /* Initially hidden */
-  margin-left: -0.5rem; /* No space reserved initially */
-  transition: opacity 0.3s ease, margin-left 0.3s ease; /* Smooth appearance and movement */
-}
-
-.c-btn:hover::after {
-  opacity: 1; /* Make the arrow visible */
-  margin-left: 0.5rem; /* Add space between text and arrow */
-}
-
-.c-btn:hover > span {
-  transform: translateX(-0.5rem); /* Move the text to the left */
-  transition: transform 0.3s ease; /* Smooth transition */
 }
 
 .c-buttons {
@@ -778,6 +821,12 @@ input::placeholder {
   justify-content: center;
   align-items: center;
   height: 100vh;
+}
+
+.c-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 /*
