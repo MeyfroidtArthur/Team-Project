@@ -3,23 +3,23 @@ user scenario's
 scenario: je wilt een makkelijke game spelen met 3
 1) speel een game
     Remarks:
-groep 1:
-Morse code wat groter zetten
-Dolhof onduidelijk
-afsluiten gelukt
+	groep 1:
+	Morse code wat groter zetten +
+	Dolhof onduidelijk
+	afsluiten gelukt +
     groep 2:
-    morsecode mss beetj grooter zette
-    maak het misschien wat duidelijker
-    goed gezien van tijd (duideijk)
+    morsecode mss beetj grooter zette +
+    maak het misschien wat duidelijker +
+    goed gezien van tijd (duideijk) +
     doolhof onduidelijk
-    gummy bearen mss moeilijker maken
-    voor deze
+    gummy bearen mss moeilijker maken +
+    voor deze +
     mss wa tips toeveogen als als iemand vast zit(nice to have)\
-    code is duidelijkerhersterten is duidelijker
+    code is duidelijkerhersterten is duidelijker +
     Wat meer uitleg oiver de oefeningen
     wat meer kleur(mss)
     groep 3:
-    moorse code oplossen en spaties tussen zetten
+    moorse code oplossen en spaties tussen zetten +
     fixn moeilijke versie van moorse code
     fixn doolhof
     punten check duidelijker

@@ -1,0 +1,61 @@
+-----------------  week 1  ------------------------
+
+dag 1
+
+Jakub ux
+
+yoran eerste wireframe design
+
+Arthur Bluetooth
+
+dag 2
+
+Arthur sensors inlezen
+
+Jakub database
+
+yoran wireframes
+
+dag 3
+yoran wireframes
+
+Arthur wireframes
+
+jakub database
+
+dag 4
+
+Arthur flows gemaakt, backend sensors
+
+yoran wireframe aangepast na consult
+
+Jakub bakend session eindtijd,
+
+------------   week 2	-------------
+
+dag 1
+
+Arthur meerdere sensors inlezen
+
+yoran usertests geimplementeerd in wireframe
+
+Jakob kitkraken
+
+dag 2
+
+Arthur database en error handeling
+
+yoran frontend, startpagina en header
+
+Jakub backend memory game, morse code, maze begonnen
+
+dag 3
+
+Yoran Functionele analyse, powerpoint Trello, fixen Trello, header verder afwerken
+
+Jakub powerpoint, backend van session aan te maken verbonden met frontend en dat er op volgende pagina weergegeven wordt en in databank opgeslaan wordt, nu:
+bezig met met test api met dummy data te maken om sensoren in databse in te lezen met correcte device id en session id
+
+Arthur design document, wireframe fixt
+
+dag 4

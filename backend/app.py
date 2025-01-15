@@ -1,9 +1,13 @@
-from flask import Flask,jsonify, request
+from flask import Flask, jsonify, request
 from Repositories.DataRepository import DataRepository
+from Classes.Memorygame import MemoryGame
 import mysql.connector
+from datetime import datetime
+from flask_cors import CORS  # Import CORS
 
 app = Flask(__name__)
-endpoint = '/api/v1'
+CORS(app)  # Enable CORS for the entire app
+
 
 @app.route('/devices', methods=['GET', 'POST'])
 def get_devices():
@@ -12,6 +16,7 @@ def get_devices():
         if data is None:
             return jsonify({'Devices': False}), 404
         return jsonify({'Devices': data}), 200
+
     elif request.method == 'POST':
         payload = DataRepository.json_or_formdata(request)
         name = payload.get('name')
@@ -24,20 +29,49 @@ def get_devices():
         except Exception as e:
             return jsonify({'success': False, 'message': str(e)}), 500
 
-@app.route("/session",methods=['GET','POST'])
+    
+@app.route("/sendData", methods=['POST'])
+def send_data():
+    try:
+        payload = DataRepository.json_or_formdata(request)
+        if not payload:
+            return jsonify({'success': False, 'message': 'Invalid payload'}), 400
+        
+        sessionID = DataRepository.get_correct_sessionID("asfad")  # Replace "lol" with actual dynamic value
+        deviceID = DataRepository.get_correct_deviceID("test")  # Replace "test" with actual dynamic value
+        deviceValue = payload.get('deviceValue')
+        
+        if not sessionID or not deviceID or not deviceValue:
+            return jsonify({'success': False, 'message': 'Missing required fields'}), 400
+        
+        # Send data to the sensors
+        DataRepository.sendData_sensors(sessionID, deviceID, deviceValue)
+        return jsonify({'success': True, 'message': 'Data sent successfully'}), 201
+        
+    except Exception as e:
+        return jsonify({'success': False, 'message': f'Error: {str(e)}'}), 500
+
+
+#sessions
+@app.route("/session", methods=['GET', 'POST'])
 def createsession():
-    if request.method =="GET":
-        pass
-    elif request.method == "POST":
+    if request.method == "POST":
         payload = DataRepository.json_or_formdata(request)
 
-        groepName = payload.get('groepName')
-        starttijd = payload.get('starttijd')
-        eindtijd = payload.get('eindtijd')
-        if not groepName or not starttijd or not eindtijd:
+        groepsnaam = payload.get('groepsnaam')
+        if not groepsnaam:
             return jsonify({'success': False, 'message': 'Missing required fields'}), 400
+
+        # Get all existing sessions and check if the groepsnaam is unique
+        existing_sessions = DataRepository.get_all_sessions()
+        for session in existing_sessions:
+            # Assuming 'groepsnaam' is a field in the session data
+            if session['groepName'] == groepsnaam:
+                return jsonify({'success': False, 'message': 'Groepsnaam already exists'}), 400
+        
         try:
-            DataRepository.create_game(groepName, starttijd, eindtijd)
+            # Create game session if the name is unique
+            DataRepository.create_session(groepsnaam, datetime.now(), datetime.now())
             return jsonify({'success': True, 'message': 'Game created successfully'}), 201
         except Exception as e:
             return jsonify({'success': False, 'message': str(e)}), 500
@@ -58,8 +92,28 @@ def updategame_endtime():
         else:
             return jsonify({'success': False, 'message': 'Failed to update end time'}), 500
 
+#games
+@app.route("/memorygame", methods=['POST'])
+def play_memorygame():
+    try:
+        data = request.get_json()
+        display_time = data.get("display_time", 3)
+        game = MemoryGame(display_time=display_time)
+        game.level = data.get("level", 1)
 
+        number = game.play_level()
+        return jsonify({
+            "level": game.level,
+            "number": number,
+            "message": f"Memorize this number for {game.display_time} seconds!"
+        })
 
+    except ValueError as ve:
+        return jsonify({"error": str(ve)}), 400
+    except Exception as e:
+        return jsonify({"error": f"Unexpected error: {e}"}), 500
+
+#scoreboard
 @app.route("/scoreboard", methods=['GET'])
 def get_scoreboard():
     if request.method == "GET":

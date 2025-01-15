@@ -1,0 +1,1407 @@
+/*---------------------------------------/*
+ # Imports
+/*---------------------------------------*/
+
+@import 'open-color';
+
+/*---------------------------------------/*
+ # TOOLS
+/*---------------------------------------*/
+
+//
+// Media Query mixin
+// @include mq(#point, #query1, #query2);
+//
+
+@mixin mq($breakpoint, $query1: min, $query2: width) {
+  $query: map-get($breakpoints, $breakpoint);
+
+  @if $query !=null {
+    @media (#{$query1}-#{$query2}: #{$query}) {
+      @content;
+    }
+  } @else {
+    @media (#{$query1}-#{$query2}: $breakpoint) {
+      @content;
+    }
+  }
+}
+
+/*---------------------------------------/*
+ # SETTINGS
+/*---------------------------------------*/
+
+// ---
+// Settings: Colors
+// ---
+
+$color-text: $oc-gray-9;
+$color-text-light: $oc-gray-7;
+$color-text-lighter: $oc-gray-6;
+
+$color-primary: #4f46e5;
+$color-primary-light: #eef2ff;
+$color-primary-lighter: $oc-blue-4;
+$color-primary-lightest: $oc-blue-1;
+$color-primary-dark: $oc-blue-7;
+
+$color-border: $oc-gray-3;
+$color-border-light: $oc-gray-2;
+$color-border-dark: $oc-gray-4;
+
+$color-succes: $oc-green-5;
+$color-succes-light: $oc-green-4;
+$color-succes-lighter: $oc-green-3;
+$color-succes-lightest: $oc-green-1;
+$color-succes-dark: $oc-green-6;
+$color-succes-darker: $oc-green-7;
+$color-succes-darkest: $oc-green-8;
+
+// ---
+// Settings: radius
+// ---
+
+$radius: 4px;
+$radius-m: 6px;
+$radius-l: 8px;
+
+// ---
+// Settings: Typography
+// ---
+
+$root-font-size: 14;
+
+// font-sizes
+$ms0: 1rem; // 14px
+$ms1: calc(16 / $root-font-size * 1rem);
+$ms2: calc(18 / $root-font-size * 1rem);
+$ms3: calc(20 / $root-font-size * 1rem);
+$ms4: calc(22 / $root-font-size * 1rem);
+
+$font-family-primary: 'Roboto', Helvetica, Arial, sans-serif;
+
+// ---
+// Settings: Spacing
+// ---
+
+// baseline unit
+$baseline: calc(8 / $root-font-size * 1rem);
+
+// spacing scale
+$space-xxs: calc($baseline * 0.5); // 4px
+$space-xxs: calc($baseline * 1); // 8px
+$space-xs: calc($baseline * 1.5); // 12px
+$space-s: calc($baseline * 2); // 16px
+$space-m: calc($baseline * 3); // 24px
+$space-l: calc($space-s * 2); // 32px
+$space-xl: calc($space-m * 2); // 48px
+$space-xxl: calc($space-l * 2); // 64px
+$space-xxxl: calc($space-xl * 2); // 96px
+
+// ---
+// Breakpoints
+// ---
+
+$breakpoints: (
+  bp1: calc(577 / 16 * 1em),
+  bp2: calc(769 / 16 * 1em),
+  bp3: calc(993 / 16 * 1em),
+  bp4: calc(1201 / 16 * 1em),
+  bp5: calc(1401 / 16 * 1em),
+) !default;
+
+// ---
+// Grid
+// ---
+
+$container-max-width: calc(1224 / $root-font-size * 1rem);
+
+// The gutter between columns
+$grid-gutter: $space-m;
+$grid-gutter-s: $space-s;
+$grid-gutter-l: $space-l;
+
+// Define the amount of columns in the grid
+$columns: (2, 3, 4, 5, 6) !default;
+
+/*---------------------------------------/*
+ # GENERIC
+/*---------------------------------------*/
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('../font/Roboto-VariableFont_wdth\,wght.ttf') format('truetype');
+  font-weight: 100 900; // Supports all weights from 100 to 900
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Roboto';
+  src: url('../font/Roboto-Italic-VariableFont_wdth\,wght.ttf') format('truetype');
+  font-weight: 100 900; // Supports all weights from 100 to 900
+  font-style: italic;
+}
+
+*,
+*:before,
+*:after {
+  // Reset box-sizing
+  box-sizing: border-box;
+}
+
+* {
+  // Reset margin and font-size
+  padding: 0;
+  margin: 0;
+  font-size: 100%;
+  font-weight: normal;
+}
+
+img {
+  display: block; // make images block level elements
+  max-width: 100%; // make images responsive
+}
+
+/*---------------------------------------/*
+ # ELEMENTS
+/*---------------------------------------*/
+
+/*
+    Elements: Page
+    ---
+    Default markup for page level elements
+*/
+
+html {
+  font-size: calc($root-font-size / 16 * 100%);
+  line-height: calc(24 / $root-font-size); // 24px
+  font-family: $font-family-primary; // global font-family
+  color: $color-text-light; // global text color
+  scroll-behavior: smooth; // smooth scrolling
+  // background-color: #edf2f5;
+}
+
+/*
+    Customize the background color and color to match your design.
+*/
+
+::selection {
+  background: $color-primary; // background color
+  color: white; // text color
+}
+
+/*
+    Elements: typography
+    ---
+    Default markup for typographic elements
+*/
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+strong {
+  color: $color-text;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: 2.25rem;
+  line-height: calc($baseline * 4);
+  margin-bottom: $space-m;
+  margin-top: $space-s;
+}
+
+h2 {
+  font-size: $ms2;
+  line-height: calc($baseline * 3);
+  margin-bottom: $space-m;
+}
+
+h3 {
+  font-size: $ms0;
+  line-height: calc($baseline * 3);
+  margin-bottom: $space-m;
+}
+
+h4,
+h5,
+h6 {
+  font-size: $ms0;
+  line-height: calc($baseline * 3);
+  margin-bottom: $space-m;
+}
+
+p,
+ol,
+ul,
+dl,
+table,
+address,
+figure {
+  margin-bottom: $space-m;
+}
+
+ul,
+ol {
+  margin-left: $space-m;
+}
+
+li ul,
+li ol {
+  margin-bottom: 0;
+}
+
+blockquote {
+  font-style: italic;
+  font-size: $ms3;
+  line-height: calc($baseline * 4);
+  margin-bottom: $space-m;
+}
+
+hr {
+  border: 0;
+  height: 1px;
+  background: $color-border;
+  margin-bottom: $space-m;
+}
+
+a {
+  color: $color-primary;
+  transition: all 0.1s ease-in-out;
+}
+
+// a:visited {
+//   color: $color-primary;
+// }
+
+a:hover {
+  color: $color-primary-light;
+}
+
+a:active {
+  color: $color-primary-dark;
+}
+
+input {
+  padding: 10px;
+  /* Voeg wat padding toe voor een beter zichtbare grootte */
+  border-radius: 8px;
+  /* Voeg een border-radius toe om de hoeken af te ronden */
+  border: 1px solid #ccc;
+  /* Voeg een rand toe voor visuele scheiding */
+  width: 100%;
+  /* Zorg ervoor dat het invoerveld de volledige breedte inneemt */
+  box-sizing: border-box;
+  /* Zorg ervoor dat de padding en de rand de breedte niet vergroten */
+  margin-bottom: 10px;
+  /* Voeg wat ruimte toe onder het invoerveld */
+}
+
+input::placeholder {
+  text-align: center; /* Center the placeholder text horizontally */
+}
+
+/*---------------------------------------/*
+ # OBJECTS
+/*---------------------------------------*/
+
+.c-reset {
+  margin-bottom: 0;
+}
+
+/*
+    Objects: list reset
+    ---
+    Resets the default list styles
+*/
+
+.o-list-reset {
+  list-style: none;
+  margin-left: 0;
+}
+
+/*
+    Object: Button reset
+    ---
+    Small button reset object
+*/
+
+.o-button-reset {
+  display: inline-block;
+  border: none;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  overflow: visible;
+  background: transparent;
+
+  /* inherit font & color from ancestor */
+  color: inherit;
+  font: inherit;
+
+  /* Normalize `line-height`. Cannot be changed from `normal` in Firefox 4+. */
+  line-height: inherit;
+
+  /* Corrects font smoothing for webkit */
+  -webkit-font-smoothing: inherit;
+  -moz-osx-font-smoothing: inherit;
+
+  /* Corrects inability to style clickable `input` types in iOS */
+  -webkit-appearance: none;
+}
+
+/*
+    Objects: Row
+    ---
+    Creates a horizontal row with padding
+*/
+
+.o-row {
+  padding: $space-m $space-m 0;
+  display: flow-root;
+}
+
+.o-row--primary {
+  background: $color-primary-dark;
+}
+
+.o-row--grey-dark {
+  background-color: get-color(color-gray, 800);
+  color: white;
+}
+
+.o-row--xs {
+  padding-top: $space-xs;
+  padding-bottom: $space-xs;
+  background-color: white;
+}
+
+.o-row--xl {
+  padding: $space-xxl;
+  @include mq(bp1, max) {
+    padding: $space-l;
+  }
+}
+
+.o-row--l {
+  padding: $space-xl $space-m;
+  background-color: #edf2f5;
+}
+
+.o-row--header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+}
+
+/*
+    Objects: Container
+    ---
+    Creates a horizontal container that sets de global max-width
+*/
+
+.o-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%; /* Make it fill the full height */
+}
+
+/*
+    Objects: Section
+    ---
+    Sections that follow each other get a margin-top
+*/
+
+.o-section + .o-section {
+  margin-top: $space-m;
+}
+
+/*
+    Objects: Layout
+    ---
+    The layout object provides us with a column-style layout system. This object
+    contains the basic structural elements, but classes should be complemented
+    with width utilities
+*/
+
+.o-layout {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.o-layout__item {
+  flex-basis: 100%;
+}
+
+/* gutter modifiers, these affect o-layout__item too */
+
+.o-layout--gutter {
+  margin-left: calc($grid-gutter / -2);
+  margin-right: calc($grid-gutter / -2);
+}
+
+.o-layout--gutter > .o-layout__item {
+  padding-left: calc($grid-gutter / 2);
+  padding-right: calc($grid-gutter / 2);
+}
+
+.o-layout--gutter-s {
+  margin-left: calc($grid-gutter-s / -2);
+  margin-right: calc($grid-gutter-s / -2);
+}
+
+.o-layout--gutter-s > .o-layout__item {
+  padding-left: calc($grid-gutter-s / 2);
+  padding-right: calc($grid-gutter-s / 2);
+}
+
+.o-layout--gutter-l {
+  margin-left: calc($grid-gutter-l / -2);
+  margin-right: calc($grid-gutter-l / -2);
+}
+
+.o-layout--gutter-l > .o-layout__item {
+  padding-left: calc($grid-gutter-l / 2);
+  padding-right: calc($grid-gutter-l / 2);
+}
+
+/* reverse horizontal row modifier */
+
+.o-layout--row-reverse {
+  flex-direction: row-reverse;
+}
+
+/* Horizontal alignment modifiers*/
+
+.o-layout--justify-start {
+  justify-content: flex-start;
+}
+
+.o-layout--justify-end {
+  justify-content: flex-end;
+}
+
+.o-layout--justify-center {
+  justify-content: center;
+}
+
+.o-layout--justify-space-around {
+  justify-content: space-around;
+}
+
+.o-layout--justify-space-evenly {
+  justify-content: space-evenly;
+}
+
+.o-layout--justify-space-between {
+  justify-content: space-between;
+}
+
+/* Vertical alignment modifiers */
+
+.o-layout--align-start {
+  align-items: flex-start;
+}
+
+.o-layout--align-end {
+  align-items: flex-end;
+}
+
+.o-layout--align-center {
+  align-items: center;
+}
+
+.o-layout--align-baseline {
+  align-items: baseline;
+}
+
+/* Vertical alignment modifiers that only work if there is one than one flex item */
+
+.o-layout--align-content-start {
+  align-content: start;
+}
+
+.o-layout--align-content-end {
+  align-content: end;
+}
+
+.o-layout--align-content-center {
+  align-content: center;
+}
+
+.o-layout--align-content-space-around {
+  align-content: space-around;
+}
+
+.o-layout--align-content-space-between {
+  align-content: space-between;
+}
+
+/*------------------------------------*\
+  #COMPONENTS
+\*------------------------------------*/
+
+/*
+  Components: icon buttons
+  ---
+  The icon button component is used to display a button with an icon
+*/
+.c-icon__big {
+  width: 50px;
+}
+.c-icon-button {
+  display: flex;
+  align-items: center;
+
+  svg {
+    fill: currentColor;
+  }
+}
+
+/*
+  Components: Logo
+  ---
+  The logo component is used to display the logo of the site
+*/
+
+.c-logo {
+  display: flex;
+  align-items: center; // Zorgt ervoor dat afbeelding en tekst op één lijn staan
+  gap: 1rem;
+
+  // Optioneel: Beperking op de maximale grootte van de hele logo-container
+  max-width: 100%;
+}
+
+.c-logo__icon {
+  width: 40px; // Vul de beschikbare ruimte
+  height: auto; // Behoud de proporties
+}
+
+.c-logo__title {
+  margin-bottom: 0;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+
+.c-logo__link {
+  display: block;
+  height: calc($baseline * 4);
+}
+
+.c-logo__symbol {
+  display: block;
+  height: 100%;
+  width: auto;
+  fill: $oc-blue-0;
+
+  &:hover {
+    fill: $oc-blue-1;
+  }
+}
+
+/*
+  Components: Timer
+*/
+.c-timer {
+  position: absolute; // Maak het mogelijk om deze vrij te centreren
+  left: 50%; // Horizontaal naar het midden
+  transform: translateX(-50%); // Corrigeer de positie naar het echte midden
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  text-align: center;
+  @include mq(bp1, max) {
+    position: static;
+    transform: none;
+  }
+}
+
+.c-timer__clock {
+  margin: 1rem 0;
+}
+
+.c-timer__name {
+  margin-bottom: 1rem;
+  font-weight: bold;
+}
+
+/*
+  Components: Header
+  ---
+  The header component is used to display the header of the sitec-header__logo
+*/
+
+.c-header {
+  display: flex;
+  align-items: center; // Zorgt dat alles verticaal gecentreerd staat
+  justify-content: space-between; // Verdeel de logo, timer en buttons
+  position: relative; // Maakt de header een referentie voor absolute positionering
+  padding: 0 1rem; // Optionele padding voor wat ruimte
+  height: 6rem; // Instelbare hoogte van de header
+  border-bottom: 1px solid rgba($color-primary, 0.5);
+
+  @include mq(bp1, max) {
+    justify-content: space-between;
+    position: static;
+  }
+}
+
+.c-header__user {
+  height: calc($baseline * 4);
+  border-radius: 100%;
+
+  @include mq(bp1) {
+    margin-left: auto;
+  }
+}
+
+.c-header__menu-button {
+  color: white;
+
+  @include mq(bp1) {
+    display: none;
+  }
+}
+
+.c-header__logo {
+  display: flex;
+  gap: $space-s;
+  align-items: center;
+  padding: $space-xs;
+  background-color: $color-primary;
+  border-radius: $space-l;
+}
+
+.c-header__name {
+  margin: 0;
+  color: white;
+  font-weight: 700;
+  @include mq(bp3, max) {
+    display: none;
+  }
+}
+
+/*
+  Components: shutdown
+*/
+
+.shutdown-icon {
+  fill: #000000; /* Startkleur van de SVG */
+  width: 20px; /* Breedte van de SVG */
+  height: 20px; /* Hoogte van de SVG */
+  transition: fill 0.3s, transform 0.3s; /* Voeg een overgang toe voor kleur en grootte */
+  cursor: pointer; /* Verander de cursor naar pointer bij hover */
+}
+
+.shutdown-icon:hover {
+  fill: #ff0000; /* Kleur bij hover */
+  transform: scale(1.2); /* Vergroot de SVG bij hover */
+}
+/*
+  Components: account
+*/
+
+.c-acc__list {
+  display: flex;
+  gap: $space-l;
+  margin: 0;
+}
+
+.c-acc__item {
+  border: 2px solid $color-primary;
+  border-radius: $space-l;
+  padding: $space-xs $space-m;
+  display: flex;
+  align-items: center;
+
+  @include mq(bp2, max) {
+    display: none;
+  }
+
+  font-weight: 700;
+  color: $color-primary;
+  background-color: transparent;
+}
+.c-acc__item--shutdown {
+  border: none;
+}
+
+.c-acc__item--active {
+  color: white;
+  background-color: $color-primary;
+}
+
+.c-acc__link {
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.c-acc__link:hover {
+  color: $color-primary-dark;
+}
+
+.c-acc__link--active {
+  color: white;
+}
+
+.c-acc__link--active:hover {
+  color: $color-primary-lightest;
+}
+
+/*
+  Components: amount
+*/
+.c-amount {
+  display: flex;
+  flex-direction: column;
+  gap: $space-xs;
+}
+
+/*
+  Components: form
+*/
+
+.c-form {
+  background-color: white;
+  border-radius: $space-xs;
+  box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.1);
+  /* Schaduw met zachtere randen */
+  display: flex;
+  justify-content: center;
+  flex-direction: column;
+}
+
+.c-form__status {
+  text-align: center;
+}
+
+.c-form__list {
+  display: flex;
+  flex-direction: column;
+}
+
+/*
+  Components: svg
+*/
+
+/*
+  Components: content
+*/
+.c-content {
+  justify-content: space-between;
+
+  @include mq(bp3, max) {
+    justify-content: center;
+  }
+}
+
+/*
+  Components: error
+*/
+.c-error {
+  color: $oc-red-8;
+}
+/*
+  Components: btn
+*/
+
+.c-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the content (text and arrow) initially */
+  padding: $space-xs $space-xl;
+  background-color: $color-primary;
+  border-radius: $space-l;
+  color: white;
+  border: 2px solid;
+  width: 15.5rem;
+  position: relative;
+  transition: background-color 0.3s ease; /* Smooth background transition */
+
+  @include mq(bp1, max) {
+    width: auto;
+  }
+}
+
+.c-btn__small {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the content (text and arrow) initially */
+  padding: $space-xxs $space-l;
+  background-color: $color-primary;
+  border-radius: $space-l;
+  color: white;
+  border: 2px solid;
+  // width: 15.5rem;
+  position: relative;
+  transition: background-color 0.3s ease; /* Smooth background transition */
+
+  @include mq(bp1, max) {
+    width: auto;
+  }
+}
+
+.c-btn__small:hover {
+  cursor: pointer;
+  background-color: darken($color-primary, 10%); /* Darken background color */
+}
+
+.c-btn:hover {
+  cursor: pointer;
+  background-color: darken($color-primary, 10%); /* Darken background color */
+}
+
+.c-btn::after {
+  content: '→'; /* Unicode arrow */
+  opacity: 0; /* Initially hidden */
+  margin-left: -0.5rem; /* No space reserved initially */
+  transition: opacity 0.3s ease, margin-left 0.3s ease; /* Smooth appearance and movement */
+}
+
+.c-btn:hover::after {
+  opacity: 1; /* Make the arrow visible */
+  margin-left: 0.5rem; /* Add space between text and arrow */
+}
+
+.c-btn:hover > span {
+  transform: translateX(-0.5rem); /* Move the text to the left */
+  transition: transform 0.3s ease; /* Smooth transition */
+}
+
+.c-buttons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
+
+/*
+  Components: Points
+*/
+.c-points {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the content (text and arrow) initially */
+  padding: $space-xxs $space-s;
+  background-color: $color-primary-light;
+  border-radius: $space-l;
+  color: black;
+  border: 2px solid $color-primary;
+  // width: 15.5rem;
+  position: relative;
+  transition: background-color 0.3s ease; /* Smooth background transition */
+
+  @include mq(bp1, max) {
+    width: auto;
+  }
+}
+
+/*
+  Components: Main
+  ---
+  The main component is used to display the center of the site
+*/
+.c-main-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/*
+  Components: chart
+*/
+
+.c-chart {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  // background-color: lightgray;
+  width: 650px;
+  @include mq(bp1, max) {
+    width: 50%;
+  }
+  text-align: center;
+}
+
+/*
+  Components: Nav
+  ---
+  The nav component is used to display the navigation of the site
+*/
+
+/*
+  Components: input
+*/
+.c-input-groupname {
+  width: 500px;
+  @include mq(bp1, max) {
+    width: 100%;
+  }
+}
+
+// .c-nav--header {
+//   @include mq(bp1, max) {
+//     display: none;
+//   }
+// }
+
+.c-nav__title {
+  font-size: 1rem;
+  color: currentColor;
+  margin-bottom: 0;
+}
+
+.c-nav__header {
+  display: flex;
+  align-items: center;
+  gap: $space-m;
+  justify-content: space-between;
+  margin-bottom: $space-m;
+}
+
+.c-nav__list {
+  margin-bottom: 0;
+
+  .c-nav--header & {
+    display: flex;
+    gap: $space-l;
+    align-items: center;
+  }
+
+  .c-nav--logo & {
+    display: flex;
+    gap: $space-xs;
+    background-color: $color-primary;
+    color: white;
+    border-radius: 4rem;
+    align-items: center;
+    padding: $ms0;
+  }
+}
+
+.c-nav__link:any-link {
+  display: block;
+  font-weight: 500;
+  color: black;
+  text-decoration: none;
+  border-radius: $radius-m;
+
+  .c-nav--mobile & {
+    padding: $space-xxs $space-s;
+  }
+}
+
+.c-nav__link:hover {
+  color: $oc-blue-9;
+}
+
+.c-nav__link--active:any-link {
+  color: $color-primary;
+}
+
+/*
+    Components: Author
+    ---
+    The author component is used to display the author of an application
+*/
+
+.c-author {
+  display: flex;
+  align-items: center;
+  gap: $space-s;
+  margin-bottom: $space-m;
+}
+
+.c-author__image {
+  width: calc($baseline * 8);
+  aspect-ratio: 1/1;
+  border-radius: 100%;
+}
+
+.c-author__meta {
+  color: $color-text-lighter;
+}
+
+/*
+    Components: Buttons
+    ---
+    The button component is used to display buttons
+*/
+
+.c-button,
+.c-button:any-link {
+  display: inline-block;
+  padding: $space-xxs $space-s;
+  border-radius: $radius-m;
+  font-weight: 600;
+  text-decoration: none;
+  color: $oc-blue-0;
+  background-color: $color-primary-dark;
+  border: 1px solid $color-primary-dark;
+  transition: background-color 0.2s ease-in-out;
+
+  &:hover {
+    background-color: $color-primary;
+  }
+}
+
+.c-button--meta,
+.c-button--meta:any-link {
+  color: $color-text-light;
+  background-color: white;
+  border-color: $color-border-dark;
+
+  &:hover {
+    background-color: $oc-gray-0;
+  }
+}
+
+/*
+    Components: Links
+    ---
+    Special reusable link classes
+*/
+
+.c-link-bold {
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+/*
+    Components: Button group
+    ---
+    The button group component is used to display a group of buttons
+*/
+
+.c-button-group {
+  display: flex;
+  gap: $space-s;
+}
+
+/*
+    Components: Card
+    ---
+    The card component is used to display a card
+*/
+
+.c-card {
+  border-radius: $radius-l;
+  background-color: white;
+  // box-shadow: 0 2px 4px 0 rgb(0 0 0 / 0.1);
+  // box-shadow: 0 2px 4px 0 hsl(0 0% 0% / 0.1);
+  margin-bottom: $space-m;
+}
+
+.c-card__body {
+  padding: $space-m $space-m 0;
+  display: flow-root;
+
+  & + & {
+    border-top: 1px solid $color-border-light;
+  }
+}
+
+/*
+    Components: Attachments
+    ---
+    The attachments component is used to display a list of attachments
+*/
+
+.c-attachments {
+  border: 1px solid $color-border-light;
+  border-radius: $radius-m;
+}
+
+.c-attachments__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $space-xs;
+  align-items: center;
+  justify-content: space-between;
+  padding: $space-xs $space-s;
+
+  & + & {
+    border-top: 1px solid $color-border-light;
+  }
+}
+
+.c-attachments__icon {
+  fill: $oc-gray-5;
+  rotate: 45deg;
+  flex-shrink: 0;
+}
+
+.c-attachments__file {
+  display: flex;
+  align-items: center;
+  gap: $space-xxs;
+}
+
+.c-attachments__file-name {
+  overflow-wrap: anywhere;
+}
+
+/*
+    Components: Timeline
+    ---
+    The timeline component is used to display a list of timeline items
+*/
+
+.c-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: $space-m;
+  position: relative;
+
+  &::before {
+    content: '';
+    background-color: $color-border-light;
+    width: 2px;
+    position: absolute;
+    top: 2px;
+    bottom: calc($space-m + 2px);
+    left: calc($baseline * 3 - 1px);
+  }
+}
+
+.c-timeline__item {
+  display: flex;
+  gap: $space-xs;
+  align-items: flex-start;
+  position: relative;
+}
+
+.c-timeline__icon {
+  width: calc($baseline * 6);
+  aspect-ratio: 1/1;
+  border-radius: 100%;
+  background-color: $oc-gray-1;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: $color-text-light;
+  border: 2px solid white;
+
+  svg {
+    fill: currentColor;
+  }
+}
+
+.c-timeline__icon--advanced {
+  background-color: $color-primary-lightest;
+  color: $color-primary-dark;
+}
+
+.c-timeline__icon--complete {
+  background-color: $color-succes-lightest;
+  color: $color-succes-darkest;
+}
+
+.c-timeline__action {
+  margin-bottom: 0;
+}
+
+/*
+  Components: mobile nav
+  ---
+  The mobile nav component is used to display the mobile navigation
+*/
+
+.c-mobile-nav {
+  pointer-events: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 100;
+  overflow-y: auto;
+  padding-right: $space-m;
+
+  // @include mq(bp1) {
+  //   display: none;
+  // }
+}
+
+.c-mobile-nav__overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: black;
+  opacity: 0;
+  transition: all 0.2s ease;
+}
+
+.c-mobile-nav__body {
+  position: relative;
+  background-color: $color-primary-dark;
+  color: white;
+  padding: $space-m;
+  height: 100%;
+  // opacity: 0;
+  translate: -100% 0;
+  transition: all 0.2s ease;
+}
+
+/*
+  State: has-mobile-nav
+  ---
+  The has-mobile-nav state is to show the mobile nav and to prevent the body from scrolling when the mobile nav is open
+*/
+
+.has-mobile-nav {
+  overflow: hidden;
+
+  .c-mobile-nav {
+    pointer-events: auto;
+  }
+
+  .c-mobile-nav__overlay {
+    opacity: 0.25;
+    opacity: 0.5;
+    // opacity: 1;
+  }
+
+  .c-mobile-nav__body {
+    // opacity: 1;
+    translate: 0 0;
+  }
+}
+
+/*---------------------------------------/*
+ # UTILITIES
+/*---------------------------------------*/
+
+/*
+    Utilities: Colors
+    ---
+    Utility classes to set the color of an element
+*/
+
+.u-color-text-lighter {
+  color: $color-text-lighter;
+}
+
+/*
+    Utilities: Max widths
+    ---
+    max-width utility classes
+*/
+
+.u-max-width-s {
+  max-width: calc(600 / 16 * 1rem);
+}
+
+.u-max-width-m {
+  max-width: calc(960 / 16 * 1rem);
+}
+
+.u-max-width-l {
+  max-width: calc(1400 / 16 * 1rem);
+}
+
+/*
+    Utitlities: whitespace
+    ---
+    Utility classes to put specific margins and padding onto elements
+*/
+
+.u-pt-clear {
+  padding-top: 0;
+}
+
+.u-mb-clear {
+  margin-bottom: 0;
+}
+
+.u-mb-xxs {
+  margin-bottom: $space-xxs;
+}
+
+.u-mb-xs {
+  margin-bottom: $space-xs;
+}
+
+.u-mb-s {
+  margin-bottom: $space-s;
+}
+
+.u-mb-m {
+  margin-bottom: $space-m;
+}
+
+.u-mb-l {
+  margin-bottom: $space-l;
+}
+
+.u-mb-xl {
+  margin-bottom: $space-xl;
+}
+
+/*
+  Utilities: Font size
+  ---
+  Font size utility classes
+*/
+
+/*
+    Utilities: Widths
+    ---
+    Width utility classes
+*/
+
+.u-flex-basis-auto {
+  flex-basis: auto;
+}
+
+// Loop through the different columns
+@each $column in $columns {
+  // Generate the grid classes
+  @each $denominator, $numerator in $column {
+    // Begin creating a numerator for our fraction up until we hit the
+    // denominator.
+    @for $numerator from 1 through $denominator {
+      // Build a class in the format `.u-4-of-6`
+      .u-#{$numerator}-of-#{$denominator} {
+        flex-basis: calc(($numerator / $denominator) * 100%) !important;
+      }
+    }
+  }
+}
+
+// Loop through the different breakpoints
+@each $breakpoint, $value in $breakpoints {
+  @include mq($value) {
+    // Loop through the different columns
+    @each $column in $columns {
+      // Generate the grid classes
+      @each $denominator, $numerator in $column {
+        // Begin creating a numerator for our fraction up until we hit the
+        // denominator.
+        @for $numerator from 1 through $denominator {
+          // Build a class in the format `.u-4-of-6-bp1`
+          .u-#{$numerator}-of-#{$denominator}-#{$breakpoint} {
+            flex-basis: calc(($numerator / $denominator) * 100%) !important;
+          }
+        }
+      }
+    }
+  }
+}
+#sign:hover {
+  cursor: pointer;
+}

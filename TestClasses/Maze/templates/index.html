@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maze Game</title>
+</head>
+<body>
+    <h1>Maze Game</h1>
+    <pre>{{ maze }}</pre>
+    <form id="code-form">
+        <label for="code">Enter Code:</label>
+        <input type="text" id="code" name="code" required>
+        <button type="submit">Submit</button>
+    </form>
+    <div id="response"></div>
+    <script>
+        document.getElementById('code-form').onsubmit = async function(e) {
+            e.preventDefault();
+            const code = document.getElementById('code').value;
+            const response = await fetch('/validate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code }),
+            });
+            const data = await response.json();
+            document.getElementById('response').innerText = data.message;
+        };
+    </script>
+</body>
+</html>
