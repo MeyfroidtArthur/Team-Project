@@ -1427,6 +1427,8 @@ input::placeholder {
   flex-basis: auto;
 }
 
+
+
 // Loop through the different columns
 @each $column in $columns {
   // Generate the grid classes

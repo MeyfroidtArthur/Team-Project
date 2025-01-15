@@ -8,17 +8,51 @@ from flask_cors import CORS  # Import CORS
 app = Flask(__name__)
 CORS(app)  # Enable CORS for the entire app
 
-endpoint = '/api/v1'
 
-@app.route('/devices', methods=['GET'])
+@app.route('/devices', methods=['GET', 'POST'])
 def get_devices():
     if request.method == 'GET':
         data = DataRepository.get_devices()
         if data is None:
             return jsonify({'Devices': False}), 404
         return jsonify({'Devices': data}), 200
-    
 
+    elif request.method == 'POST':
+        payload = DataRepository.json_or_formdata(request)
+        name = payload.get('name')
+        macAdres = payload.get('macadres')
+        if not name or not macAdres:
+            return jsonify({'success': False, 'message': 'Missing required fields'}), 400
+        try:
+            DataRepository.create_device(name, macAdres)
+            return jsonify({'success': True, 'message': 'Device created successfully'}), 201
+        except Exception as e:
+            return jsonify({'success': False, 'message': str(e)}), 500
+
+    
+@app.route("/sendData", methods=['POST'])
+def send_data():
+    try:
+        payload = DataRepository.json_or_formdata(request)
+        if not payload:
+            return jsonify({'success': False, 'message': 'Invalid payload'}), 400
+        
+        sessionID = DataRepository.get_correct_sessionID("arthur") # Replace "lol" with actual dynamic value
+        deviceID = DataRepository.get_correct_deviceID("test")  # Replace "test" with actual dynamic value
+        deviceValue = payload.get('deviceValue')
+        
+        if not sessionID or not deviceID or not deviceValue:
+            return jsonify({'success': False, 'message': 'Missing required fields'}), 400
+        
+        # Send data to the sensors
+        DataRepository.sendData_sensors(sessionID, deviceID, deviceValue)
+        return jsonify({'success': True, 'message': 'Data sent successfully'}), 201
+        
+    except Exception as e:
+        return jsonify({'success': False, 'message': f'Error: {str(e)}'}), 500
+
+
+#sessions
 @app.route("/session", methods=['GET', 'POST'])
 def createsession():
     if request.method == "POST":
@@ -42,9 +76,6 @@ def createsession():
         except Exception as e:
             return jsonify({'success': False, 'message': str(e)}), 500
 
-
-
-
 @app.route("/update_session_eindtijd", methods = ['POST'])
 def updategame_endtime():
     if request.method == 'POST':
@@ -61,6 +92,7 @@ def updategame_endtime():
         else:
             return jsonify({'success': False, 'message': 'Failed to update end time'}), 500
 
+#games
 @app.route("/memorygame", methods=['POST'])
 def play_memorygame():
     try:
@@ -81,7 +113,7 @@ def play_memorygame():
     except Exception as e:
         return jsonify({"error": f"Unexpected error: {e}"}), 500
 
-
+#scoreboard
 @app.route("/scoreboard", methods=['GET'])
 def get_scoreboard():
     if request.method == "GET":
@@ -91,6 +123,15 @@ def get_scoreboard():
         return jsonify({'Scores': data}), 200
     
 
+@app.route("/get_avg_heartrate", methods = ['GET'])
+def get_avg_heartrate():
+    if request.method == "GET":
+        sessionID = DataRepository.get_correct_sessionID("My Group") # Replace "lol" with actual dynamic value
+        deviceID = DataRepository.get_correct_deviceID("test")
+        data = DataRepository.get_avg_heartrate(sessionID,deviceID)
+        if data is None:
+            return jsonify({'Error': False}), 404
+        return jsonify({'Avg heartrate': data}), 200
 
 
 if __name__ == '__main__':

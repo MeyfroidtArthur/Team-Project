@@ -1,6 +1,13 @@
 document.addEventListener("DOMContentLoaded", function () {
   const confirmButton = document.querySelector(".c-btn");
   const groepsnaamInput = document.getElementById("groepsnaam");
+  const errorDiv = document.getElementById("errordivID");
+
+  // Check if confirmButton exists before adding event listener
+  if (!confirmButton) {
+    displayError("Confirm button not found!");
+    return;
+  }
 
   // Callback function for successful response
   const onSuccess = function (response) {
@@ -11,13 +18,19 @@ document.addEventListener("DOMContentLoaded", function () {
         groepsnaam
       )}`;
     } else {
-      alert(`Error: ${response.message}`);
+      displayError(`Error: ${response.message}`);
     }
   };
 
   // Callback function for error handling
   const onError = function () {
-    alert("Something went wrong!");
+    displayError("Something went wrong!");
+  };
+
+  // Function to display error message in the specified div
+  const displayError = function (message) {
+    errorDiv.innerHTML = `<p class="error-message">${message}</p>`;
+    errorDiv.style.display = "block"; // Make the error div visible
   };
 
   // Attach an event listener to the 'Bevestigen' button
@@ -26,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Check if the input is empty
     if (!groepsnaam) {
-      alert("Groepsnaam is verplicht!");
+      displayError("Groepsnaam is verplicht!");
       return;
     }
 

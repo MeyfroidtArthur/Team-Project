@@ -4,17 +4,14 @@ from flask_socketio import SocketIO, emit
 from flask import Flask
 from flask_cors import CORS
 from threading import Thread
-
+from Repositories.DataRepository import DataRepository
 class BluetoothScanner:
-    async def scan_devices(self):
+    async def scan_knowndevices(self):
         self.scanner = BleakScanner()
-        DevicesKnown = {
-            1: "A0:9E:1A:91:18:BC",
-            2: "A0:9E:1A:91:18:DB",
-            3: "A0:9E:1A:91:18:E4",
-            4: "A0:9E:1A:91:18:72",
-            5: "A0:9E:1A:91:18:91"
-        }
+        DevicesKnown = {}
+        for devices in DataRepository.get_devices():
+            DevicesKnown[devices['name']] = devices['macadres']
+
         devices = await self.scanner.discover()
         FoundDevices = []
         if devices:
@@ -33,10 +30,20 @@ class BluetoothScanner:
             loop = asyncio.new_event_loop()  # Maak een nieuwe eventloop
             asyncio.set_event_loop(loop)    # Stel deze loop in voor de huidige thread
             try:
-                devices = loop.run_until_complete(self.scan_devices())
+                devices = loop.run_until_complete(self.scan_knowndevices())
                 devices.sort()
                 print(devices)
                 socketio.emit('B2F_Found_Devices', {"Devices":devices})
             finally:
                 loop.close()  # Sluit de eventloop als je klaar bent
+    async def scan_devices(self):
+        self.scanner = BleakScanner()
+        devices = await self.scanner.discover()
+        FoundDevices = []
+        if devices:
+            for device in devices:
+                if "Polar" in device.name:
+                    FoundDevices.append(device)
+        return FoundDevices
+
 
