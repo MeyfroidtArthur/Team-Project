@@ -9,7 +9,8 @@ class DataRepository:
         else:
             gegevens = request.form.to_dict()
         return gegevens
-    #gamemethods
+
+    #sessioncode
     @staticmethod
     def create_session(groepName, starttijd, eindtijd):
         sql = "INSERT INTO sessions (groepName, starttijd, eindtijd) VALUES (%s, %s, %s)"
@@ -23,6 +24,15 @@ class DataRepository:
         except Exception as e:
             print(f"Error getting sessions: {e}")
         return False
+    @staticmethod
+    def get_correct_sessionID(groupName):
+        try:
+            sql ="SELECT sessionID from sessions where groepName = %s"
+            params = [groupName]
+            return Database.get_one_row(sql,params)
+        except Exception as e:
+            print(f"Error groupName not found: {e}")
+            return False
 
     @staticmethod
     def update_end_time(sessionID, new_end_time):
@@ -36,6 +46,7 @@ class DataRepository:
             return False
         
     #scoreboard
+    @staticmethod
     def get_scores():
         sql = "SELECT gps.gameID, s.groepName, TIMESTAMPDIFF(SECOND, s.starttijd, s.eindtijd) AS sessionDurationInSeconds, gps.score FROM teamprojectdb.GamesPerSession gps JOIN teamprojectdb.Sessions s ON gps.sessionID = s.sessionID;"
         try:
@@ -44,8 +55,7 @@ class DataRepository:
             print(f"Error getting scores: {e}")
             return False
 
-    
-    #devices methods
+    #devices
     @staticmethod
     def get_devices():
         try:
@@ -53,4 +63,23 @@ class DataRepository:
             return Database.get_rows(sql)
         except Exception as e:
             print(f"Error getting devices: {e}")
+            return False
+        
+    @staticmethod
+    def get_correct_deviceID(devicename):
+        try:
+            params = [devicename]
+            sql = 'SELECT deviceID from devices where name = %s '
+            return Database.get_one_row(sql,params)
+        except Exception as e:
+            print(f"Error device name not found {e}")
+        
+    @staticmethod 
+    def sendData_sensors(sessionID,deviceID,deviceValue):
+        try:
+            sql = "INSERT INTO devicespersession (sessionID, deviceID, deviceValue) VALUES (%s, %s, %s)"
+            params = [sessionID,deviceID,deviceValue]
+            return Database.execute_sql(sql,params)
+        except Exception as e:
+            print(f"Error sending device data: {e}")
             return False

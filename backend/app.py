@@ -8,8 +8,8 @@ from flask_cors import CORS  # Import CORS
 app = Flask(__name__)
 CORS(app)  # Enable CORS for the entire app
 
-endpoint = '/api/v1'
 
+#devices
 @app.route('/devices', methods=['GET'])
 def get_devices():
     if request.method == 'GET':
@@ -18,7 +18,29 @@ def get_devices():
             return jsonify({'Devices': False}), 404
         return jsonify({'Devices': data}), 200
     
+@app.route("/sendData", methods=['POST'])
+def send_data():
+    try:
+        payload = DataRepository.json_or_formdata(request)
+        if not payload:
+            return jsonify({'success': False, 'message': 'Invalid payload'}), 400
+        
+        sessionID = DataRepository.get_correct_sessionID("asfad")  # Replace "lol" with actual dynamic value
+        deviceID = DataRepository.get_correct_deviceID("test")  # Replace "test" with actual dynamic value
+        deviceValue = payload.get('deviceValue')
+        
+        if not sessionID or not deviceID or not deviceValue:
+            return jsonify({'success': False, 'message': 'Missing required fields'}), 400
+        
+        # Send data to the sensors
+        DataRepository.sendData_sensors(sessionID, deviceID, deviceValue)
+        return jsonify({'success': True, 'message': 'Data sent successfully'}), 201
+        
+    except Exception as e:
+        return jsonify({'success': False, 'message': f'Error: {str(e)}'}), 500
 
+
+#sessions
 @app.route("/session", methods=['GET', 'POST'])
 def createsession():
     if request.method == "POST":
@@ -42,9 +64,6 @@ def createsession():
         except Exception as e:
             return jsonify({'success': False, 'message': str(e)}), 500
 
-
-
-
 @app.route("/update_session_eindtijd", methods = ['POST'])
 def updategame_endtime():
     if request.method == 'POST':
@@ -61,6 +80,7 @@ def updategame_endtime():
         else:
             return jsonify({'success': False, 'message': 'Failed to update end time'}), 500
 
+#games
 @app.route("/memorygame", methods=['POST'])
 def play_memorygame():
     try:
@@ -81,7 +101,7 @@ def play_memorygame():
     except Exception as e:
         return jsonify({"error": f"Unexpected error: {e}"}), 500
 
-
+#scoreboard
 @app.route("/scoreboard", methods=['GET'])
 def get_scoreboard():
     if request.method == "GET":

@@ -2,6 +2,12 @@ document.addEventListener("DOMContentLoaded", function () {
   const confirmButton = document.querySelector(".c-btn");
   const groepsnaamInput = document.getElementById("groepsnaam");
 
+  // Check if confirmButton exists before adding event listener
+  if (!confirmButton) {
+    console.error("Confirm button not found!");
+    return;
+  }
+
   // Callback function for successful response
   const onSuccess = function (response) {
     if (response.success) {
