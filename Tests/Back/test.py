@@ -50,6 +50,7 @@ def connect_task():
     loop = asyncio.new_event_loop()  # Create a new event loop for ConnectBluetooth
     asyncio.set_event_loop(loop)  # Set this loop as the current event loop
     connect.Read_Devices(socketio)
+    
 def combined_task():
     bluetooth_task()
     connect_task()
