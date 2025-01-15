@@ -37,7 +37,7 @@ def send_data():
         if not payload:
             return jsonify({'success': False, 'message': 'Invalid payload'}), 400
         
-        sessionID = DataRepository.get_correct_sessionID("sa") # Replace "lol" with actual dynamic value
+        sessionID = DataRepository.get_correct_sessionID("arthur") # Replace "lol" with actual dynamic value
         deviceID = DataRepository.get_correct_deviceID("test")  # Replace "test" with actual dynamic value
         deviceValue = payload.get('deviceValue')
         
