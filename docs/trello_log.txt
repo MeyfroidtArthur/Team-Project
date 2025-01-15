@@ -51,11 +51,12 @@ Jakub backend memory game, morse code, maze begonnen
 
 dag 3
 
-Yoran Functionele analyse, powerpoint Trello, fixen Trello, header verder afwerken
+Yoran Functionele analyse, powerpoint Trello aangepast, fixen Trello, instellingen aan gewerkt maar nog niet af = 2
 
-Jakub powerpoint, backend van session aan te maken verbonden met frontend en dat er op volgende pagina weergegeven wordt en in databank opgeslaan wordt, nu:
-bezig met met test api met dummy data te maken om sensoren in databse in te lezen met correcte device id en session id
+Jakub powerpoint nog niet af , backend session, error handling backend, api voor gemiddelde = 3
 
-Arthur design document, wireframe fixt
+Arthur design document, wireframe fixt, backend fix nog niet = 2
+
+= 7
 
 dag 4
