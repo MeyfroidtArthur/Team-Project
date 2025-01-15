@@ -2,9 +2,12 @@ from flask import Flask, jsonify, request
 from Repositories.DataRepository import DataRepository
 from Classes.Memorygame import MemoryGame
 import mysql.connector
-
+from datetime import datetime
+from flask_cors import CORS  # Import CORS
 
 app = Flask(__name__)
+CORS(app)  # Enable CORS for the entire app
+
 endpoint = '/api/v1'
 
 @app.route('/devices', methods=['GET'])
@@ -16,23 +19,31 @@ def get_devices():
         return jsonify({'Devices': data}), 200
     
 
-@app.route("/session",methods=['GET','POST'])
+@app.route("/session", methods=['GET', 'POST'])
 def createsession():
-    if request.method =="GET":
-        pass
-    elif request.method == "POST":
+    if request.method == "POST":
         payload = DataRepository.json_or_formdata(request)
 
-        groepName = payload.get('groepName')
-        starttijd = payload.get('starttijd')
-        eindtijd = payload.get('eindtijd')
-        if not groepName or not starttijd or not eindtijd:
+        groepsnaam = payload.get('groepsnaam')
+        if not groepsnaam:
             return jsonify({'success': False, 'message': 'Missing required fields'}), 400
+
+        # Get all existing sessions and check if the groepsnaam is unique
+        existing_sessions = DataRepository.get_all_sessions()
+        for session in existing_sessions:
+            # Assuming 'groepsnaam' is a field in the session data
+            if session['groepName'] == groepsnaam:
+                return jsonify({'success': False, 'message': 'Groepsnaam already exists'}), 400
+        
         try:
-            DataRepository.create_game(groepName, starttijd, eindtijd)
+            # Create game session if the name is unique
+            DataRepository.create_session(groepsnaam, datetime.now(), datetime.now())
             return jsonify({'success': True, 'message': 'Game created successfully'}), 201
         except Exception as e:
             return jsonify({'success': False, 'message': str(e)}), 500
+
+
+
 
 @app.route("/update_session_eindtijd", methods = ['POST'])
 def updategame_endtime():

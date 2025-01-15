@@ -11,11 +11,19 @@ class DataRepository:
         return gegevens
     #gamemethods
     @staticmethod
-    def create_game(groepName, starttijd, eindtijd):
+    def create_session(groepName, starttijd, eindtijd):
         sql = "INSERT INTO sessions (groepName, starttijd, eindtijd) VALUES (%s, %s, %s)"
         params = [groepName, starttijd, eindtijd]
         return Database.execute_sql(sql, params)
     
+    def get_all_sessions():
+        sql = "SELECT * FROM sessions"
+        try:
+            return Database.get_rows(sql)
+        except Exception as e:
+            print(f"Error getting sessions: {e}")
+        return False
+
     @staticmethod
     def update_end_time(sessionID, new_end_time):
         sql = "UPDATE sessions SET eindtijd = %s WHERE  = %s"
