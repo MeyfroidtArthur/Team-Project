@@ -307,6 +307,10 @@ input::placeholder {
  # OBJECTS
 /*---------------------------------------*/
 
+.c-reset {
+  margin-bottom: 0;
+}
+
 /*
     Objects: list reset
     ---
@@ -566,12 +570,23 @@ input::placeholder {
 */
 
 .c-logo {
-  // margin-bottom: 0;
   display: flex;
+  align-items: center; // Zorgt ervoor dat afbeelding en tekst op één lijn staan
+  gap: 1rem;
+
+  // Optioneel: Beperking op de maximale grootte van de hele logo-container
+  max-width: 100%;
 }
 
-.c-logo__title{
+.c-logo__icon {
+  width: 40px; // Vul de beschikbare ruimte
+  height: auto; // Behoud de proporties
+}
+
+.c-logo__title {
   margin-bottom: 0;
+  font-size: 1.3rem;
+  font-weight: bold;
 }
 
 .c-logo__link {
@@ -593,10 +608,27 @@ input::placeholder {
 /*
   Components: Timer
 */
-.c-timer{
+.c-timer {
+  position: absolute; // Maak het mogelijk om deze vrij te centreren
+  left: 50%; // Horizontaal naar het midden
+  transform: translateX(-50%); // Corrigeer de positie naar het echte midden
   display: flex;
   align-items: center;
   flex-direction: column;
+  text-align: center;
+  @include mq(bp1, max) {
+    position: static;
+    transform: none;
+  }
+}
+
+.c-timer__clock {
+  margin: 1rem 0;
+}
+
+.c-timer__name {
+  margin-bottom: 1rem;
+  font-weight: bold;
 }
 
 /*
@@ -607,11 +639,16 @@ input::placeholder {
 
 .c-header {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  align-items: center; // Zorgt dat alles verticaal gecentreerd staat
+  justify-content: space-between; // Verdeel de logo, timer en buttons
+  position: relative; // Maakt de header een referentie voor absolute positionering
+  padding: 0 1rem; // Optionele padding voor wat ruimte
+  height: 6rem; // Instelbare hoogte van de header
+  border-bottom: 1px solid rgba($color-primary, 0.5);
 
   @include mq(bp1, max) {
     justify-content: space-between;
+    position: static;
   }
 }
 
@@ -792,13 +829,36 @@ input::placeholder {
   }
 }
 
+.c-btn__small {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the content (text and arrow) initially */
+  padding: $space-xxs $space-l;
+  background-color: $color-primary;
+  border-radius: $space-l;
+  color: white;
+  border: 2px solid;
+  // width: 15.5rem;
+  position: relative;
+  transition: background-color 0.3s ease; /* Smooth background transition */
+
+  @include mq(bp1, max) {
+    width: auto;
+  }
+}
+
+.c-btn__small:hover {
+  cursor: pointer;
+  background-color: darken($color-primary, 10%); /* Darken background color */
+}
+
 .c-btn:hover {
   cursor: pointer;
   background-color: darken($color-primary, 10%); /* Darken background color */
 }
 
 .c-btn::after {
-  content: "→"; /* Unicode arrow */
+  content: '→'; /* Unicode arrow */
   opacity: 0; /* Initially hidden */
   margin-left: -0.5rem; /* No space reserved initially */
   transition: opacity 0.3s ease, margin-left 0.3s ease; /* Smooth appearance and movement */
@@ -814,8 +874,33 @@ input::placeholder {
   transition: transform 0.3s ease; /* Smooth transition */
 }
 
+.c-buttons {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+}
 
+/*
+  Components: Points
+*/
+.c-points {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the content (text and arrow) initially */
+  padding: $space-xxs $space-s;
+  background-color: $color-primary-light;
+  border-radius: $space-l;
+  color: black;
+  border: 2px solid $color-primary;
+  // width: 15.5rem;
+  position: relative;
+  transition: background-color 0.3s ease; /* Smooth background transition */
 
+  @include mq(bp1, max) {
+    width: auto;
+  }
+}
 
 /*
   Components: Main
@@ -839,7 +924,7 @@ input::placeholder {
   flex-direction: column;
   // background-color: lightgray;
   width: 650px;
-    @include mq(bp1, max) {
+  @include mq(bp1, max) {
     width: 50%;
   }
   text-align: center;
@@ -856,7 +941,7 @@ input::placeholder {
 */
 .c-input-groupname {
   width: 500px;
-    @include mq(bp1, max) {
+  @include mq(bp1, max) {
     width: 100%;
   }
 }
