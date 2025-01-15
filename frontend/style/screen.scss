@@ -629,6 +629,17 @@ input::placeholder {
 .c-bold {
   margin-bottom: 1rem;
   font-weight: bold;
+  &--big {
+    font-size: medium;
+    font-weight: bold;
+    margin: 1rem;
+  }
+
+  &--title{
+    font-size: large;
+    font-weight: bold;
+    margin: 1rem;
+  }
 }
 
 /*
@@ -766,19 +777,85 @@ input::placeholder {
   Components: c-player_checkbox
 */
 
-.c-player_checkbox {
+.c-form__player {
   display: flex;
+  gap: 1rem;
+}
+
+.c-form__player--container {
+  position: relative;
+  display: inline-block;
+}
+
+.c-form__player--circle {
+  background-color: $color-primary-light;
+  color: $oc-gray-7;
+  border: 2px solid $oc-gray-7;
+  border-radius: 50%;
+  width: 10rem;
+  height: 10rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.c-form__player--checkbox {
+  position: absolute;
+  bottom: 1rem;
+  left: 9.5rem;
+  cursor: pointer;
+
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid $oc-gray-7;
+  border-radius: 0.5rem;
+  background-color: #fff;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.c-form__player--checkbox:checked {
+  background-color: $color-primary;
+  border-color: $color-primary;
+}
+
+.c-form__player--checkbox:checked::after {
+  content: '';
+  position: absolute;
+  top: 0.2rem;
+  left: 0.45rem;
+  width: 0.5rem;
+  height: 0.9rem;
+  border: solid white;
+  border-width: 0 0.2rem 0.2rem 0;
+  transform: rotate(45deg);
+}
+
+.c-form__player--checkbox:checked + .c-form__player--circle {
+  background-color: $color-primary-light;
+  border-color: $color-primary;
+  color: $color-primary;
 }
 
 /*
-  Components: form
+  Components: radio
 */
 
-.c-form {
+.c-radio {
   display: flex; // Zorgt ervoor dat de radio knoppen naast elkaar staan
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  // max-width: 10rem;
 }
 
-.c-form__link {
+.c-radio__link {
   display: flex; // Maakt de label een flex container
   align-items: center;
   justify-content: center;
@@ -791,32 +868,41 @@ input::placeholder {
   border: 2px solid $color-primary; // Border voor de knoppen
 }
 
-.c-form__link:first-child {
+.c-radio__link:first-child {
   border-top-right-radius: 0; // Geen afronding aan de rechter bovenhoek voor eerste knop
   border-bottom-right-radius: 0; // Geen afronding aan de rechter onderhoek voor eerste knop
   // border-right: 0; // Verwijdert de rechter rand van de eerste knop
 }
 
-.c-form__link:nth-child(2) {
+.c-radio__link:nth-child(2) {
   border-top-left-radius: 0; // Geen afronding aan de linker bovenhoek voor tweede knop
   border-bottom-left-radius: 0; // Geen afronding aan de linker onderhoek voor tweede knop
   border-left: 0; // Verwijdert de linker rand van de tweede knop
 }
 
-.c-form__link--select {
+.c-radio__link--select {
   display: none; // Verbergt de echte radio buttons
 }
 
-.c-form__link:has(.c-form__link--select:checked) {
+.c-radio__link:has(.c-radio__link--select:checked) {
   background-color: $color-primary; // Groene kleur wanneer geselecteerd
   color: white;
 }
 
-.c-form__link span {
+.c-radio__link span {
   display: inline-block;
   width: 100%;
 }
-
+/*
+  Components: form
+*/
+.c-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 1rem;
+}
 /*
   Components: svg
 */
@@ -852,6 +938,7 @@ input::placeholder {
   color: white;
   border: 2px solid;
   min-width: 15.5rem; /* Stel een minimale breedte in */
+  max-width: 20rem;
   position: relative;
   transition: background-color 0.3s ease; /* Smooth background transition */
 
@@ -870,9 +957,11 @@ input::placeholder {
     color: $color-primary;
     border: 2px solid $color-primary;
     gap: 0.5rem;
-    min-width: 15.5rem; /* Stel een minimale breedte in */
+    min-width: 16rem; /* Stel een minimale breedte in */
+    max-width: 20rem;
     position: relative;
     transition: background-color 0.3s ease; /* Smooth background transition */
+    margin-bottom: 1rem;
   }
 
   &:hover {
@@ -935,6 +1024,15 @@ input::placeholder {
 }
 
 /*
+  Components: Loadbar
+*/
+.c-loadbar__bar{
+  padding: .5rem 16rem;
+  border: 2px solid $color-primary;
+  border-radius: $space-l;
+}
+
+/*
   Components: Points
 */
 .c-points {
@@ -972,6 +1070,7 @@ input::placeholder {
   display: flex;
   flex-direction: column;
   align-items: center;
+  margin-top: 10rem;
 }
 /*
   Components: chart
@@ -1426,8 +1525,6 @@ input::placeholder {
 .u-flex-basis-auto {
   flex-basis: auto;
 }
-
-
 
 // Loop through the different columns
 @each $column in $columns {

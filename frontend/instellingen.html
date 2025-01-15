@@ -11,7 +11,7 @@
         crossorigin="anonymous"></script>
     <script src="script/app.js"></script>
     <script src="script/datahandler.js"></script>
-    <script src="script/instellingen.js"></script> 
+    <script src="script/instellingen.js"></script>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 
@@ -31,22 +31,22 @@
         </div>
     </header>
     <main class="c-main">
-        <h2>Instellingen</h2>
+        <h2 class="c-bold--title">Instellingen</h2>
         <p>Selecteer de moeilijkheidsgraad en duid aan welke hartslagmeters er gebruikt worden. Let op! De
             hartslagmeters moeten
             aan staan.</p>
-        <form>
-            <div class="c-form">
-                <label class="c-form__link">
-                    <input class="c-form__link--select" type="radio" name="difficulty" value="Makkelijk" checked />
+        <form class="c-form">
+            <div class="c-radio">
+                <label class="c-radio__link">
+                    <input class="c-radio__link--select" type="radio" name="difficulty" value="Makkelijk" checked />
                     <span>Makkelijk</span>
                 </label>
-                <label class="c-form__link">
-                    <input class="c-form__link--select" type="radio" name="difficulty" value="Moeilijk" />
+                <label class="c-radio__link">
+                    <input class="c-radio__link--select" type="radio" name="difficulty" value="Moeilijk" />
                     <span>Moeilijk</span>
                 </label>
             </div>
-            <p class="c-bold">Selecteer de hartslagmeters</p>
+            <p class="c-bold--big">Selecteer de hartslagmeters</p>
             <button class="o-button-reset c-btn--white">
                 <svg class="c-btn--icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"
                     xmlns="http://www.w3.org/2000/svg">
@@ -56,24 +56,33 @@
                 </svg>
                 Zoek hartslagmeters
             </button>
-            <div class="c-player_checkbox">
-                <label>
-                    <input type="checkbox" name="players" value="player1"> Speler 1
+            <div class="c-form__player">
+                <label class="c-form__player--container">
+                    <input class="c-form__player--checkbox" type="checkbox" name="players" value="player1">
+                    <p class="c-form__player--circle">Speler 1</p>
                 </label>
-                <label>
-                    <input type="checkbox" name="players" value="player2"> Speler 2
+                <label class="c-form__player--container">
+                    <input class="c-form__player--checkbox" type="checkbox" name="players" value="player2">
+                    <p class="c-form__player--circle">Speler 2</p>
                 </label>
-                <label>
-                    <input type="checkbox" name="players" value="player3"> Speler 3
+                <label class="c-form__player--container">
+                    <input class="c-form__player--checkbox" type="checkbox" name="players" value="player3">
+                    <p class="c-form__player--circle">Speler 3</p>
                 </label>
-                <label>
-                    <input type="checkbox" name="players" value="player4"> Speler 4
+                <label class="c-form__player--container">
+                    <input class="c-form__player--checkbox" type="checkbox" name="players" value="player4">
+                    <p class="c-form__player--circle">Speler 4</p>
                 </label>
-                <label>
-                    <input type="checkbox" name="players" value="player5"> Speler 5
+                <label class="c-form__player--container">
+                    <input class="c-form__player--checkbox" type="checkbox" name="players" value="player5">
+                    <p class="c-form__player--circle">Speler 5</p>
                 </label>
             </div>
-            <button>Start (minimum 2 spelers)</button>
+            <div class="c-loadbar">
+                <p class="c-loadbar__text">Bluetooth-apparaten laden ...</p>
+                <div class="c-loadbar__bar"></div>
+            </div>
+            <button class="c-btn">Start (minimum 2 spelers)</button>
         </form>
 
 
