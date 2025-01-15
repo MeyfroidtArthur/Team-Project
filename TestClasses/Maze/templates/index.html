@@ -4,56 +4,28 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Maze Game</title>
-    <style>
-        table { border-collapse: collapse; }
-        td { width: 40px; height: 40px; text-align: center; border: 1px solid #000; }
-        .start { background-color: green; color: white; }
-        .end { background-color: red; color: white; }
-    </style>
 </head>
 <body>
-
-<h1>Maze Game</h1>
-
-<table>
-    {% for row in maze %}
-    <tr>
-        {% for cell in row %}
-        <td class="{{ 'start' if cell == 'S' else 'end' if cell == 'E' else '' }}">
-            {{ cell }}
-        </td>
-        {% endfor %}
-    </tr>
-    {% endfor %}
-</table>
-
-<form id="mazeForm">
-    <label for="path">Enter your path (e.g., [(0,0), (0,1), ...]):</label><br>
-    <input type="text" id="path" name="path"><br><br>
-    <input type="submit" value="Submit">
-</form>
-
-<script>
-    document.getElementById('mazeForm').addEventListener('submit', function(e) {
-        e.preventDefault();
-        
-        const path = document.getElementById('path').value;
-        
-        fetch('/submit', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-            body: new URLSearchParams({ 'path': path })
-        })
-        .then(response => response.json())
-        .then(data => {
-            if (data.result === 'win') {
-                alert('You won! The code is: ' + data.code);
-            } else {
-                alert('You lost! ' + data.message);
-            }
-        });
-    });
-</script>
-
+    <h1>Maze Game</h1>
+    <pre>{{ maze }}</pre>
+    <form id="code-form">
+        <label for="code">Enter Code:</label>
+        <input type="text" id="code" name="code" required>
+        <button type="submit">Submit</button>
+    </form>
+    <div id="response"></div>
+    <script>
+        document.getElementById('code-form').onsubmit = async function(e) {
+            e.preventDefault();
+            const code = document.getElementById('code').value;
+            const response = await fetch('/validate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code }),
+            });
+            const data = await response.json();
+            document.getElementById('response').innerText = data.message;
+        };
+    </script>
 </body>
 </html>
