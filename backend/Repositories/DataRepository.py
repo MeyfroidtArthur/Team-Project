@@ -114,3 +114,13 @@ class DataRepository:
             print(f"Error sending device data: {e}")
             return False
 
+    @staticmethod 
+    def get_avg_heartrate(sessionID,deviceID):
+        try:
+            sql = "SELECT AVG(deviceValue) FROM devicespersession WHERE sessionID = %s AND deviceID = %s"
+            params = [sessionID,deviceID]
+            result =  Database.get_one_row(sql,params)
+            return result['AVG(deviceValue)']
+        except Exception as e:
+            print(f"Error sessionID or deviceID not found: {e}")
+            return False
