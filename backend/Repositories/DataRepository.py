@@ -24,15 +24,25 @@ class DataRepository:
         except Exception as e:
             print(f"Error getting sessions: {e}")
         return False
+    
     @staticmethod
     def get_correct_sessionID(groupName):
         try:
-            sql ="SELECT sessionID from sessions where groepName = %s"
+            sql = "SELECT sessionID FROM sessions WHERE groepName = %s"
             params = [groupName]
-            return Database.get_one_row(sql,params)
+            
+            # Assuming Database.get_one_row returns a dictionary-like object or a tuple
+            result = Database.get_one_row(sql, params)
+            
+            if result:
+                # Return sessionID, assuming result is a dictionary
+                return result['sessionID']  # Adjust based on your result format
+            else:
+                print(f"No session found for group '{groupName}'.")
+                return None
         except Exception as e:
-            print(f"Error groupName not found: {e}")
-            return False
+            print(f"Error fetching session ID for group '{groupName}': {e}")
+            return None
 
     @staticmethod
     def update_end_time(sessionID, new_end_time):
@@ -69,17 +79,33 @@ class DataRepository:
     def get_correct_deviceID(devicename):
         try:
             params = [devicename]
-            sql = 'SELECT deviceID from devices where name = %s '
-            return Database.get_one_row(sql,params)
+            sql = 'SELECT deviceID FROM devices WHERE name = %s'
+            
+            # Fetch the result
+            result = Database.get_one_row(sql, params)
+            
+            # Extract and return the deviceID as an integer
+            if result and 'deviceID' in result:
+                return result['deviceID']
+            else:
+                print(f"Device name '{devicename}' not found.")
+                return None
         except Exception as e:
-            print(f"Error device name not found {e}")
+            print(f"Error fetching deviceID for name '{devicename}': {e}")
+            return None
+
         
-    @staticmethod 
-    def sendData_sensors(sessionID,deviceID,deviceValue):
+    @staticmethod
+    def sendData_sensors(sessionID, deviceID, deviceValue):
         try:
-            sql = "INSERT INTO devicespersession (sessionID, deviceID, deviceValue) VALUES (%s, %s, %s)"
-            params = [sessionID,deviceID,deviceValue]
-            return Database.execute_sql(sql,params)
+            # SQL query to insert data into the database
+            sql = "INSERT INTO DevicesPerSession (sessionID, deviceID, deviceValue) VALUES (%s, %s, %s)"
+            params = [sessionID, deviceID, deviceValue]
+        
+            # Execute the query
+            return Database.execute_sql(sql, params) 
         except Exception as e:
+            # Log the error (or print for now)
             print(f"Error sending device data: {e}")
             return False
+
