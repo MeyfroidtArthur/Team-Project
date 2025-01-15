@@ -1,0 +1,54 @@
+week 1
+
+dag 1
+
+Jakub ux
+
+yoran eerste wireframe design
+
+Arthur Bluetooth
+
+dag 2
+
+Arthur sensors inlezen
+
+Jakub database
+
+yoran wireframes
+
+dag 3
+yoran wireframes
+
+Arthur wireframes
+
+jakub database
+
+dag 4
+
+Arthur flows gemaakt, backend sensors
+
+yoran wireframe aangepast na consult
+
+Jakub bakend session eindtijd,
+
+week 2
+
+dag 1
+
+Arthur meerdere sensors inlezen
+
+yoran usertests geimplemnteerd in wireframe
+
+Jakob kitkraken
+
+dag 2
+
+Arthur database en error handeling
+
+yoran frontend, startpagina en header
+
+Jakub backend memory game, morse code, maze begonnen
+
+dag 3
+
+dag 4

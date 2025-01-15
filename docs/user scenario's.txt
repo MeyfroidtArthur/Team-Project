@@ -5,18 +5,18 @@ scenario: je wilt een makkelijke game spelen met 3
     Remarks:
 	groep 1:
 	Morse code wat groter zetten +
-	Dolhof onduidelijk 
+	Dolhof onduidelijk
 	afsluiten gelukt +
     groep 2:
     morsecode mss beetj grooter zette +
     maak het misschien wat duidelijker +
     goed gezien van tijd (duideijk) +
-    doolhof onduidelijk 
+    doolhof onduidelijk
     gummy bearen mss moeilijker maken +
     voor deze +
     mss wa tips toeveogen als als iemand vast zit(nice to have)\
     code is duidelijkerhersterten is duidelijker +
-    Wat meer uitleg oiver de oefeningen 
+    Wat meer uitleg oiver de oefeningen
     wat meer kleur(mss)
     groep 3:
     moorse code oplossen en spaties tussen zetten +
