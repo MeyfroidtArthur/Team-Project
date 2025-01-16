@@ -6,8 +6,12 @@ from datetime import datetime
 from flask_cors import CORS  # Import CORS
 
 app = Flask(__name__)
+app.config['SECRET_KEY'] = 'HELLOTHISISSCERET'
 CORS(app)  # Enable CORS for the entire app
 
+@app.route('/')
+def hallo():
+    return "Server is running, er zijn momenteel geen API endpoints beschikbaar."
 
 @app.route('/devices', methods=['GET', 'POST'])
 def get_devices():
@@ -37,8 +41,8 @@ def send_data():
         if not payload:
             return jsonify({'success': False, 'message': 'Invalid payload'}), 400
         
-        sessionID = DataRepository.get_correct_sessionID("sa") # Replace "lol" with actual dynamic value
-        deviceID = DataRepository.get_correct_deviceID("test")  # Replace "test" with actual dynamic value
+        sessionID = payload.get('sessionID')
+        deviceID = payload.get('deviceID')
         deviceValue = payload.get('deviceValue')
         
         if not sessionID or not deviceID or not deviceValue:
@@ -57,24 +61,23 @@ def send_data():
 def createsession():
     if request.method == "POST":
         payload = DataRepository.json_or_formdata(request)
-
         groepsnaam = payload.get('groepsnaam')
-        if not groepsnaam:
-            return jsonify({'success': False, 'message': 'Missing required fields'}), 400
-
         # Get all existing sessions and check if the groepsnaam is unique
         existing_sessions = DataRepository.get_all_sessions()
         for session in existing_sessions:
             # Assuming 'groepsnaam' is a field in the session data
             if session['groepName'] == groepsnaam:
-                return jsonify({'success': False, 'message': 'Groepsnaam already exists'}), 400
-        
+                return jsonify({'success': False, 'message': 'Groepsnaam already exists'}), 400  
         try:
-            # Create game session if the name is unique
-            DataRepository.create_session(groepsnaam, datetime.now(), datetime.now())
+            DataRepository.create_session(groepsnaam, datetime.now())
             return jsonify({'success': True, 'message': 'Game created successfully'}), 201
         except Exception as e:
             return jsonify({'success': False, 'message': str(e)}), 500
+    if request.method == "GET":
+        data = DataRepository.get_all_sessions()
+        if data is None:
+            return jsonify({'Sessions': False}), 404
+        return jsonify({'Sessions': data}), 200
 
 @app.route("/update_session_eindtijd", methods = ['POST'])
 def updategame_endtime():
@@ -121,9 +124,6 @@ def get_scoreboard():
         if data is None:
             return jsonify({'Scores': False}), 404
         return jsonify({'Scores': data}), 200
-    
-
-
 
 if __name__ == '__main__':
     app.run(debug=True)

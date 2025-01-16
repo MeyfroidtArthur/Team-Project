@@ -12,11 +12,12 @@ class DataRepository:
 
     #sessioncode
     @staticmethod
-    def create_session(groepName, starttijd, eindtijd):
-        sql = "INSERT INTO sessions (groepName, starttijd, eindtijd) VALUES (%s, %s, %s)"
-        params = [groepName, starttijd, eindtijd]
+    def create_session(groepName, starttijd):
+        sql = "INSERT INTO sessions (groepName, starttijd) VALUES (%s, %s)"
+        params = [groepName, starttijd]
         return Database.execute_sql(sql, params)
     
+    @staticmethod
     def get_all_sessions():
         sql = "SELECT * FROM sessions"
         try:
@@ -26,22 +27,15 @@ class DataRepository:
         return False
     
     @staticmethod
-    def get_correct_sessionID(groupName):
+    def get_session_by_ID(id):
         try:
-            sql = "SELECT sessionID FROM sessions WHERE groepName = %s"
-            params = [groupName]
-            
+            sql = "SELECT sessionID, groepName, starttijd FROM sessions WHERE sessionID = %s"
+            params = [id]
             # Assuming Database.get_one_row returns a dictionary-like object or a tuple
             result = Database.get_one_row(sql, params)
-            
-            if result:
-                # Return sessionID, assuming result is a dictionary
-                return result['sessionID']  # Adjust based on your result format
-            else:
-                print(f"No session found for group '{groupName}'.")
-                return None
+            return result
         except Exception as e:
-            print(f"Error fetching session ID for group '{groupName}': {e}")
+            print(f"Error fetching session for Id: {id}: {e}")
             return None
 
     @staticmethod
@@ -73,12 +67,8 @@ class DataRepository:
 
     @staticmethod
     def get_devices():
-        try:
-            sql = "SELECT * from devices"
-            return Database.get_rows(sql)
-        except Exception as e:
-            print(f"Error getting devices: {e}")
-            return False
+        sql = "SELECT * from devices"
+        return Database.get_rows(sql)
         
     @staticmethod
     def get_correct_deviceID(devicename):
