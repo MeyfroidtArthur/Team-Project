@@ -1,17 +1,24 @@
 from flask import Flask, jsonify, request
 from Repositories.DataRepository import DataRepository
 from Classes.Memorygame import MemoryGame
+from Classes.Maze import Maze
+from Classes.Memorygame import MemoryGame
 import mysql.connector
 from datetime import datetime
 from flask_cors import CORS  # Import CORS
+import random
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'HELLOTHISISSCERET'
 CORS(app)  # Enable CORS for the entire app
 
+game = MemoryGame(display_time=3)
+
+
 @app.route('/')
 def hallo():
     return "Server is running, er zijn momenteel geen API endpoints beschikbaar."
+
 
 @app.route('/devices', methods=['GET', 'POST'])
 def get_devices():
@@ -41,8 +48,10 @@ def send_data():
         if not payload:
             return jsonify({'success': False, 'message': 'Invalid payload'}), 400
         
+
         sessionID = payload.get('sessionID')
         deviceID = payload.get('deviceID')
+
         deviceValue = payload.get('deviceValue')
         
         if not sessionID or not deviceID or not deviceValue:
@@ -116,6 +125,47 @@ def play_memorygame():
     except Exception as e:
         return jsonify({"error": f"Unexpected error: {e}"}), 500
 
+@app.route("/maze")
+def maze():
+    global maze_instance
+    # Generate maze with a random seed for unique codes
+    seed = random.randint(1, 1000000)
+    maze_instance = Maze(31, 21, seed=seed)
+    maze_instance.generate_maze()
+    # Return maze as JSON
+    return jsonify({"maze": maze_instance.get_maze_string()})
+
+
+@app.route("/validate", methods=["POST"])
+def validate():
+    user_code = request.json.get("code")
+    if maze_instance.validate_code(user_code):
+        return jsonify({"status": "success", "message": "Correct code!"})
+    return jsonify({"status": "error", "message": "Incorrect code. Try again."})
+
+
+#memorygame
+@app.route('/get_number', methods=['GET'])
+def get_number():
+    if game.level > 10:
+        return jsonify({'game_over': True, 'level': game.level, 'won': True})
+    
+    game.generate_number()
+    return jsonify({
+        'level': game.level,
+        'number': game.number,
+        'display_time': game.display_time
+    })
+
+@app.route('/check_answer', methods=['POST'])
+def check_answer():
+    user_input = request.json.get('user_input')
+    correct = game.check_input(user_input)
+    
+    if correct:
+        return jsonify({'correct': True, 'game_over': False, 'won': game.level > 10})
+    else:
+        return jsonify({'correct': False, 'game_over': True, 'won': False})
 #scoreboard
 @app.route("/scoreboard", methods=['GET'])
 def get_scoreboard():
@@ -124,6 +174,19 @@ def get_scoreboard():
         if data is None:
             return jsonify({'Scores': False}), 404
         return jsonify({'Scores': data}), 200
+
+    
+
+@app.route("/get_avg_heartrate", methods = ['GET'])
+def get_avg_heartrate():
+    if request.method == "GET":
+        sessionID = DataRepository.get_correct_sessionID("arthur") # Replace "lol" with actual dynamic value
+        deviceID = DataRepository.get_correct_deviceID("test")
+        data = DataRepository.get_avg_heartrate(sessionID,deviceID)
+        if data is None:
+            return jsonify({'Error': False}), 404
+        return jsonify({'Avg heartrate': data}), 200
+
 
 if __name__ == '__main__':
     app.run(debug=True)

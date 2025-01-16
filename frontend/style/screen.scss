@@ -176,7 +176,7 @@ html {
   font-size: calc($root-font-size / 16 * 100%);
   line-height: calc(24 / $root-font-size); // 24px
   font-family: $font-family-primary; // global font-family
-  color: $color-text-light; // global text color
+  // color: $color-text-light; // global text color
   scroll-behavior: smooth; // smooth scrolling
   // background-color: #edf2f5;
 }
@@ -625,10 +625,33 @@ input::placeholder {
 .c-timer__clock {
   margin: 1rem 0;
 }
-
-.c-timer__name {
+// bold
+.c-bold {
   margin-bottom: 1rem;
   font-weight: bold;
+  &--big {
+    font-size: medium;
+    font-weight: 500;
+    margin: 1rem;
+  }
+
+  &--title {
+    font-size: large;
+    font-weight: bold;
+    margin: 1rem;
+  }
+
+  &--small {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  &--italic {
+    font-style: italic;
+    font-weight: bolder;
+    font-size: large;
+    margin: 1.5rem 0;
+  }
 }
 
 /*
@@ -762,30 +785,136 @@ input::placeholder {
   flex-direction: column;
   gap: $space-xs;
 }
+/*
+  Components: c-player_checkbox
+*/
 
+.c-form__player {
+  display: flex;
+  gap: 1rem;
+}
+
+.c-form__player--container {
+  position: relative;
+  display: inline-block;
+}
+
+.c-form__player--circle {
+  background-color: $color-primary-light;
+  color: $oc-gray-7;
+  border: 2px solid $oc-gray-7;
+  border-radius: 50%;
+  width: 10rem;
+  height: 10rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.c-form__player--checkbox {
+  position: absolute;
+  bottom: 1rem;
+  left: 9.5rem;
+  cursor: pointer;
+
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid $oc-gray-7;
+  border-radius: 0.5rem;
+  background-color: #fff;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.c-form__player--checkbox:checked {
+  background-color: $color-primary;
+  border-color: $color-primary;
+}
+
+.c-form__player--checkbox:checked::after {
+  content: '';
+  position: absolute;
+  top: 0.2rem;
+  left: 0.45rem;
+  width: 0.5rem;
+  height: 0.9rem;
+  border: solid white;
+  border-width: 0 0.2rem 0.2rem 0;
+  transform: rotate(45deg);
+}
+
+.c-form__player--checkbox:checked + .c-form__player--circle {
+  background-color: $color-primary-light;
+  border-color: $color-primary;
+  color: $color-primary;
+}
+
+/*
+  Components: radio
+*/
+
+.c-radio {
+  display: flex; // Zorgt ervoor dat de radio knoppen naast elkaar staan
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+  // max-width: 10rem;
+}
+
+.c-radio__link {
+  display: flex; // Maakt de label een flex container
+  align-items: center;
+  justify-content: center;
+  background-color: white; // Achtergrondkleur van de knoppen
+  color: $color-primary; // Tekstkleur
+  padding: 0.5rem 4rem; // Wat ruimte rondom de tekst
+  cursor: pointer; // Verandert de cursor naar handje bij hover
+  transition: background-color 0.3s ease; // Voegt een overgang toe voor achtergrondkleur
+  border-radius: 1rem; // Afgeronde hoeken voor buitenste hoeken
+  border: 2px solid $color-primary; // Border voor de knoppen
+}
+
+.c-radio__link:first-child {
+  border-top-right-radius: 0; // Geen afronding aan de rechter bovenhoek voor eerste knop
+  border-bottom-right-radius: 0; // Geen afronding aan de rechter onderhoek voor eerste knop
+  // border-right: 0; // Verwijdert de rechter rand van de eerste knop
+}
+
+.c-radio__link:nth-child(2) {
+  border-top-left-radius: 0; // Geen afronding aan de linker bovenhoek voor tweede knop
+  border-bottom-left-radius: 0; // Geen afronding aan de linker onderhoek voor tweede knop
+  border-left: 0; // Verwijdert de linker rand van de tweede knop
+}
+
+.c-radio__link--select {
+  display: none; // Verbergt de echte radio buttons
+}
+
+.c-radio__link:has(.c-radio__link--select:checked) {
+  background-color: $color-primary; // Groene kleur wanneer geselecteerd
+  color: white;
+}
+
+.c-radio__link span {
+  display: inline-block;
+  width: 100%;
+}
 /*
   Components: form
 */
-
 .c-form {
-  background-color: white;
-  border-radius: $space-xs;
-  box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.1);
-  /* Schaduw met zachtere randen */
   display: flex;
-  justify-content: center;
   flex-direction: column;
-}
-
-.c-form__status {
+  align-items: center;
   text-align: center;
+  gap: 1rem;
 }
-
-.c-form__list {
-  display: flex;
-  flex-direction: column;
-}
-
 /*
   Components: svg
 */
@@ -816,16 +945,65 @@ input::placeholder {
   align-items: center;
   justify-content: center; /* Center the content (text and arrow) initially */
   padding: $space-xs $space-xl;
-  background-color: $color-primary;
   border-radius: $space-l;
+  background-color: $color-primary;
   color: white;
   border: 2px solid;
-  width: 15.5rem;
+  min-width: 15.5rem; /* Stel een minimale breedte in */
+  max-width: 20rem;
   position: relative;
   transition: background-color 0.3s ease; /* Smooth background transition */
 
   @include mq(bp1, max) {
     width: auto;
+  }
+
+  &--white {
+    // @extend .c-btn; /* Erf alle stijlen van .c-btn */
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Center the content (text and arrow) initially */
+    padding: $space-xs $space-xl;
+    border-radius: $space-l;
+    background-color: white;
+    color: $color-primary;
+    border: 2px solid $color-primary;
+    gap: 0.5rem;
+    min-width: 16rem; /* Stel een minimale breedte in */
+    max-width: 20rem;
+    position: relative;
+    transition: background-color 0.3s ease; /* Smooth background transition */
+    margin-bottom: 1rem;
+  }
+
+  &:hover {
+    cursor: pointer;
+    background-color: darken($color-primary, 10%); /* Darken background color */
+  }
+
+  &::after {
+    content: '→'; /* Unicode arrow */
+    opacity: 0; /* Initially hidden */
+    margin-left: -0.5rem; /* No space reserved initially */
+    transition: opacity 0.3s ease, margin-left 0.3s ease; /* Smooth appearance and movement */
+  }
+
+  &:hover::after {
+    opacity: 1; /* Make the arrow visible */
+    margin-left: 0.5rem; /* Add space between text and arrow */
+  }
+
+  &:hover > span {
+    .c-btn:hover > span {
+      transform: translateX(-0.5rem); /* Move the text to the left */
+      transition: transform 0.3s ease; /* Smooth transition */
+    }
+  }
+
+  &--white {
+    &:hover {
+      cursor: pointer;
+    }
   }
 }
 
@@ -838,7 +1016,6 @@ input::placeholder {
   border-radius: $space-l;
   color: white;
   border: 2px solid;
-  // width: 15.5rem;
   position: relative;
   transition: background-color 0.3s ease; /* Smooth background transition */
 
@@ -852,32 +1029,60 @@ input::placeholder {
   background-color: darken($color-primary, 10%); /* Darken background color */
 }
 
-.c-btn:hover {
+.c-btn__score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-xs $space-xxxl;
+  border-radius: $space-l;
+  color: white;
+  background-color: $color-primary;
+  border: 2px solid $color-primary;
+  position: relative;
+  transition: background-color 0.3s ease;
   cursor: pointer;
-  background-color: darken($color-primary, 10%); /* Darken background color */
+
+
+  &:hover {
+    background-color: darken($color-primary, 10%);
+  }
+
+  &--white {
+    background-color: white;
+    color: $color-primary;
+    border-color: $color-primary;
+
+    &::after,
+    &::before {
+      content: none; /* Verwijder eventuele iconen */
+    }
+
+    &:hover {
+      background-color: darken(white, 10%);; /* Geen achtergrondverandering */
+    }
+  }
 }
 
-.c-btn::after {
-  content: '→'; /* Unicode arrow */
-  opacity: 0; /* Initially hidden */
-  margin-left: -0.5rem; /* No space reserved initially */
-  transition: opacity 0.3s ease, margin-left 0.3s ease; /* Smooth appearance and movement */
-}
 
-.c-btn:hover::after {
-  opacity: 1; /* Make the arrow visible */
-  margin-left: 0.5rem; /* Add space between text and arrow */
-}
-
-.c-btn:hover > span {
-  transform: translateX(-0.5rem); /* Move the text to the left */
-  transition: transform 0.3s ease; /* Smooth transition */
-}
 
 .c-buttons {
   display: flex;
   gap: 1rem;
   align-items: center;
+}
+
+.c-buttons__score {
+  display: flex;
+  gap: 1rem;
+}
+
+/*
+  Components: Loadbar
+*/
+.c-loadbar__bar {
+  padding: 0.5rem 16rem;
+  border: 2px solid $color-primary;
+  border-radius: $space-l;
 }
 
 /*
@@ -903,6 +1108,54 @@ input::placeholder {
 }
 
 /*
+  Components: Table
+  ---
+  The table component is used to display the scorebord
+*/
+
+.table {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto;
+  border-collapse: collapse;
+  text-align: left;
+  border-radius: $space-xxs;
+  overflow: hidden;
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.1);
+  color: $oc-gray-7;
+
+  &__header {
+    background-color: #f4f4f4;
+
+    .table__cell--header {
+      padding: 10px;
+      font-weight: bold;
+      border-bottom: 1px solid $color-primary-light;
+    }
+  }
+
+  &__body {
+    .table__row {
+      &:nth-child(even) {
+        // background-color: #f9f9f9;
+      }
+      &.table__row--checked {
+        background-color: $color-primary-light;
+        color: $color-primary;
+      }
+      &:hover {
+        background-color: #f1f1f1;
+      }
+
+      .table__cell {
+        padding: 10px;
+        border-bottom: 1px solid $color-primary-light;
+      }
+    }
+  }
+}
+
+/*
   Components: Main
   ---
   The main component is used to display the center of the site
@@ -914,6 +1167,12 @@ input::placeholder {
   height: 100vh;
 }
 
+.c-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10rem;
+}
 /*
   Components: chart
 */

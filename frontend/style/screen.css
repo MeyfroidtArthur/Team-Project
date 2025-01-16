@@ -53,7 +53,6 @@ html {
   font-size: 87.5%;
   line-height: 1.7142857143;
   font-family: "Roboto", Helvetica, Arial, sans-serif;
-  color: #495057;
   scroll-behavior: smooth;
 }
 
@@ -488,9 +487,29 @@ input::placeholder {
   margin: 1rem 0;
 }
 
-.c-timer__name {
+.c-bold {
   margin-bottom: 1rem;
   font-weight: bold;
+}
+.c-bold--big {
+  font-size: medium;
+  font-weight: 500;
+  margin: 1rem;
+}
+.c-bold--title {
+  font-size: large;
+  font-weight: bold;
+  margin: 1rem;
+}
+.c-bold--small {
+  margin: 0;
+  font-weight: 500;
+}
+.c-bold--italic {
+  font-style: italic;
+  font-weight: bolder;
+  font-size: large;
+  margin: 1.5rem 0;
 }
 
 /*
@@ -630,25 +649,129 @@ input::placeholder {
 }
 
 /*
+  Components: c-player_checkbox
+*/
+.c-form__player {
+  display: flex;
+  gap: 1rem;
+}
+
+.c-form__player--container {
+  position: relative;
+  display: inline-block;
+}
+
+.c-form__player--circle {
+  background-color: #eef2ff;
+  color: #495057;
+  border: 2px solid #495057;
+  border-radius: 50%;
+  width: 10rem;
+  height: 10rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.c-form__player--checkbox {
+  position: absolute;
+  bottom: 1rem;
+  left: 9.5rem;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid #495057;
+  border-radius: 0.5rem;
+  background-color: #fff;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+
+.c-form__player--checkbox:checked {
+  background-color: #4f46e5;
+  border-color: #4f46e5;
+}
+
+.c-form__player--checkbox:checked::after {
+  content: "";
+  position: absolute;
+  top: 0.2rem;
+  left: 0.45rem;
+  width: 0.5rem;
+  height: 0.9rem;
+  border: solid white;
+  border-width: 0 0.2rem 0.2rem 0;
+  transform: rotate(45deg);
+}
+
+.c-form__player--checkbox:checked + .c-form__player--circle {
+  background-color: #eef2ff;
+  border-color: #4f46e5;
+  color: #4f46e5;
+}
+
+/*
+  Components: radio
+*/
+.c-radio {
+  display: flex;
+  justify-content: center;
+  text-align: center;
+  align-items: center;
+}
+
+.c-radio__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: white;
+  color: #4f46e5;
+  padding: 0.5rem 4rem;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  border-radius: 1rem;
+  border: 2px solid #4f46e5;
+}
+
+.c-radio__link:first-child {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.c-radio__link:nth-child(2) {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+  border-left: 0;
+}
+
+.c-radio__link--select {
+  display: none;
+}
+
+.c-radio__link:has(.c-radio__link--select:checked) {
+  background-color: #4f46e5;
+  color: white;
+}
+
+.c-radio__link span {
+  display: inline-block;
+  width: 100%;
+}
+
+/*
   Components: form
 */
 .c-form {
-  background-color: white;
-  border-radius: 0.8571428571rem;
-  box-shadow: 0px 0px 6px rgba(0, 0, 0, 0.1);
-  /* Schaduw met zachtere randen */
   display: flex;
-  justify-content: center;
   flex-direction: column;
-}
-
-.c-form__status {
+  align-items: center;
   text-align: center;
-}
-
-.c-form__list {
-  display: flex;
-  flex-direction: column;
+  gap: 1rem;
 }
 
 /*
@@ -681,11 +804,12 @@ input::placeholder {
   align-items: center;
   justify-content: center; /* Center the content (text and arrow) initially */
   padding: 0.8571428571rem 3.4285714286rem;
-  background-color: #4f46e5;
   border-radius: 2.2857142857rem;
+  background-color: #4f46e5;
   color: white;
   border: 2px solid;
-  width: 15.5rem;
+  min-width: 15.5rem; /* Stel een minimale breedte in */
+  max-width: 20rem;
   position: relative;
   transition: background-color 0.3s ease; /* Smooth background transition */
 }
@@ -693,6 +817,43 @@ input::placeholder {
   .c-btn {
     width: auto;
   }
+}
+.c-btn--white {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the content (text and arrow) initially */
+  padding: 0.8571428571rem 3.4285714286rem;
+  border-radius: 2.2857142857rem;
+  background-color: white;
+  color: #4f46e5;
+  border: 2px solid #4f46e5;
+  gap: 0.5rem;
+  min-width: 16rem; /* Stel een minimale breedte in */
+  max-width: 20rem;
+  position: relative;
+  transition: background-color 0.3s ease; /* Smooth background transition */
+  margin-bottom: 1rem;
+}
+.c-btn:hover {
+  cursor: pointer;
+  background-color: #291fd9; /* Darken background color */
+}
+.c-btn::after {
+  content: "→"; /* Unicode arrow */
+  opacity: 0; /* Initially hidden */
+  margin-left: -0.5rem; /* No space reserved initially */
+  transition: opacity 0.3s ease, margin-left 0.3s ease; /* Smooth appearance and movement */
+}
+.c-btn:hover::after {
+  opacity: 1; /* Make the arrow visible */
+  margin-left: 0.5rem; /* Add space between text and arrow */
+}
+.c-btn:hover > span .c-btn:hover > span {
+  transform: translateX(-0.5rem); /* Move the text to the left */
+  transition: transform 0.3s ease; /* Smooth transition */
+}
+.c-btn--white:hover {
+  cursor: pointer;
 }
 
 .c-btn__small {
@@ -718,32 +879,52 @@ input::placeholder {
   background-color: #291fd9; /* Darken background color */
 }
 
-.c-btn:hover {
+.c-btn__score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8571428571rem 6.8571428571rem;
+  border-radius: 2.2857142857rem;
+  color: white;
+  background-color: #4f46e5;
+  border: 2px solid #4f46e5;
+  position: relative;
+  transition: background-color 0.3s ease;
   cursor: pointer;
-  background-color: #291fd9; /* Darken background color */
 }
-
-.c-btn::after {
-  content: "→"; /* Unicode arrow */
-  opacity: 0; /* Initially hidden */
-  margin-left: -0.5rem; /* No space reserved initially */
-  transition: opacity 0.3s ease, margin-left 0.3s ease; /* Smooth appearance and movement */
+.c-btn__score:hover {
+  background-color: #291fd9;
 }
-
-.c-btn:hover::after {
-  opacity: 1; /* Make the arrow visible */
-  margin-left: 0.5rem; /* Add space between text and arrow */
+.c-btn__score--white {
+  background-color: white;
+  color: #4f46e5;
+  border-color: #4f46e5;
 }
-
-.c-btn:hover > span {
-  transform: translateX(-0.5rem); /* Move the text to the left */
-  transition: transform 0.3s ease; /* Smooth transition */
+.c-btn__score--white::after, .c-btn__score--white::before {
+  content: none; /* Verwijder eventuele iconen */
+}
+.c-btn__score--white:hover {
+  background-color: #e6e6e6; /* Geen achtergrondverandering */
 }
 
 .c-buttons {
   display: flex;
   gap: 1rem;
   align-items: center;
+}
+
+.c-buttons__score {
+  display: flex;
+  gap: 1rem;
+}
+
+/*
+  Components: Loadbar
+*/
+.c-loadbar__bar {
+  padding: 0.5rem 16rem;
+  border: 2px solid #4f46e5;
+  border-radius: 2.2857142857rem;
 }
 
 /*
@@ -769,6 +950,42 @@ input::placeholder {
 }
 
 /*
+  Components: Table
+  ---
+  The table component is used to display the scorebord
+*/
+.table {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto;
+  border-collapse: collapse;
+  text-align: left;
+  border-radius: 0.5714285714rem;
+  overflow: hidden;
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.1);
+  color: #495057;
+}
+.table__header {
+  background-color: #f4f4f4;
+}
+.table__header .table__cell--header {
+  padding: 10px;
+  font-weight: bold;
+  border-bottom: 1px solid #eef2ff;
+}
+.table__body .table__row.table__row--checked {
+  background-color: #eef2ff;
+  color: #4f46e5;
+}
+.table__body .table__row:hover {
+  background-color: #f1f1f1;
+}
+.table__body .table__row .table__cell {
+  padding: 10px;
+  border-bottom: 1px solid #eef2ff;
+}
+
+/*
   Components: Main
   ---
   The main component is used to display the center of the site
@@ -778,6 +995,13 @@ input::placeholder {
   justify-content: center;
   align-items: center;
   height: 100vh;
+}
+
+.c-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 10rem;
 }
 
 /*

@@ -39,23 +39,24 @@ Arthur meerdere sensors inlezen
 
 yoran usertests geimplementeerd in wireframe
 
-Jakob kitkraken
+Jakob kitkraken, scorebord = 1
 
 dag 2
 
-Arthur database en error handeling
+Arthur database en error handeling =1
 
-yoran frontend, startpagina en header
+yoran frontend, startpagina en header = 2
 
-Jakub backend memory game, morse code, maze begonnen
+Jakub backend memory game, morse code, maze begonnen = 2
 
 dag 3
 
-Yoran Functionele analyse, powerpoint Trello, fixen Trello, header verder afwerken
+Yoran Functionele analyse, powerpoint Trello aangepast, fixen Trello, instellingen aan gewerkt maar nog niet af = 3
 
-Jakub powerpoint, backend van session aan te maken verbonden met frontend en dat er op volgende pagina weergegeven wordt en in databank opgeslaan wordt, nu:
-bezig met met test api met dummy data te maken om sensoren in databse in te lezen met correcte device id en session id
+Jakub powerpoint nog niet af , backend session, error handling backend, api voor gemiddelde, backend registereren = 3
 
-Arthur design document, wireframe fixt
+Arthur design document, wireframe fixt, backend fix nog niet = 2
+
+= 9
 
 dag 4
