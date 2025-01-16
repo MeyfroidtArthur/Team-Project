@@ -88,7 +88,7 @@ $font-family-primary: 'Roboto', Helvetica, Arial, sans-serif;
 $baseline: calc(8 / $root-font-size * 1rem);
 
 // spacing scale
-$space-xxs: calc($baseline * 0.5); // 4px
+$space-xxxs: calc($baseline * 0.5); // 4px
 $space-xxs: calc($baseline * 1); // 8px
 $space-xs: calc($baseline * 1.5); // 12px
 $space-s: calc($baseline * 2); // 16px
@@ -652,6 +652,12 @@ input::placeholder {
     font-size: large;
     margin: 1.5rem 0;
   }
+
+  &--player {
+    font-size: medium;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
 }
 
 /*
@@ -784,6 +790,73 @@ input::placeholder {
   display: flex;
   flex-direction: column;
   gap: $space-xs;
+}
+/*
+  Components: c-progressbar
+*/
+.c-progressbar {
+  margin-top: 2rem;
+  display: flex;
+  gap: .5rem;
+  justify-content: center;
+}
+.c-progressbar__bar{
+  border-radius: $space-l;
+  padding: $space-xxxs $space-l;
+  background-color: $color-primary-light;
+  &--checked{
+    background-color: $color-primary;
+  }
+}
+/*
+  Components: c-heartrate
+*/
+
+.c-heartrate {
+  background-color: $color-primary-light;
+  // color: $oc-gray-7;
+  border: 2px solid $color-primary;
+  border-radius: 50%;
+  width: 10rem;
+  height: 10rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  &--green {
+    border: 2px solid $oc-green-7;
+  }
+  &--red {
+    border: 2px solid $oc-red-7;
+  }
+}
+
+.c-heartrate__bpm {
+  margin-bottom: 0.5rem;
+}
+/*
+  Components: c-footer
+*/
+.c-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 1px solid rgba($color-primary, 0.5);
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.c-footer__player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 /*
   Components: c-player_checkbox
@@ -1015,7 +1088,7 @@ input::placeholder {
   background-color: $color-primary;
   border-radius: $space-l;
   color: white;
-  border: 2px solid;
+  border: 2px solid $color-primary;
   position: relative;
   transition: background-color 0.3s ease; /* Smooth background transition */
 
@@ -1027,6 +1100,7 @@ input::placeholder {
 .c-btn__small:hover {
   cursor: pointer;
   background-color: darken($color-primary, 10%); /* Darken background color */
+  border: 2px solid darken($color-primary, 10%);
 }
 
 .c-btn__score {
@@ -1041,7 +1115,6 @@ input::placeholder {
   position: relative;
   transition: background-color 0.3s ease;
   cursor: pointer;
-
 
   &:hover {
     background-color: darken($color-primary, 10%);
@@ -1058,12 +1131,10 @@ input::placeholder {
     }
 
     &:hover {
-      background-color: darken(white, 10%);; /* Geen achtergrondverandering */
+      background-color: darken(white, 10%); /* Geen achtergrondverandering */
     }
   }
 }
-
-
 
 .c-buttons {
   display: flex;
@@ -1171,8 +1242,14 @@ input::placeholder {
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
   margin-top: 10rem;
+  width: 100%; /* Ensure it doesn't go beyond full width */
+  max-width: 800px; /* Control the max width of the content */
+  margin-left: auto; /* Center horizontally */
+  margin-right: auto; /* Center horizontally */
 }
+
 /*
   Components: chart
 */

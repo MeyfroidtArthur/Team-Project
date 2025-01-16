@@ -511,6 +511,11 @@ input::placeholder {
   font-size: large;
   margin: 1.5rem 0;
 }
+.c-bold--player {
+  font-size: medium;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
 
 /*
   Components: Header
@@ -646,6 +651,75 @@ input::placeholder {
   display: flex;
   flex-direction: column;
   gap: 0.8571428571rem;
+}
+
+/*
+  Components: c-progressbar
+*/
+.c-progressbar {
+  margin-top: 2rem;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.c-progressbar__bar {
+  border-radius: 2.2857142857rem;
+  padding: 0.2857142857rem 2.2857142857rem;
+  background-color: #eef2ff;
+}
+.c-progressbar__bar--checked {
+  background-color: #4f46e5;
+}
+
+/*
+  Components: c-heartrate
+*/
+.c-heartrate {
+  background-color: #eef2ff;
+  border: 2px solid #4f46e5;
+  border-radius: 50%;
+  width: 10rem;
+  height: 10rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.c-heartrate--green {
+  border: 2px solid #37b24d;
+}
+.c-heartrate--red {
+  border: 2px solid #f03e3e;
+}
+
+.c-heartrate__bpm {
+  margin-bottom: 0.5rem;
+}
+
+/*
+  Components: c-footer
+*/
+.c-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 1px solid rgba(79, 70, 229, 0.5);
+  padding: 1rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.c-footer__player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 /*
@@ -864,7 +938,7 @@ input::placeholder {
   background-color: #4f46e5;
   border-radius: 2.2857142857rem;
   color: white;
-  border: 2px solid;
+  border: 2px solid #4f46e5;
   position: relative;
   transition: background-color 0.3s ease; /* Smooth background transition */
 }
@@ -877,6 +951,7 @@ input::placeholder {
 .c-btn__small:hover {
   cursor: pointer;
   background-color: #291fd9; /* Darken background color */
+  border: 2px solid #291fd9;
 }
 
 .c-btn__score {
@@ -1001,7 +1076,12 @@ input::placeholder {
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
   margin-top: 10rem;
+  width: 100%; /* Ensure it doesn't go beyond full width */
+  max-width: 800px; /* Control the max width of the content */
+  margin-left: auto; /* Center horizontally */
+  margin-right: auto; /* Center horizontally */
 }
 
 /*
