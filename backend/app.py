@@ -2,6 +2,7 @@ from flask import Flask, jsonify, request
 from Repositories.DataRepository import DataRepository
 from Classes.Memorygame import MemoryGame
 from Classes.Maze import Maze
+from Classes.Memorygame import MemoryGame
 import mysql.connector
 from datetime import datetime
 from flask_cors import CORS  # Import CORS
@@ -9,7 +10,7 @@ import random
 
 app = Flask(__name__)
 CORS(app)  # Enable CORS for the entire app
-
+game = MemoryGame(display_time=3)
 
 @app.route('/devices', methods=['GET', 'POST'])
 def get_devices():
@@ -134,7 +135,28 @@ def validate():
     return jsonify({"status": "error", "message": "Incorrect code. Try again."})
 
 
+#memorygame
+@app.route('/get_number', methods=['GET'])
+def get_number():
+    if game.level > 10:
+        return jsonify({'game_over': True, 'level': game.level, 'won': True})
+    
+    game.generate_number()
+    return jsonify({
+        'level': game.level,
+        'number': game.number,
+        'display_time': game.display_time
+    })
 
+@app.route('/check_answer', methods=['POST'])
+def check_answer():
+    user_input = request.json.get('user_input')
+    correct = game.check_input(user_input)
+    
+    if correct:
+        return jsonify({'correct': True, 'game_over': False, 'won': game.level > 10})
+    else:
+        return jsonify({'correct': False, 'game_over': True, 'won': False})
 #scoreboard
 @app.route("/scoreboard", methods=['GET'])
 def get_scoreboard():
