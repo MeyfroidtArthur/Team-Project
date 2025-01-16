@@ -631,7 +631,7 @@ input::placeholder {
   font-weight: bold;
   &--big {
     font-size: medium;
-    font-weight: bold;
+    font-weight: 500;
     margin: 1rem;
   }
 
@@ -1042,17 +1042,6 @@ input::placeholder {
   transition: background-color 0.3s ease;
   cursor: pointer;
 
-  &::after {
-    content: '→'; /* Unicode arrow */
-    opacity: 0;
-    margin-left: -0.5rem;
-    transition: opacity 0.3s ease, margin-left 0.3s ease;
-  }
-
-  &:hover::after {
-    opacity: 1;
-    margin-left: 0.5rem;
-  }
 
   &:hover {
     background-color: darken($color-primary, 10%);
@@ -1063,33 +1052,17 @@ input::placeholder {
     color: $color-primary;
     border-color: $color-primary;
 
-    &::after {
-      content: ''; /* Remove default arrow */
+    &::after,
+    &::before {
+      content: none; /* Verwijder eventuele iconen */
     }
 
     &:hover {
-      background-color: darken(white, 10%);; /* No background change */
-    }
-
-    &::before {
-      content: ''; /* Herstart-icoon (voorbeeld met een SVG of Unicode karakter) */
-      position: absolute;
-      width: 16px;
-      height: 16px;
-      background-size: cover;
-      background-repeat: no-repeat;
-      right: 1rem; /* Adjust position */
-      top: 50%;
-      transform: translateY(-50%);
-      opacity: 0;
-      transition: opacity 0.3s ease;
-    }
-
-    &:hover::before {
-      opacity: 1; /* Show herstart icon */
+      background-color: darken(white, 10%);; /* Geen achtergrondverandering */
     }
   }
 }
+
 
 
 .c-buttons {

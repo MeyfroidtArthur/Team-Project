@@ -493,7 +493,7 @@ input::placeholder {
 }
 .c-bold--big {
   font-size: medium;
-  font-weight: bold;
+  font-weight: 500;
   margin: 1rem;
 }
 .c-bold--title {
@@ -892,16 +892,6 @@ input::placeholder {
   transition: background-color 0.3s ease;
   cursor: pointer;
 }
-.c-btn__score::after {
-  content: "→"; /* Unicode arrow */
-  opacity: 0;
-  margin-left: -0.5rem;
-  transition: opacity 0.3s ease, margin-left 0.3s ease;
-}
-.c-btn__score:hover::after {
-  opacity: 1;
-  margin-left: 0.5rem;
-}
 .c-btn__score:hover {
   background-color: #291fd9;
 }
@@ -910,27 +900,11 @@ input::placeholder {
   color: #4f46e5;
   border-color: #4f46e5;
 }
-.c-btn__score--white::after {
-  content: ""; /* Remove default arrow */
+.c-btn__score--white::after, .c-btn__score--white::before {
+  content: none; /* Verwijder eventuele iconen */
 }
 .c-btn__score--white:hover {
-  background-color: #e6e6e6; /* No background change */
-}
-.c-btn__score--white::before {
-  content: ""; /* Herstart-icoon (voorbeeld met een SVG of Unicode karakter) */
-  position: absolute;
-  width: 16px;
-  height: 16px;
-  background-size: cover;
-  background-repeat: no-repeat;
-  right: 1rem; /* Adjust position */
-  top: 50%;
-  transform: translateY(-50%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-}
-.c-btn__score--white:hover::before {
-  opacity: 1; /* Show herstart icon */
+  background-color: #e6e6e6; /* Geen achtergrondverandering */
 }
 
 .c-buttons {
