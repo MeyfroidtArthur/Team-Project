@@ -33,7 +33,7 @@ class Maze:
     def generate_maze(self):
         self._carve_path(self.entry, self.exit)  # Carve a single correct path
         self._add_fake_paths()  # Add fake paths branching from the correct path
-        self._place_numbers()  # Place numbers along the correct path
+        self._place_numbers()  # Place numbers along the correct and fake paths
         self._mark_entry_and_exit()  # Mark entry and exit points
 
     def _carve_path(self, current, goal):
@@ -89,13 +89,18 @@ class Maze:
         directions = [(0, -2), (0, 2), (-2, 0), (2, 0)]
         random.shuffle(directions)
 
-        fake_path_length = random.randint(5, 8)  # Fake paths will be a bit longer
+        fake_path_length = random.randint(8, 12)  # Increase the range for longer paths
         for _ in range(fake_path_length):
             for dx, dy in directions:
                 nx, ny = bx + dx, by + dy
                 if 1 <= nx < self.width - 1 and 1 <= ny < self.height - 1 and self.maze[(nx, ny)] == self.WALL:
                     self.maze[(bx + dx // 2, by + dy // 2)] = self.EMPTY  # Carve connecting hallway
                     self.maze[(nx, ny)] = self.EMPTY  # Fake path step
+
+                    # Randomly place a number on the fake path (low chance)
+                    if random.random() < 0.2:  # 20% chance
+                        self.maze[(nx, ny)] = str(random.randint(1, 9))
+
                     bx, by = nx, ny
                     break
             else:
@@ -104,10 +109,10 @@ class Maze:
 
     def _place_numbers(self):
         """
-        Place numbers only along the correct path.
+        Place numbers along the correct path and some fake paths.
         """
         positions = self.correct_path[1:-1]  # Exclude entry and exit
-        random_positions = random.sample(positions, max(5, len(positions) // 5))  # Place 5–7 numbers
+        random_positions = random.sample(positions, max(7, len(positions) // 4))  # Place 7–10 numbers
         random_positions.sort(key=lambda pos: self.correct_path.index(pos))  # Keep order along the path
 
         for pos in random_positions:
@@ -143,10 +148,11 @@ class Maze:
 @app.route("/")
 def index():
     global maze_instance
-    maze_instance = Maze(19, 11, seed=1)  # Smaller maze for simplicity
+    # Generate maze with a random seed for unique codes
+    seed = random.randint(1, 1000000)
+    maze_instance = Maze(31, 21, seed=seed)  
     maze_instance.generate_maze()
     return render_template("index.html", maze=maze_instance.get_maze_string())
-
 
 @app.route("/validate", methods=["POST"])
 def validate():
@@ -155,7 +161,5 @@ def validate():
         return jsonify({"status": "success", "message": "Correct code!"})
     return jsonify({"status": "error", "message": "Incorrect code. Try again."})
 
-
 if __name__ == "__main__":
     app.run(debug=True)
-
