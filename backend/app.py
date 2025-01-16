@@ -1,9 +1,11 @@
 from flask import Flask, jsonify, request
 from Repositories.DataRepository import DataRepository
 from Classes.Memorygame import MemoryGame
+from Classes.Maze import Maze
 import mysql.connector
 from datetime import datetime
 from flask_cors import CORS  # Import CORS
+import random
 
 app = Flask(__name__)
 CORS(app)  # Enable CORS for the entire app
@@ -113,6 +115,26 @@ def play_memorygame():
     except Exception as e:
         return jsonify({"error": f"Unexpected error: {e}"}), 500
 
+@app.route("/maze")
+def maze():
+    global maze_instance
+    # Generate maze with a random seed for unique codes
+    seed = random.randint(1, 1000000)
+    maze_instance = Maze(31, 21, seed=seed)
+    maze_instance.generate_maze()
+    # Return maze as JSON
+    return jsonify({"maze": maze_instance.get_maze_string()})
+
+
+@app.route("/validate", methods=["POST"])
+def validate():
+    user_code = request.json.get("code")
+    if maze_instance.validate_code(user_code):
+        return jsonify({"status": "success", "message": "Correct code!"})
+    return jsonify({"status": "error", "message": "Incorrect code. Try again."})
+
+
+
 #scoreboard
 @app.route("/scoreboard", methods=['GET'])
 def get_scoreboard():
@@ -126,7 +148,7 @@ def get_scoreboard():
 @app.route("/get_avg_heartrate", methods = ['GET'])
 def get_avg_heartrate():
     if request.method == "GET":
-        sessionID = DataRepository.get_correct_sessionID("My Group") # Replace "lol" with actual dynamic value
+        sessionID = DataRepository.get_correct_sessionID("arthur") # Replace "lol" with actual dynamic value
         deviceID = DataRepository.get_correct_deviceID("test")
         data = DataRepository.get_avg_heartrate(sessionID,deviceID)
         if data is None:
