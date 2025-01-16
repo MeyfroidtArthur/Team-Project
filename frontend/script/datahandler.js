@@ -34,5 +34,5 @@ const handleData = function (url, callbackFunctionName, callbackErrorFunctionNam
             if (callbackErrorFunctionName) {
                 callbackErrorFunctionName(undefined);
             }
-        });
+        })
 };

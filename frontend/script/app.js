@@ -1,3 +1,4 @@
+
 document.addEventListener("DOMContentLoaded", function () {
   const confirmButton = document.querySelector(".c-btn");
   const groepsnaamInput = document.getElementById("groepsnaam");
@@ -61,3 +62,4 @@ document.addEventListener("DOMContentLoaded", function () {
       .catch(onError);
   });
 });
+
