@@ -163,13 +163,13 @@ input {
   /* Voeg wat padding toe voor een beter zichtbare grootte */
   border-radius: 8px;
   /* Voeg een border-radius toe om de hoeken af te ronden */
-  border: 1px solid #ccc;
+  border: 2px solid #868e96;
   /* Voeg een rand toe voor visuele scheiding */
   width: 100%;
   /* Zorg ervoor dat het invoerveld de volledige breedte inneemt */
   box-sizing: border-box;
   /* Zorg ervoor dat de padding en de rand de breedte niet vergroten */
-  margin-bottom: 10px;
+  margin-bottom: 0.5rem;
   /* Voeg wat ruimte toe onder het invoerveld */
 }
 
@@ -516,6 +516,10 @@ input::placeholder {
   font-weight: 500;
   margin-bottom: 1rem;
 }
+.c-bold--important {
+  font-size: xx-large;
+  font-weight: 500;
+}
 
 /*
   Components: Header
@@ -657,10 +661,15 @@ input::placeholder {
   Components: c-progressbar
 */
 .c-progressbar {
-  margin-top: 2rem;
   display: flex;
   gap: 0.5rem;
   justify-content: center;
+  margin-top: 2rem; /* Keeps a small gap between the progress bar and the top */
+  position: fixed; /* Fixed at the top of the screen */
+  top: 8rem;
+  left: 50%;
+  transform: translateX(-50%); /* Center horizontally */
+  z-index: 10; /* Ensure it's above the content */
 }
 
 .c-progressbar__bar {
@@ -845,7 +854,7 @@ input::placeholder {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 1rem;
+  gap: 0.5rem;
 }
 
 /*
@@ -868,6 +877,7 @@ input::placeholder {
 */
 .c-error {
   color: #e03131;
+  margin: 0.5rem;
 }
 
 /*
@@ -1073,11 +1083,12 @@ input::placeholder {
 }
 
 .c-main {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-top: 10rem;
+  margin-top: 9rem;
   width: 100%; /* Ensure it doesn't go beyond full width */
   max-width: 800px; /* Control the max width of the content */
   margin-left: auto; /* Center horizontally */
@@ -1108,11 +1119,11 @@ input::placeholder {
 /*
   Components: input
 */
-.c-input-groupname {
+.c-input {
   width: 500px;
 }
 @media (max-width: 36.0625em) {
-  .c-input-groupname {
+  .c-input {
     width: 100%;
   }
 }
