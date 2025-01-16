@@ -176,7 +176,7 @@ html {
   font-size: calc($root-font-size / 16 * 100%);
   line-height: calc(24 / $root-font-size); // 24px
   font-family: $font-family-primary; // global font-family
-  color: $color-text-light; // global text color
+  // color: $color-text-light; // global text color
   scroll-behavior: smooth; // smooth scrolling
   // background-color: #edf2f5;
 }
@@ -635,10 +635,22 @@ input::placeholder {
     margin: 1rem;
   }
 
-  &--title{
+  &--title {
     font-size: large;
     font-weight: bold;
     margin: 1rem;
+  }
+
+  &--small {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  &--italic {
+    font-style: italic;
+    font-weight: bolder;
+    font-size: large;
+    margin: 1.5rem 0;
   }
 }
 
@@ -1017,17 +1029,85 @@ input::placeholder {
   background-color: darken($color-primary, 10%); /* Darken background color */
 }
 
+.c-btn__score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: $space-xs $space-xxxl;
+  border-radius: $space-l;
+  color: white;
+  background-color: $color-primary;
+  border: 2px solid $color-primary;
+  position: relative;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+
+  &::after {
+    content: '→'; /* Unicode arrow */
+    opacity: 0;
+    margin-left: -0.5rem;
+    transition: opacity 0.3s ease, margin-left 0.3s ease;
+  }
+
+  &:hover::after {
+    opacity: 1;
+    margin-left: 0.5rem;
+  }
+
+  &:hover {
+    background-color: darken($color-primary, 10%);
+  }
+
+  &--white {
+    background-color: white;
+    color: $color-primary;
+    border-color: $color-primary;
+
+    &::after {
+      content: ''; /* Remove default arrow */
+    }
+
+    &:hover {
+      background-color: darken(white, 10%);; /* No background change */
+    }
+
+    &::before {
+      content: ''; /* Herstart-icoon (voorbeeld met een SVG of Unicode karakter) */
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      background-size: cover;
+      background-repeat: no-repeat;
+      right: 1rem; /* Adjust position */
+      top: 50%;
+      transform: translateY(-50%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    &:hover::before {
+      opacity: 1; /* Show herstart icon */
+    }
+  }
+}
+
+
 .c-buttons {
   display: flex;
   gap: 1rem;
   align-items: center;
 }
 
+.c-buttons__score {
+  display: flex;
+  gap: 1rem;
+}
+
 /*
   Components: Loadbar
 */
-.c-loadbar__bar{
-  padding: .5rem 16rem;
+.c-loadbar__bar {
+  padding: 0.5rem 16rem;
   border: 2px solid $color-primary;
   border-radius: $space-l;
 }
@@ -1051,6 +1131,54 @@ input::placeholder {
 
   @include mq(bp1, max) {
     width: auto;
+  }
+}
+
+/*
+  Components: Table
+  ---
+  The table component is used to display the scorebord
+*/
+
+.table {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto;
+  border-collapse: collapse;
+  text-align: left;
+  border-radius: $space-xxs;
+  overflow: hidden;
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.1);
+  color: $oc-gray-7;
+
+  &__header {
+    background-color: #f4f4f4;
+
+    .table__cell--header {
+      padding: 10px;
+      font-weight: bold;
+      border-bottom: 1px solid $color-primary-light;
+    }
+  }
+
+  &__body {
+    .table__row {
+      &:nth-child(even) {
+        // background-color: #f9f9f9;
+      }
+      &.table__row--checked {
+        background-color: $color-primary-light;
+        color: $color-primary;
+      }
+      &:hover {
+        background-color: #f1f1f1;
+      }
+
+      .table__cell {
+        padding: 10px;
+        border-bottom: 1px solid $color-primary-light;
+      }
+    }
   }
 }
 

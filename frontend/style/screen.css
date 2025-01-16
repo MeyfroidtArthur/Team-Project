@@ -53,7 +53,6 @@ html {
   font-size: 87.5%;
   line-height: 1.7142857143;
   font-family: "Roboto", Helvetica, Arial, sans-serif;
-  color: #495057;
   scroll-behavior: smooth;
 }
 
@@ -502,6 +501,16 @@ input::placeholder {
   font-weight: bold;
   margin: 1rem;
 }
+.c-bold--small {
+  margin: 0;
+  font-weight: 500;
+}
+.c-bold--italic {
+  font-style: italic;
+  font-weight: bolder;
+  font-size: large;
+  margin: 1.5rem 0;
+}
 
 /*
   Components: Header
@@ -870,10 +879,69 @@ input::placeholder {
   background-color: #291fd9; /* Darken background color */
 }
 
+.c-btn__score {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8571428571rem 6.8571428571rem;
+  border-radius: 2.2857142857rem;
+  color: white;
+  background-color: #4f46e5;
+  border: 2px solid #4f46e5;
+  position: relative;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+.c-btn__score::after {
+  content: "→"; /* Unicode arrow */
+  opacity: 0;
+  margin-left: -0.5rem;
+  transition: opacity 0.3s ease, margin-left 0.3s ease;
+}
+.c-btn__score:hover::after {
+  opacity: 1;
+  margin-left: 0.5rem;
+}
+.c-btn__score:hover {
+  background-color: #291fd9;
+}
+.c-btn__score--white {
+  background-color: white;
+  color: #4f46e5;
+  border-color: #4f46e5;
+}
+.c-btn__score--white::after {
+  content: ""; /* Remove default arrow */
+}
+.c-btn__score--white:hover {
+  background-color: #e6e6e6; /* No background change */
+}
+.c-btn__score--white::before {
+  content: ""; /* Herstart-icoon (voorbeeld met een SVG of Unicode karakter) */
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  background-size: cover;
+  background-repeat: no-repeat;
+  right: 1rem; /* Adjust position */
+  top: 50%;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.c-btn__score--white:hover::before {
+  opacity: 1; /* Show herstart icon */
+}
+
 .c-buttons {
   display: flex;
   gap: 1rem;
   align-items: center;
+}
+
+.c-buttons__score {
+  display: flex;
+  gap: 1rem;
 }
 
 /*
@@ -905,6 +973,42 @@ input::placeholder {
   .c-points {
     width: auto;
   }
+}
+
+/*
+  Components: Table
+  ---
+  The table component is used to display the scorebord
+*/
+.table {
+  width: 100%;
+  max-width: 800px;
+  margin: 20px auto;
+  border-collapse: collapse;
+  text-align: left;
+  border-radius: 0.5714285714rem;
+  overflow: hidden;
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.1);
+  color: #495057;
+}
+.table__header {
+  background-color: #f4f4f4;
+}
+.table__header .table__cell--header {
+  padding: 10px;
+  font-weight: bold;
+  border-bottom: 1px solid #eef2ff;
+}
+.table__body .table__row.table__row--checked {
+  background-color: #eef2ff;
+  color: #4f46e5;
+}
+.table__body .table__row:hover {
+  background-color: #f1f1f1;
+}
+.table__body .table__row .table__cell {
+  padding: 10px;
+  border-bottom: 1px solid #eef2ff;
 }
 
 /*
