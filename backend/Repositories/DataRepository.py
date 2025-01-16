@@ -12,9 +12,9 @@ class DataRepository:
 
     #sessioncode
     @staticmethod
-    def create_session(groepName, starttijd):
-        sql = "INSERT INTO sessions (groepName, starttijd) VALUES (%s, %s)"
-        params = [groepName, starttijd]
+    def create_session(groepName, starttijd, eindtijd):
+        sql = "INSERT INTO sessions (groepName, starttijd, eindtijd) VALUES (%s, %s, %s)"
+        params = [groepName, starttijd, eindtijd]
         return Database.execute_sql(sql, params)
     
     @staticmethod
@@ -37,6 +37,13 @@ class DataRepository:
         except Exception as e:
             print(f"Error fetching session for Id: {id}: {e}")
             return None
+        
+    @staticmethod
+    def get_correct_sessionID(groupName):
+        sql = "SELECT sessionID FROM sessions WHERE groepName = %s"
+        params = [groupName]
+        result = Database.get_one_row(sql,params)['sessionID']
+        return result
 
     @staticmethod
     def create_device(name, macAdres):
