@@ -203,8 +203,10 @@ def get_scoreboard():
 @app.route("/get_avg_heartrate", methods = ['GET'])
 def get_avg_heartrate():
     if request.method == "GET":
-        sessionID = DataRepository.get_correct_sessionID("arthur") # Replace "lol" with actual dynamic value
-        deviceID = DataRepository.get_correct_deviceID("test")
+        sessionID = DataRepository.get_correct_sessionID("Arthur") # Replace "lol" with actual dynamic value
+        deviceID = DataRepository.get_correct_deviceID("Speler 3")
+        print(deviceID)
+        print(sessionID)
         data = DataRepository.get_avg_heartrate(sessionID,deviceID)
         if data is None:
             return jsonify({'Error': False}), 404

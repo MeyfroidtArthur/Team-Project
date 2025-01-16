@@ -1,6 +1,14 @@
 document.addEventListener("DOMContentLoaded", function () {
   fetchScoreboard();
 
+      const stopButton = document.querySelector(".c-btn__score");
+      if (stopButton) {
+        stopButton.addEventListener("click", function () {
+          window.location.href = "/frontend/index.html"; // Verwijst naar de indexpagina
+        });
+      }
+
+
   // Fetch scoreboard data from the backend
   function fetchScoreboard() {
     fetch("http://127.0.0.1:5000/scoreboard")
