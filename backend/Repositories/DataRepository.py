@@ -37,6 +37,13 @@ class DataRepository:
         except Exception as e:
             print(f"Error fetching session for Id: {id}: {e}")
             return None
+        
+    @staticmethod
+    def get_correct_sessionID(groupName):
+        sql = "SELECT sessionID FROM sessions WHERE groepName = %s"
+        params = [groupName]
+        result = Database.get_one_row(sql,params)['sessionID']
+        return result
 
     @staticmethod
     def create_device(name, macAdres):
