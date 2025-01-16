@@ -4,7 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
   const groepsnaam = urlParams.get("groepsnaam");
 
   // Find the element where the groepsnaam should be displayed using class (if that's the case)
-  const groepsnaamDisplay = document.querySelector(".c-timer__name");
+  const groepsnaamDisplay = document.querySelector(".c-bold");
 
   // Check if the element and groepsnaam are valid before trying to set the text
   if (groepsnaamDisplay && groepsnaam) {
