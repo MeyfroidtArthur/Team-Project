@@ -68,25 +68,48 @@ def send_data():
 #sessions
 @app.route("/session", methods=['GET', 'POST'])
 def createsession():
-    if request.method == "POST":
-        payload = DataRepository.json_or_formdata(request)
-        groepsnaam = payload.get('groepsnaam')
-        # Get all existing sessions and check if the groepsnaam is unique
-        existing_sessions = DataRepository.get_all_sessions()
-        for session in existing_sessions:
-            # Assuming 'groepsnaam' is a field in the session data
-            if session['groepName'] == groepsnaam:
-                return jsonify({'success': False, 'message': 'Groepsnaam already exists'}), 400  
-        try:
-            DataRepository.create_session(groepsnaam, datetime.now())
-            return jsonify({'success': True, 'message': 'Game created successfully'}), 201
-        except Exception as e:
-            return jsonify({'success': False, 'message': str(e)}), 500
     if request.method == "GET":
-        data = DataRepository.get_all_sessions()
-        if data is None:
-            return jsonify({'Sessions': False}), 404
-        return jsonify({'Sessions': data}), 200
+        return jsonify({'message': 'Use POST to create a session'}), 200
+    
+    elif request.method == "POST":
+        # Attempt to get the JSON payload from the request
+        try:
+            payload = request.get_json()
+            print(f"Received payload: {payload}")  # Log the payload to inspect
+        except Exception as e:
+            return jsonify({'success': False, 'message': f"Error parsing JSON: {str(e)}"}), 400
+
+        # Extract the group name from the payload
+        groep_name = payload.get('groepsnaam')
+
+        # Check if 'groepsnaam' is provided in the request
+        if not groep_name:
+            return jsonify({'success': False, 'message': 'Missing required fields (groepsnaam)'}), 400
+        
+        try:
+            # Check if the group name already exists by querying the existing sessions
+            existing_sessions = DataRepository.get_all_sessions()
+            
+            if existing_sessions:
+                for session in existing_sessions:
+                    if session['groepName'] == groep_name:
+                        return jsonify({'success': False, 'message': 'Groepsnaam is already taken!'}), 400
+            
+            # Call the create_session method and get the result
+            result = DataRepository.create_session(groep_name, datetime.now(), datetime.now())
+            
+            # Ensure the result is in the expected format (returning a success message)
+            if isinstance(result, dict):  # Check if result is a dictionary
+                return jsonify(result), 201
+            elif isinstance(result, int) and result > 0:  # If it's an int (affected rows), success
+                return jsonify({'success': True, 'message': 'Game created successfully'}), 201
+            else:
+                return jsonify({'success': False, 'message': 'Failed to create session'}), 400
+        
+        except Exception as e:
+            # Catch any errors during session creation
+            return jsonify({'success': False, 'message': f"Error creating session: {str(e)}"}), 500
+
 
 @app.route("/update_session_eindtijd", methods = ['POST'])
 def updategame_endtime():

@@ -12,9 +12,9 @@ class DataRepository:
 
     #sessioncode
     @staticmethod
-    def create_session(groepName, starttijd):
-        sql = "INSERT INTO sessions (groepName, starttijd) VALUES (%s, %s)"
-        params = [groepName, starttijd]
+    def create_session(groepName, starttijd, eindtijd):
+        sql = "INSERT INTO sessions (groepName, starttijd, eindtijd) VALUES (%s, %s, %s)"
+        params = [groepName, starttijd, eindtijd]
         return Database.execute_sql(sql, params)
     
     @staticmethod

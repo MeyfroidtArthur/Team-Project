@@ -1,7 +1,6 @@
-
 document.addEventListener("DOMContentLoaded", function () {
-  const confirmButton = document.querySelector(".c-btn");
-  const groepsnaamInput = document.getElementById("groepsnaam");
+  const confirmButton = document.querySelector(".js-btn"); // Updated class to match the HTML structure
+  const groepsnaamInput = document.querySelector(".js-groepsnaam"); // Corrected selector
   const errorDiv = document.getElementById("errordivID");
 
   // Check if confirmButton exists before adding event listener
@@ -12,6 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
   // Callback function for successful response
   const onSuccess = function (response) {
+    // Check the response from the server
     if (response.success) {
       // Redirect to 'instellingen.html' with the group name as a query parameter
       const groepsnaam = groepsnaamInput.value.trim();
@@ -24,8 +24,9 @@ document.addEventListener("DOMContentLoaded", function () {
   };
 
   // Callback function for error handling
-  const onError = function () {
-    displayError("Something went wrong!");
+  const onError = function (error) {
+    console.error("Error:", error);
+    displayError("Something went wrong with the request!");
   };
 
   // Function to display error message in the specified div
@@ -45,9 +46,10 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // Prepare the data to be sent in the POST request
-    const data = {
-      groepsnaam: groepsnaam,
-    };
+    const data = { groepsnaam: groepsnaam };
+
+    // Log the data to verify it's correctly formatted
+    console.log("Sending data:", JSON.stringify(data));
 
     // Send the POST request using fetch
     fetch("http://127.0.0.1:5000/session", {
@@ -57,9 +59,11 @@ document.addEventListener("DOMContentLoaded", function () {
       },
       body: JSON.stringify(data),
     })
-      .then((response) => response.json())
-      .then(onSuccess)
-      .catch(onError);
+      .then((response) => {
+        // Ensure the response is in JSON format
+        return response.json();
+      })
+      .then(onSuccess) // Handle the response
+      .catch(onError); // Handle any errors
   });
 });
-
