@@ -1090,7 +1090,7 @@ input::placeholder {
   text-align: center;
   margin-top: 9rem;
   width: 100%; /* Ensure it doesn't go beyond full width */
-  max-width: 800px; /* Control the max width of the content */
+  max-width: 900px; /* Control the max width of the content */
   margin-left: auto; /* Center horizontally */
   margin-right: auto; /* Center horizontally */
 }
