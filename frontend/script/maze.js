@@ -3,7 +3,28 @@ document.addEventListener("DOMContentLoaded", async function () {
     const mazeResponse = await fetch("http://127.0.0.1:5000/maze"); // Fetch maze from Flask API
     const mazeData = await mazeResponse.json();
     const mazeElement = document.getElementById("maze");
-    mazeElement.innerText = mazeData.maze; // Display maze in the <pre> tag
+
+    // Split the maze into rows and create divs for each element
+    const rows = mazeData.maze.split("\n"); // Assuming maze data is newline-separated
+
+    rows.forEach((row) => {
+      const rowDiv = document.createElement("div"); // Create a div for each row
+      row.split("").forEach((cell) => {
+        const cellDiv = document.createElement("div"); // Create a div for each cell
+        const p = document.createElement("p"); // Create a p tag for the number
+        p.innerText = cell; // Set the cell value in the p tag
+        cellDiv.appendChild(p); // Append the p to the cell div
+
+        // Add a class to walls (assuming '█' represents a wall)
+        if (cell === "█") {
+          cellDiv.classList.add("wall"); // Add 'wall' class to walls
+          p.style.color = "black"; // Make the block character black
+        }
+
+        rowDiv.appendChild(cellDiv); // Append the cell div to the row div
+      });
+      mazeElement.appendChild(rowDiv); // Append the row div to the maze container
+    });
   } catch (error) {
     console.error("Error fetching maze:", error);
   }
