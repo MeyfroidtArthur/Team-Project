@@ -121,3 +121,20 @@ class DataRepository:
         except Exception as e:
             print(f"Error sessionID or deviceID not found: {e}")
             return False
+
+    @staticmethod
+    def calmeer_heartrate(sessionID, deviceID):
+        try:
+            sql = "SELECT deviceValue FROM devicespersession WHERE sessionID = %s AND deviceID = %s"
+            params = [sessionID, deviceID]
+            
+            # Fetch the data from the database
+            result = Database.get_rows(sql, params)
+            if int(result[0]['deviceValue']) < 85:
+                return True
+            return False
+        except Exception as e:
+            print(f"Error checking device value: {e}")
+            return False
+
+
