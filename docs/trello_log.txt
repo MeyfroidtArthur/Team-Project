@@ -51,22 +51,29 @@ Jakub backend memory game, morse code, maze begonnen = 2
 
 dag 3
 
-Yoran Functionele analyse, powerpoint Trello aangepast, fixen Trello, instellingen aan gewerkt maar nog niet af = 3
+Yoran Functionele analyse, powerpoint Trello aangepast, fixen Trello, instellingen = 4
 
 Jakub powerpoint nog niet af , backend session, error handling backend, api voor gemiddelde, backend registereren = 3
 
 Arthur design document, wireframe fixt, backend fix nog niet = 2
 
-= 9
+= 10
 
 dag 4
 
+Yoran frontend scoreboard, fronted escapegame 1, escapegame 2, escapegame 3
 
+Jakub scoreboard integration, moorsecode integration, maze integration, memmorygame integration = 4
+
+Arthur index backend, instellingen backend, fix backend, css aanpassen in sommige pagina's = 3
+
+= 10
 
 dag 5
 
 yoran
 
-jakub = morsecode, hartstlag verhogen = 2
+Jakub
 
-Arthur backend instellingen = 1
+arthur
+
