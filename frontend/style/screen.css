@@ -508,7 +508,7 @@ input::placeholder {
 .c-bold--italic {
   font-style: italic;
   font-weight: bolder;
-  font-size: large;
+  font-size: medium;
   margin: 1.5rem 0;
 }
 .c-bold--player {
@@ -598,6 +598,13 @@ input::placeholder {
 }
 
 /*
+  Components: orion
+*/
+.c-orion {
+  width: 5rem;
+}
+
+/*
   Components: account
 */
 .c-acc__list {
@@ -664,12 +671,8 @@ input::placeholder {
   display: flex;
   gap: 0.5rem;
   justify-content: center;
-  margin-top: 2rem; /* Keeps a small gap between the progress bar and the top */
-  position: fixed; /* Fixed at the top of the screen */
-  top: 8rem;
-  left: 50%;
-  transform: translateX(-50%); /* Center horizontally */
-  z-index: 10; /* Ensure it's above the content */
+  position: absolute;
+  top: 1rem;
 }
 
 .c-progressbar__bar {
@@ -715,7 +718,6 @@ input::placeholder {
   Components: c-footer
 */
 .c-footer {
-  position: fixed;
   bottom: 0;
   left: 0;
   right: 0;
@@ -1075,6 +1077,14 @@ input::placeholder {
   ---
   The main component is used to display the center of the site
 */
+.c-container__main {
+  height: calc(100vh - 84px - 210px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
 .c-main-container {
   display: flex;
   justify-content: center;
@@ -1083,12 +1093,10 @@ input::placeholder {
 }
 
 .c-main {
-  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
-  margin-top: 9rem;
   width: 100%; /* Ensure it doesn't go beyond full width */
   max-width: 900px; /* Control the max width of the content */
   margin-left: auto; /* Center horizontally */
