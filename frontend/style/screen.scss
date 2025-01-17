@@ -148,6 +148,9 @@ $columns: (2, 3, 4, 5, 6) !default;
   // Reset box-sizing
   box-sizing: border-box;
 }
+:root {
+  accent-color: $color-primary;
+}
 
 * {
   // Reset margin and font-size
@@ -285,18 +288,6 @@ a:active {
 }
 
 input {
-  padding: 10px;
-  /* Voeg wat padding toe voor een beter zichtbare grootte */
-  border-radius: 8px;
-  /* Voeg een border-radius toe om de hoeken af te ronden */
-  border: 2px solid $oc-gray-6;
-  /* Voeg een rand toe voor visuele scheiding */
-  width: 100%;
-  /* Zorg ervoor dat het invoerveld de volledige breedte inneemt */
-  box-sizing: border-box;
-  /* Zorg ervoor dat de padding en de rand de breedte niet vergroten */
-  margin-bottom: 0.5rem;
-  /* Voeg wat ruimte toe onder het invoerveld */
 }
 
 input::placeholder {
@@ -832,7 +823,6 @@ input::placeholder {
 
 .c-heartrate {
   background-color: $color-primary-light;
-  // color: $oc-gray-7;
   border: 2px solid $color-primary;
   border-radius: 50%;
   width: 10rem;
@@ -841,7 +831,6 @@ input::placeholder {
   align-items: center;
   justify-content: center;
   text-align: center;
-  cursor: pointer;
   transition: background-color 0.3s, border-color 0.3s;
   display: flex;
   flex-direction: column;
@@ -955,6 +944,16 @@ input::placeholder {
   text-align: center;
   align-items: center;
   // max-width: 10rem;
+}
+
+.c-radio__players {
+  display: flex; /* Zet de items in een rij */
+  gap: 1rem; /* Ruimte tussen de radio buttons */
+}
+
+.c-radio__player {
+  display: flex; /* Maak elke speler een flex container */
+  align-items: center; /* Zorg ervoor dat de radio button en het label verticaal in het midden staan */
 }
 
 .c-radio__link {
@@ -1307,6 +1306,18 @@ input::placeholder {
   @include mq(bp1, max) {
     width: 100%;
   }
+  padding: 10px;
+  /* Voeg wat padding toe voor een beter zichtbare grootte */
+  border-radius: 8px;
+  /* Voeg een border-radius toe om de hoeken af te ronden */
+  border: 2px solid $oc-gray-6;
+  /* Voeg een rand toe voor visuele scheiding */
+  width: 100%;
+  /* Zorg ervoor dat het invoerveld de volledige breedte inneemt */
+  box-sizing: border-box;
+  /* Zorg ervoor dat de padding en de rand de breedte niet vergroten */
+  margin-bottom: 0.5rem;
+  /* Voeg wat ruimte toe onder het invoerveld */
 }
 
 // .c-nav--header {

@@ -29,6 +29,10 @@
   box-sizing: border-box;
 }
 
+:root {
+  accent-color: #4f46e5;
+}
+
 * {
   padding: 0;
   margin: 0;
@@ -156,21 +160,6 @@ a:hover {
 
 a:active {
   color: #1c7ed6;
-}
-
-input {
-  padding: 10px;
-  /* Voeg wat padding toe voor een beter zichtbare grootte */
-  border-radius: 8px;
-  /* Voeg een border-radius toe om de hoeken af te ronden */
-  border: 2px solid #868e96;
-  /* Voeg een rand toe voor visuele scheiding */
-  width: 100%;
-  /* Zorg ervoor dat het invoerveld de volledige breedte inneemt */
-  box-sizing: border-box;
-  /* Zorg ervoor dat de padding en de rand de breedte niet vergroten */
-  margin-bottom: 0.5rem;
-  /* Voeg wat ruimte toe onder het invoerveld */
 }
 
 input::-moz-placeholder {
@@ -697,7 +686,6 @@ input::placeholder {
   align-items: center;
   justify-content: center;
   text-align: center;
-  cursor: pointer;
   transition: background-color 0.3s, border-color 0.3s;
   display: flex;
   flex-direction: column;
@@ -808,6 +796,16 @@ input::placeholder {
   justify-content: center;
   text-align: center;
   align-items: center;
+}
+
+.c-radio__players {
+  display: flex; /* Zet de items in een rij */
+  gap: 1rem; /* Ruimte tussen de radio buttons */
+}
+
+.c-radio__player {
+  display: flex; /* Maak elke speler een flex container */
+  align-items: center; /* Zorg ervoor dat de radio button en het label verticaal in het midden staan */
 }
 
 .c-radio__link {
@@ -1129,6 +1127,18 @@ input::placeholder {
 */
 .c-input {
   width: 500px;
+  padding: 10px;
+  /* Voeg wat padding toe voor een beter zichtbare grootte */
+  border-radius: 8px;
+  /* Voeg een border-radius toe om de hoeken af te ronden */
+  border: 2px solid #868e96;
+  /* Voeg een rand toe voor visuele scheiding */
+  width: 100%;
+  /* Zorg ervoor dat het invoerveld de volledige breedte inneemt */
+  box-sizing: border-box;
+  /* Zorg ervoor dat de padding en de rand de breedte niet vergroten */
+  margin-bottom: 0.5rem;
+  /* Voeg wat ruimte toe onder het invoerveld */
 }
 @media (max-width: 36.0625em) {
   .c-input {
