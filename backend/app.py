@@ -7,6 +7,7 @@ import mysql.connector
 from datetime import datetime
 from flask_cors import CORS  # Import CORS
 import random
+import time
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'HELLOTHISISSCERET'
@@ -193,6 +194,7 @@ def check_answer():
 @app.route("/scoreboard", methods=['GET'])
 def get_scoreboard():
     if request.method == "GET":
+        print(DataRepository.calmeer_heartrate(6,17))
         data = DataRepository.get_scores()
         if data is None:
             return jsonify({'Scores': False}), 404
@@ -232,6 +234,49 @@ def get_avg_heartrate():
         if data is None:
             return jsonify({'Error': False}), 404
         return jsonify({'Avg heartrate': data}), 200
+
+@app.route('/heartrate_below_85', methods=['GET'])
+def check_heartrate():
+    """
+    Route to check if deviceValue is below 85 for 5 seconds.
+    Query parameters: sessionID, deviceID
+    """
+    try:
+        # Extract sessionID and deviceID from request arguments
+        sessionID = 6
+        deviceID = 17
+        
+        # Check for 5 seconds
+        start_time = time.time()
+        while time.time() - start_time < 5:
+            if not DataRepository.calmeer_heartrate(sessionID, deviceID):
+                return jsonify({"status": "Fail", "message": "Device value exceeded 85 during the check."})
+            time.sleep(1)  # Wait for 1 second between checks
+        
+        return jsonify({"status": "Success", "message": "Device value remained below 85 for 5 seconds."})
+    except Exception as e:
+        return jsonify({"status": "Error", "message": str(e)}), 500
+    
+
+
+@app.route('/check_avg_heartrate_above_140', methods=['GET'])
+def check_avg_heartrate():
+    try:
+        # Extract sessionID and deviceID from request arguments
+        sessionID = 6
+        deviceID = 17
+        
+        # Check for 5 seconds
+        start_time = time.time()
+        while time.time() - start_time < 5:
+            avg_heartrate = DataRepository.get_avg_heartrate(sessionID, deviceID)
+            if avg_heartrate is None or avg_heartrate <= 140:
+                return jsonify({"status": "Fail", "message": "Average heart rate did not stay above 140 for 5 seconds."})
+            time.sleep(1) 
+        
+        return jsonify({"status": "Success", "message": "Average heart rate remained above 140 for 5 seconds."})
+    except Exception as e:
+        return jsonify({"status": "Error", "message": str(e)}), 500
 
 
 if __name__ == '__main__':
