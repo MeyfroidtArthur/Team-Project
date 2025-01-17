@@ -238,10 +238,6 @@ def get_avg_heartrate():
 
 @app.route('/heartrate_below_85', methods=['GET'])
 def check_heartrate():
-    """
-    Route to check if deviceValue is below 85 for 5 seconds.
-    Query parameters: sessionID, deviceID
-    """
     try:
         # Extract sessionID and deviceID from request arguments
         sessionID = 6
@@ -279,8 +275,6 @@ def check_avg_heartrate():
     except Exception as e:
         return jsonify({"status": "Error", "message": str(e)}), 500
     
-
-
 
 
 @app.route('/verborgen_cijfers', methods=['POST'])
