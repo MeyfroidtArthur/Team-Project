@@ -2,7 +2,7 @@ from flask import Flask, jsonify, request
 from Repositories.DataRepository import DataRepository
 from Classes.Memorygame import MemoryGame
 from Classes.Maze import Maze
-from Classes.Memorygame import MemoryGame
+from Classes.Morsecode import MorseCodeTranslator
 import mysql.connector
 from datetime import datetime
 from flask_cors import CORS  # Import CORS
@@ -198,7 +198,28 @@ def get_scoreboard():
             return jsonify({'Scores': False}), 404
         return jsonify({'Scores': data}), 200
 
+
+
+@app.route('/get_morse', methods=['GET'])
+def get_morse():
+    PREDEFINED_MORSE = "- --- / -... . / --- .-. / -. --- - / - --- / -... ."
     
+    """Endpoint to retrieve the Morse code"""
+    return jsonify({'morse': PREDEFINED_MORSE})
+
+@app.route('/check_translation', methods=['POST'])
+def check_translation():
+    EXPECTED_TEXT = "TO BE OR NOT TO BE"
+    """Endpoint to verify user input"""
+    data = request.json
+    if not data or 'text' not in data:
+        return jsonify({'error': 'No translation provided'}), 400
+
+    user_translation = data['text'].strip().upper()
+    if user_translation == EXPECTED_TEXT:
+        return jsonify({'result': 'Correct Answer'})
+    else:
+        return jsonify({'result': 'Incorrect Answer, Try Again'})
 
 @app.route("/get_avg_heartrate", methods = ['GET'])
 def get_avg_heartrate():
