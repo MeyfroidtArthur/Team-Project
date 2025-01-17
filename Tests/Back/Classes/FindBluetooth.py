@@ -9,14 +9,17 @@ class BluetoothScanner:
     async def scan_knowndevices(self):
         self.scanner = BleakScanner()
         DevicesKnown = {}
+        print(DataRepository.get_devices())
         for devices in DataRepository.get_devices():
+            print(devices)
             DevicesKnown[devices['name']] = devices['macadres']
 
         devices = await self.scanner.discover()
         FoundDevices = []
         if devices:
             for device in devices:
-                if "Polar" in device.name:
+                print(device)
+                if device.name and "Polar" in device.name:
                     for key, value in DevicesKnown.items():
                         if device.address == value:
                             print(f"Device {key} has been found")

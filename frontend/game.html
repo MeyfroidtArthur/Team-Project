@@ -17,15 +17,14 @@
         </div>
         <div class="c-timer">
             <p class="c-timer__clock js-timer">0:00</p>
-            <p class="c-bold">Groepsnaam</p>
+            <p class="c-bold js-groepsnaam">Groepsnaam</p>
         </div>
         <div class="c-buttons">
-            <button class="c-btn__small o-button-reset">Stop</button>
+            <a class="c-btn__small o-button-reset js-stop" href="index.html">Stop</a>
             <p class="c-points">0 Punten</p>
         </div>
     </header>
-    <main class="c-main-container-games">
-        <div class="c-main">
+    <main class="c-main-container-games js-games">
         <div class="c-progressbar">
             <div class="c-progressbar__bar c-progressbar__bar--checked"></div>
             <div class="c-progressbar__bar"></div>
@@ -38,14 +37,13 @@
             <div class="c-progressbar__bar"></div>
             <div class="c-progressbar__bar"></div>
         </div>
+        <div class="c-main">
         <!-- Game 1 -->
 
-        <!-- <img src="images/ORION.png">
         <p class="c-bold--italic">Welkom, wetenschappers. Laat zien dat jullie sterk genoeg zijn om mijn uitdaging
             aan te gaan. Verhoog je hartslag naar
             110 bpm en bewijs dat jullie fysiek voorbereid zijn. Als je faalt, ben je niet klaar voor wat komen gaat
-        </p> -->
-
+        </p> 
         <!-- Game 2 -->
 
         <!-- <img src="images/ORION.png">
@@ -151,7 +149,7 @@
     <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"
         integrity="sha384-2huaZvOR9iDzHqslqwpR87isEmrfxqyWOF7hr7BY6KG0+hVKLoEXMPUJw3ynWuhO"
         crossorigin="anonymous"></script>
-    <script src="script/app.js"></script>
+    <script src="script/appv2.js"></script>
     <script src="script/datahandler.js"></script>
 </body>
 

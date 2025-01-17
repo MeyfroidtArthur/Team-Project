@@ -61,6 +61,14 @@ def get_session_by_id(id):
         except Exception as e:
             return jsonify({'success': False, 'message': str(e)}), 500
 
+@app.route(f"{endpoint}/devicesgame/<id>", methods=['GET'])
+def get_device_session(id):
+    data = DataRepository.get_device_sessions(id)
+    if data is not None:
+        return jsonify({'Devices': data}), 200
+    else:
+        return jsonify({'Devices': False}), 404
+
 
 @app.route(f"{endpoint}/session", methods=['GET', 'POST'])
 def createsession():

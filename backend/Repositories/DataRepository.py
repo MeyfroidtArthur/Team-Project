@@ -18,6 +18,12 @@ class DataRepository:
         return Database.execute_sql(sql, params)
     
     @staticmethod
+    def get_device_sessions(id):
+        sql = "SELECT sessionID, dps.deviceID, name FROM devicespersession dps JOIN devices d ON dps.deviceID = d.deviceID where sessionID = %s order by name"
+        params = [id]
+        return Database.get_rows(sql, params)
+
+    @staticmethod
     def get_all_sessions():
         sql = "SELECT * FROM sessions where eindtijd is not null"
         try:

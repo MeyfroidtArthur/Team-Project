@@ -169,7 +169,7 @@ const ListenToStart = () => {
         });
         handleData(
           urlsession,
-          lol,
+          HandleDataPlace,
           (error) => {
             console.error("Error starting game:", error);
           },
@@ -184,25 +184,86 @@ const ListenToStart = () => {
           });
           handleData(
             devicesession,
-            lol,
+            HandleDataPlace,
             (error) => {
               console.error("Error creating game device:", error);
             },
             "POST",
             creategamedevice
           );
-
-
         }
+        players = [...new Set(players)];
+        console.log(players);
+        socketio.emit("BF2_Playing_Devices", {players: players});
+        const loadingDiv = document.createElement('div');
+        loadingDiv.className = 'c-loading__back';
+        loadingDiv.innerHTML = `
+            <div class="c-loading">
+                <div class="c-loading__spinner"></div>
+                <p class="c-loading__text">Verbinden met hartslagmeters ...</p>
+            </div>
+        `;
+        document.body.appendChild(loadingDiv);
+        socketio.on("BF2_Devices_Connected", (data) => {
+          window.location.href = `game.html?SessionId=${gameID}`;
+        });
+
       }
     } else {
       alert("Selecteer minstens 2 spelers");
     }
   });
 };
-const lol = (data) => {
-  console.log(data);
+const HandleDataPlace = (data) => {};
+
+const ListenToHeart = (devices) => {
+  let spelerdevices = ""
+  for (const device of devices.Devices) {
+    spelerdevices += `<div class="c-footer__player">
+            <p class="c-bold--player">${device.name}</p>
+            <div class="c-heartrate c-heartrate--red">
+                <p data-hartslag="${device.deviceID}" class="c-heartrate__bpm">0 bpm</p>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M10 17.5C10 17.5 1.875 13.125 1.875 7.96875C1.875 6.84987 2.31947 5.77681 3.11064 4.98564C3.90181 4.19447 4.97487 3.75 6.09375 3.75C7.85859 3.75 9.37031 4.71172 10 6.25C10.6297 4.71172 12.1414 3.75 13.9062 3.75C15.0251 3.75 16.0982 4.19447 16.8894 4.98564C17.6805 5.77681 18.125 6.84987 18.125 7.96875C18.125 13.125 10 17.5 10 17.5Z"
+                        stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>`
+  }
+  const speler = document.querySelector(".c-footer");
+  speler.innerHTML = spelerdevices;
+  socketio.on("BF2_HeartRate", (data) => {
+    console.log(data);
+    const bpm = document.querySelector(`[data-hartslag="${data.Device}"]`);
+    bpm.innerHTML = `${data.Heart_rate} bpm`;
+  });
+  document.querySelector(".js-stop").addEventListener("click", function () {
+    socketio.emit("BF2_Stop");
+  });
+}
+
+const GetDevicesGame = () => {
+  const url = `http://${lanIP}/api/v1/devicesgame/${gameID}`;
+  handleData(url, ListenToHeart, (error) => {
+    console.error("Error fetching devices:", error);
+  });
 };
+
+const StartTimer = () => {
+  let time = 0;
+  let timer = document.querySelector(".js-timer");
+  const interval = setInterval(() => {
+    time++;
+    let minutes = Math.floor(time / 60);
+    let seconds = time % 60;
+    if (seconds < 10) {
+      seconds = `0${seconds}`;
+    }
+    timer.innerHTML = `${minutes}:${seconds}`;
+  }, 1000);
+}
+
 const init = () => {
   console.log("JavaScript loaded");
   if (document.querySelector(".js-start")) {
@@ -213,6 +274,11 @@ const init = () => {
     GetSession();
     BluetoothDevices();
     ListenToStart();
+  }
+  if (document.querySelector(".js-games")) {
+    GetSession();
+    GetDevicesGame();
+    StartTimer();
   }
 };
 

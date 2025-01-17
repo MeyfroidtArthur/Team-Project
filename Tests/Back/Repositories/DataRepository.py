@@ -44,9 +44,5 @@ class DataRepository:
     #devices methods
     @staticmethod
     def get_devices():
-        try:
             sql = "SELECT * from devices order by name"
             return Database.get_rows(sql)
-        except Exception as e:
-            print(f"Error getting devices: {e}")
-            return False
