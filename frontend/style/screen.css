@@ -82,25 +82,22 @@ h6,
 strong {
   color: #212529;
   font-weight: 600;
+  margin: 0;
 }
 
 h1 {
   font-size: 2.25rem;
   line-height: 2.2857142857rem;
-  margin-bottom: 1.7142857143rem;
-  margin-top: 1.1428571429rem;
 }
 
 h2 {
   font-size: 1.2857142857rem;
   line-height: 1.7142857143rem;
-  margin-bottom: 1.7142857143rem;
 }
 
 h3 {
   font-size: 1rem;
   line-height: 1.7142857143rem;
-  margin-bottom: 1.7142857143rem;
 }
 
 h4,
@@ -108,7 +105,6 @@ h5,
 h6 {
   font-size: 1rem;
   line-height: 1.7142857143rem;
-  margin-bottom: 1.7142857143rem;
 }
 
 p,
@@ -118,7 +114,7 @@ dl,
 table,
 address,
 figure {
-  margin-bottom: 1.7142857143rem;
+  margin-bottom: 0;
 }
 
 ul,
@@ -148,6 +144,7 @@ hr {
 a {
   color: #4f46e5;
   transition: all 0.1s ease-in-out;
+  text-decoration: none;
 }
 
 a:hover {
@@ -163,13 +160,13 @@ input {
   /* Voeg wat padding toe voor een beter zichtbare grootte */
   border-radius: 8px;
   /* Voeg een border-radius toe om de hoeken af te ronden */
-  border: 1px solid #ccc;
+  border: 2px solid #868e96;
   /* Voeg een rand toe voor visuele scheiding */
   width: 100%;
   /* Zorg ervoor dat het invoerveld de volledige breedte inneemt */
   box-sizing: border-box;
   /* Zorg ervoor dat de padding en de rand de breedte niet vergroten */
-  margin-bottom: 10px;
+  margin-bottom: 0;
   /* Voeg wat ruimte toe onder het invoerveld */
 }
 
@@ -488,18 +485,15 @@ input::placeholder {
 }
 
 .c-bold {
-  margin-bottom: 1rem;
   font-weight: bold;
 }
 .c-bold--big {
   font-size: medium;
   font-weight: 500;
-  margin: 1rem;
 }
 .c-bold--title {
   font-size: large;
   font-weight: bold;
-  margin: 1rem;
 }
 .c-bold--small {
   margin: 0;
@@ -509,7 +503,16 @@ input::placeholder {
   font-style: italic;
   font-weight: bolder;
   font-size: large;
-  margin: 1.5rem 0;
+  margin-bottom: 1rem;
+}
+.c-bold--player {
+  font-size: medium;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+.c-bold--important {
+  font-size: xx-large;
+  font-weight: 500;
 }
 
 /*
@@ -522,7 +525,7 @@ input::placeholder {
   align-items: center;
   justify-content: space-between;
   position: relative;
-  padding: 0 1rem;
+  padding: 0 2rem;
   height: 6rem;
   border-bottom: 1px solid rgba(79, 70, 229, 0.5);
 }
@@ -649,6 +652,77 @@ input::placeholder {
 }
 
 /*
+  Components: c-progressbar
+*/
+.c-progressbar {
+  top: 3rem;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+  position: absolute; /* Fixed at the top of the screen */
+  z-index: 10; /* Ensure it's above the content */
+}
+
+.c-progressbar__bar {
+  border-radius: 2.2857142857rem;
+  padding: 0.2857142857rem 2.2857142857rem;
+  background-color: #eef2ff;
+}
+.c-progressbar__bar--checked {
+  background-color: #4f46e5;
+}
+
+/*
+  Components: c-heartrate
+*/
+.c-heartrate {
+  background-color: #eef2ff;
+  border: 2px solid #4f46e5;
+  border-radius: 50%;
+  width: 125px;
+  height: 125px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.3s, border-color 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.c-heartrate--green {
+  border: 2px solid #37b24d;
+}
+.c-heartrate--red {
+  border: 2px solid #f03e3e;
+}
+
+.c-heartrate__bpm {
+  margin-bottom: 0.5rem;
+}
+
+/*
+  Components: c-footer
+*/
+.c-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 1px solid rgba(79, 70, 229, 0.5);
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.c-footer__player {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/*
   Components: c-player_checkbox
 */
 .c-form__player {
@@ -657,8 +731,9 @@ input::placeholder {
 }
 
 .c-form__player--container {
-  position: relative;
-  display: inline-block;
+  display: flex;
+  align-items: flex-end;
+  flex-direction: row-reverse;
 }
 
 .c-form__player--circle {
@@ -677,7 +752,6 @@ input::placeholder {
 }
 
 .c-form__player--checkbox {
-  position: absolute;
   bottom: 1rem;
   left: 9.5rem;
   cursor: pointer;
@@ -771,7 +845,7 @@ input::placeholder {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 1rem;
+  gap: 2rem;
 }
 
 /*
@@ -794,6 +868,7 @@ input::placeholder {
 */
 .c-error {
   color: #e03131;
+  margin: 0.5rem;
 }
 
 /*
@@ -808,8 +883,8 @@ input::placeholder {
   background-color: #4f46e5;
   color: white;
   border: 2px solid;
-  min-width: 15.5rem; /* Stel een minimale breedte in */
-  max-width: 20rem;
+  max-width: 50%;
+  min-width: 250px;
   position: relative;
   transition: background-color 0.3s ease; /* Smooth background transition */
 }
@@ -817,6 +892,10 @@ input::placeholder {
   .c-btn {
     width: auto;
   }
+}
+.c-errordivID{
+  padding-top: 1rem;
+  color: red;
 }
 .c-btn--white {
   display: flex;
@@ -864,7 +943,7 @@ input::placeholder {
   background-color: #4f46e5;
   border-radius: 2.2857142857rem;
   color: white;
-  border: 2px solid;
+  border: 2px solid #4f46e5;
   position: relative;
   transition: background-color 0.3s ease; /* Smooth background transition */
 }
@@ -877,6 +956,7 @@ input::placeholder {
 .c-btn__small:hover {
   cursor: pointer;
   background-color: #291fd9; /* Darken background color */
+  border: 2px solid #291fd9;
 }
 
 .c-btn__score {
@@ -998,25 +1078,44 @@ input::placeholder {
 }
 
 .c-main {
+  gap: 2rem;
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 10rem;
+  text-align: center;
+  width: 100%; /* Ensure it doesn't go beyond full width */
+  max-width: 900px; /* Control the max width of the content */
+  margin-left: auto; /* Center horizontally */
+  margin-right: auto; /* Center horizontally */
 }
-
+.c-main-container-without-nav{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: calc(100vh - 84px);
+}
 /*
   Components: chart
 */
+.c-form, .c-input-groupname{
+  width: 100%;
+}
+.c-groepsnaam__input{
+  width: 50%;
+}
 .c-chart {
   display: flex;
   align-items: center;
   flex-direction: column;
-  width: 650px;
+  width: 75vw;
   text-align: center;
+  gap: 2rem;
+  padding: 2rem;
 }
-@media (max-width: 36.0625em) {
-  .c-chart {
-    width: 50%;
+@media (max-width: 500px) {
+  .c-groepsnaam__input {
+    width: 100%;
   }
 }
 
@@ -1028,11 +1127,11 @@ input::placeholder {
 /*
   Components: input
 */
-.c-input-groupname {
+.c-input {
   width: 500px;
 }
 @media (max-width: 36.0625em) {
-  .c-input-groupname {
+  .c-input {
     width: 100%;
   }
 }

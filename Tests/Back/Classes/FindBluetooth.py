@@ -45,5 +45,3 @@ class BluetoothScanner:
                 if "Polar" in device.name:
                     FoundDevices.append(device)
         return FoundDevices
-
-

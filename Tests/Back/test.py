@@ -15,7 +15,7 @@ connect = ConnectBluetooth()
 # Flask and SocketIO setup
 app = Flask(__name__)
 CORS(app)
-socketio = SocketIO(app, cors_allowed_origins="*", transports=["websocket"])
+socketio = SocketIO(app, cors_allowed_origins="*")
 
 # Custom endpoint
 endpoint = '/api/v1'
@@ -54,6 +54,11 @@ def connect_task():
 def combined_task():
     bluetooth_task()
     connect_task()
+
+@socketio.on('start')
+def start_scanning():
+    print('Start scanning')
+    scanner.start_scanning(socketio)
 # START THE APP
 if __name__ == '__main__':
     combined_thread = Thread(target=combined_task)

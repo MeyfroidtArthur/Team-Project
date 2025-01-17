@@ -12,14 +12,14 @@ class DataRepository:
 
     #sessioncode
     @staticmethod
-    def create_session(groepName, starttijd, eindtijd):
-        sql = "INSERT INTO sessions (groepName, starttijd, eindtijd) VALUES (%s, %s, %s)"
-        params = [groepName, starttijd, eindtijd]
+    def create_session(groepName):
+        sql = "INSERT INTO sessions (groepName) VALUES (%s)"
+        params = [groepName]
         return Database.execute_sql(sql, params)
     
     @staticmethod
     def get_all_sessions():
-        sql = "SELECT * FROM sessions"
+        sql = "SELECT * FROM sessions where eindtijd is not null"
         try:
             return Database.get_rows(sql)
         except Exception as e:
@@ -89,7 +89,32 @@ class DataRepository:
             print(f"Error fetching deviceID for name '{devicename}': {e}")
             return None
 
+    @staticmethod
+    def start_game(startijd, moeilijkheid):
+        sql = "INSERT INTO sessions (startijd, moeilijkheid) VALUES (%s, %s)"
+        params = [startijd, moeilijkheid]
+        return Database.execute_sql(sql,params)
+    
+    @staticmethod
+    def create_session_device(sessionID,deviceID,value):
+        print(sessionID,deviceID,value)
+        sql = "INSERT INTO devicespersession (sessionID, deviceID,deviceValue) VALUES (%s, %s,%s)"
+        params = [sessionID,deviceID,value]
+        return Database.execute_sql(sql,params)
         
+
+    @staticmethod
+    def update_session_device(sessionID,deviceID,value):
+        sql = "UPDATE sessions SET deviceValue = %s WHERE sessionID = %s AND deviceID = %s"
+        params = [value,sessionID,deviceID]
+        return Database.execute_sql(sql,params)
+
+    @staticmethod
+    def update_session(sessionID, moeilijkheid, starttijd):
+        sql = "UPDATE sessions SET starttijd = %s, moeilijkheid = %s WHERE sessionID = %s"
+        params = [starttijd, moeilijkheid,sessionID]
+        return Database.execute_sql(sql, params)
+
     @staticmethod
     def sendData_sensors(sessionID, deviceID, deviceValue):
         try:

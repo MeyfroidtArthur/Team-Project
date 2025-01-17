@@ -6,18 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Escapegame</title>
     <link rel="stylesheet" type="text/css" media="screen" href="style/screen.css" />
-    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"
-        integrity="sha384-2huaZvOR9iDzHqslqwpR87isEmrfxqyWOF7hr7BY6KG0+hVKLoEXMPUJw3ynWuhO"
-        crossorigin="anonymous"></script>
-    <script src="script/app.js"></script>
-    <script src="script/datahandler.js"></script>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 
 <body>
     <header class="c-header">
         <div class="c-logo">
-            <img src="svg/icon.svg" alt="Icon" class="c-logo__icon">
+            <img src="svg/Icon.svg" class="c-logo__icon">
             <p class="c-logo__title">Escapegame</p>
         </div>
         <div class="c-timer">
@@ -29,10 +24,135 @@
             <p class="c-points">0 Punten</p>
         </div>
     </header>
-    <main>
+    <main class="c-main-container-games">
+        <div class="c-main">
+        <div class="c-progressbar">
+            <div class="c-progressbar__bar c-progressbar__bar--checked"></div>
+            <div class="c-progressbar__bar"></div>
+            <div class="c-progressbar__bar"></div>
+            <div class="c-progressbar__bar"></div>
+            <div class="c-progressbar__bar"></div>
+            <div class="c-progressbar__bar"></div>
+            <div class="c-progressbar__bar"></div>
+            <div class="c-progressbar__bar"></div>
+            <div class="c-progressbar__bar"></div>
+            <div class="c-progressbar__bar"></div>
+        </div>
+        <!-- Game 1 -->
 
+        <!-- <img src="images/ORION.png">
+        <p class="c-bold--italic">Welkom, wetenschappers. Laat zien dat jullie sterk genoeg zijn om mijn uitdaging
+            aan te gaan. Verhoog je hartslag naar
+            110 bpm en bewijs dat jullie fysiek voorbereid zijn. Als je faalt, ben je niet klaar voor wat komen gaat
+        </p> -->
+
+        <!-- Game 2 -->
+
+        <!-- <img src="images/ORION.png">
+        <p class="c-bold--italic">Sterk genoeg? Dat is pas het begin. Jullie brein moet net zo scherp zijn als
+            jullie lichaam. Eén van jullie moet zijn
+            hartslag naar 120 bpm brengen om mijn boodschap te onthullen. Deze code geeft toegang tot het eerste
+            beveiligingspaneel.
+        </p>
+        <p class="c-bold--important">--- .-. .---- --- -. ....- .-.. .. ..-. .</p>
+        <form class="c-form" id="morsecode-form">
+            <div class="c-input">
+                <input type="text" class="js-morsecode" name="morsecode" required>
+            </div>
+            <p class="c-error" id="errordivID"></p>
+            <button class="o-button-reset c-btn">Indienen</button>
+        </form> -->
+
+        <!-- Game 3 -->
+
+        <!-- <img src="images/ORION.png">
+        <p class="c-bold--italic">Wat is een team zonder samenwerking? Synchroniseer je hartslag of blijf voor altijd opgesloten (100 bpm)
+        </p> -->
+
+        <!-- Game 4 -->
+
+        <!-- A -->
+        <!-- <img src="images/ORION.png">
+        <p class="c-bold--italic">Wat een zoektocht! Maar hier is de twist. De codefragmenten die jullie nodig hebben om
+            te ontsnappen, verschijnen pas
+            als één van jullie zijn hartslag naar 140 bpm brengt. Zullen jullie de druk aan kunnen? Of verdwalen jullie
+            voorgoed in
+            mijn doolhof?
+        </p>
+        <button class="c-btn" type="button">Volgende</button> -->
+
+        <!-- B -->
+        <div class="c-maze__container"></div>
+        <!-- Game 5 -->
+        <!-- Game 6 -->
+        <!-- Game 7 -->
+        <!-- Game 8 -->
+        <!-- game 9 -->
+        <!-- Game 10 -->
+    </div>
     </main>
-    <footer></footer>
+    <footer class="c-footer">
+        <div class="c-footer__player">
+            <p class="c-bold--player">Speler 1</p>
+            <div class="c-heartrate">
+                <p class="c-heartrate__bpm">101 bpm</p>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M10 17.5C10 17.5 1.875 13.125 1.875 7.96875C1.875 6.84987 2.31947 5.77681 3.11064 4.98564C3.90181 4.19447 4.97487 3.75 6.09375 3.75C7.85859 3.75 9.37031 4.71172 10 6.25C10.6297 4.71172 12.1414 3.75 13.9062 3.75C15.0251 3.75 16.0982 4.19447 16.8894 4.98564C17.6805 5.77681 18.125 6.84987 18.125 7.96875C18.125 13.125 10 17.5 10 17.5Z"
+                        stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>
+        <div class="c-footer__player">
+            <p class="c-bold--player">Speler 2</p>
+            <div class="c-heartrate c-heartrate--green">
+                <p class="c-heartrate__bpm">102 bpm</p>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M10 17.5C10 17.5 1.875 13.125 1.875 7.96875C1.875 6.84987 2.31947 5.77681 3.11064 4.98564C3.90181 4.19447 4.97487 3.75 6.09375 3.75C7.85859 3.75 9.37031 4.71172 10 6.25C10.6297 4.71172 12.1414 3.75 13.9062 3.75C15.0251 3.75 16.0982 4.19447 16.8894 4.98564C17.6805 5.77681 18.125 6.84987 18.125 7.96875C18.125 13.125 10 17.5 10 17.5Z"
+                        stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>
+        <div class="c-footer__player">
+            <p class="c-bold--player">Speler 3</p>
+            <div class="c-heartrate c-heartrate--red">
+                <p class="c-heartrate__bpm">103 bpm</p>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M10 17.5C10 17.5 1.875 13.125 1.875 7.96875C1.875 6.84987 2.31947 5.77681 3.11064 4.98564C3.90181 4.19447 4.97487 3.75 6.09375 3.75C7.85859 3.75 9.37031 4.71172 10 6.25C10.6297 4.71172 12.1414 3.75 13.9062 3.75C15.0251 3.75 16.0982 4.19447 16.8894 4.98564C17.6805 5.77681 18.125 6.84987 18.125 7.96875C18.125 13.125 10 17.5 10 17.5Z"
+                        stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>
+        <div class="c-footer__player">
+            <p class="c-bold--player">Speler 4</p>
+            <div class="c-heartrate">
+                <p class="c-heartrate__bpm">104 bpm</p>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M10 17.5C10 17.5 1.875 13.125 1.875 7.96875C1.875 6.84987 2.31947 5.77681 3.11064 4.98564C3.90181 4.19447 4.97487 3.75 6.09375 3.75C7.85859 3.75 9.37031 4.71172 10 6.25C10.6297 4.71172 12.1414 3.75 13.9062 3.75C15.0251 3.75 16.0982 4.19447 16.8894 4.98564C17.6805 5.77681 18.125 6.84987 18.125 7.96875C18.125 13.125 10 17.5 10 17.5Z"
+                        stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>
+        <div class="c-footer__player">
+            <p class="c-bold--player">Speler 5</p>
+            <div class="c-heartrate">
+                <p class="c-heartrate__bpm">105 bpm</p>
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M10 17.5C10 17.5 1.875 13.125 1.875 7.96875C1.875 6.84987 2.31947 5.77681 3.11064 4.98564C3.90181 4.19447 4.97487 3.75 6.09375 3.75C7.85859 3.75 9.37031 4.71172 10 6.25C10.6297 4.71172 12.1414 3.75 13.9062 3.75C15.0251 3.75 16.0982 4.19447 16.8894 4.98564C17.6805 5.77681 18.125 6.84987 18.125 7.96875C18.125 13.125 10 17.5 10 17.5Z"
+                        stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"
+        integrity="sha384-2huaZvOR9iDzHqslqwpR87isEmrfxqyWOF7hr7BY6KG0+hVKLoEXMPUJw3ynWuhO"
+        crossorigin="anonymous"></script>
+    <script src="script/app.js"></script>
+    <script src="script/datahandler.js"></script>
 </body>
 
 </html>
