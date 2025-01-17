@@ -1,5 +1,4 @@
 class MorseCodeTranslator:
-    # Morse code dictionary
     MORSE_CODE_DICT = {
         'A': '.-', 'B': '-...', 'C': '-.-.', 'D': '-..', 'E': '.',
         'F': '..-.', 'G': '--.', 'H': '....', 'I': '..', 'J': '.---',
@@ -15,7 +14,6 @@ class MorseCodeTranslator:
 
     @classmethod
     def text_to_morse(cls, text):
-        """Converts plain text to Morse code."""
         text = text.upper()
         morse_code = []
         for char in text:
@@ -27,7 +25,6 @@ class MorseCodeTranslator:
 
     @classmethod
     def morse_to_text(cls, morse):
-        """Converts Morse code to plain text."""
         reversed_dict = {v: k for k, v in cls.MORSE_CODE_DICT.items()}
         words = morse.split(' / ')
         decoded_message = []
@@ -40,34 +37,3 @@ class MorseCodeTranslator:
                     raise ValueError(f"Invalid Morse code '{code}' encountered.")
             decoded_message.append(decoded_word)
         return ' '.join(decoded_message)
-
-    @classmethod
-    def verify_translation(cls, morse, text):
-        """Verifies if the given Morse code matches the text."""
-        try:
-            translated_text = cls.morse_to_text(morse)
-            # Compare Morse code without leading/trailing spaces and case-insensitive
-            return translated_text.strip().upper() == text.strip().upper()
-        except ValueError:
-            return False
-
-# Example usage
-if __name__ == "__main__":
-    translator = MorseCodeTranslator()
-
-    # Predefined text
-    predefined_text = "to be or not to be"
-    predefined_morse = translator.text_to_morse(predefined_text)
-    print(f"De gedefinieerde tekst in Morse: {predefined_morse}")
-
-    # User input
-    client_input = input("Voer string in: ")
-    try:
-        client_input_morse = translator.text_to_morse(client_input)
-        if client_input_morse == predefined_morse:
-            print("De ingevoerde string komt overeen met de Morse-code!")
-        else:
-            print("De ingevoerde string komt NIET overeen met de Morse-code.")
-    except ValueError as e:
-        print(f"Fout: {e}")
-
