@@ -3,6 +3,7 @@ from Repositories.DataRepository import DataRepository
 from Classes.Memorygame import MemoryGame
 from Classes.Maze import Maze
 from Classes.Morsecode import MorseCodeTranslator
+from Classes.Verborgencijfers import VerborgenCijfers
 import mysql.connector
 from datetime import datetime
 from flask_cors import CORS  # Import CORS
@@ -277,6 +278,26 @@ def check_avg_heartrate():
         return jsonify({"status": "Success", "message": "Average heart rate remained above 140 for 5 seconds."})
     except Exception as e:
         return jsonify({"status": "Error", "message": str(e)}), 500
+    
+
+
+
+
+@app.route('/verborgen_cijfers', methods=['POST'])
+def check_alle_cijfers():
+    verborgen_cijfers = VerborgenCijfers(rood=5, blauw=10, groen=15, geel=20)
+    try:
+        # Get JSON data from request
+        data = request.get_json()
+        if not data:
+            return jsonify({"status": "Error", "message": "Geen data ontvangen."}), 400
+        
+        # Check if all numbers match
+        result = verborgen_cijfers.controleer_alle_cijfers(data)
+        return jsonify({"status": "Success", "match": result})
+    except Exception as e:
+        return jsonify({"status": "Error", "message": str(e)}), 500
+
 
 
 if __name__ == '__main__':
