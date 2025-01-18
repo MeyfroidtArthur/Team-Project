@@ -875,8 +875,11 @@ input::placeholder {
   Components: c-player_checkbox
 */
 
-.c-form__register{
+.c-form__register {
   width: 300px;
+}
+.c-form__morsecode{
+   width: 385px;
 }
 
 // .c-form__settings{
@@ -1294,35 +1297,34 @@ input::placeholder {
   Components: Maze
   ---
 */
-    #maze {
-    margin: 2rem;
-    }
-    #maze div {
-      display: flex;
-    }
+#maze {
+  margin: 2rem;
+}
+#maze div {
+  display: flex;
+}
 
-    #maze div div {
-      width: 20px;
-      height: 20px;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+#maze div div {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
 
-    #maze div div p {
-      margin: 0;
-    }
+#maze div div p {
+  margin: 0;
+}
 
+#maze div div.wall {
+  background-color: $color-primary;
+  /* Make wall divs black */
+  color: transparent;
+}
 
-    #maze div div.wall {
-      background-color: $color-primary;
-      /* Make wall divs black */
-      color: transparent;
-    }
-
-    #maze div div.wall p {
-      display: none;
-    }
+#maze div div.wall p {
+  display: none;
+}
 
 /*
   Components: Main
@@ -1332,6 +1334,14 @@ input::placeholder {
 
 .c-container__main {
   height: calc(100vh - 84px - 210px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.c-container__main--nofooter {
+  height: calc(100vh - 84px);
   display: flex;
   align-items: center;
   justify-content: center;

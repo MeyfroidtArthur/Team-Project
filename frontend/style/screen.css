@@ -735,6 +735,10 @@ input::placeholder {
   width: 300px;
 }
 
+.c-form__morsecode {
+  width: 385px;
+}
+
 .c-form__player {
   display: flex;
   gap: 1rem;
@@ -1122,8 +1126,8 @@ input::placeholder {
 }
 
 #maze div div {
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1150,6 +1154,14 @@ input::placeholder {
 */
 .c-container__main {
   height: calc(100vh - 84px - 210px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.c-container__main--nofooter {
+  height: calc(100vh - 84px);
   display: flex;
   align-items: center;
   justify-content: center;
