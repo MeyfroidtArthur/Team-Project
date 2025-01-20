@@ -1,7 +1,5 @@
 const lanIP = `${window.location.hostname}:5000`;
-const socketio = io(lanIP, {
-  transports: ["websocket"]
-});
+const socketio = io(lanIP);
 
 let players = []
 socketio.on('B2F_connected', (arg) => {

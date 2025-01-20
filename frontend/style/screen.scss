@@ -212,20 +212,19 @@ strong {
 h1 {
   font-size: 2.25rem;
   line-height: calc($baseline * 4);
-  margin-bottom: $space-m;
-  margin-top: $space-s;
+  margin: 0;
 }
 
 h2 {
   font-size: $ms2;
   line-height: calc($baseline * 3);
-  margin-bottom: $space-m;
+  margin-bottom: 0;
 }
 
 h3 {
   font-size: $ms0;
   line-height: calc($baseline * 3);
-  margin-bottom: $space-m;
+  margin-bottom: 0;
 }
 
 h4,
@@ -233,7 +232,7 @@ h5,
 h6 {
   font-size: $ms0;
   line-height: calc($baseline * 3);
-  margin-bottom: $space-m;
+  margin-bottom: 0;
 }
 
 p,
@@ -243,7 +242,7 @@ dl,
 table,
 address,
 figure {
-  margin-bottom: $space-m;
+  margin-bottom: 0
 }
 
 ul,
@@ -630,13 +629,13 @@ input::placeholder {
   &--big {
     font-size: medium;
     font-weight: 500;
-    margin: 1rem;
+    margin: 0;
   }
 
   &--title {
     font-size: large;
     font-weight: bold;
-    margin: 1rem;
+    margin: 0;
   }
 
   &--small {
@@ -648,7 +647,7 @@ input::placeholder {
     font-style: italic;
     font-weight: bolder;
     font-size: medium;
-    margin: 1.5rem 0;
+    margin: 0;
   }
 
   &--player {
@@ -863,7 +862,7 @@ input::placeholder {
   border-top: 1px solid rgba($color-primary, 0.5);
   padding: 1rem;
   display: flex;
-  justify-content: space-between;
+  justify-content: space-around;
 }
 
 .c-footer__player {
@@ -876,7 +875,7 @@ input::placeholder {
 */
 
 .c-form__register {
-  width: 300px;
+  width: 75%;
 }
 .c-form__morsecode {
   width: 385px;
@@ -1013,7 +1012,7 @@ input::placeholder {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 0.5rem;
+  gap: 1.5rem;
 }
 /*
   Components: svg
@@ -1398,14 +1397,15 @@ input::placeholder {
 }
 
 .c-main {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   // margin-top: 3rem;
   width: 100%; /* Ensure it doesn't go beyond full width */
-
-  max-width: 900px; /* Control the max width of the content */
+  gap: 1.5rem;
+  max-width: 1000px; /* Control the max width of the content */
   margin-left: auto; /* Center horizontally */
   margin-right: auto; /* Center horizontally */
 }
@@ -1431,6 +1431,8 @@ input::placeholder {
   ---
   The nav component is used to display the navigation of the site
 */
+
+
 
 /*
   Components: input
@@ -1980,4 +1982,62 @@ input::placeholder {
 }
 #sign:hover {
   cursor: pointer;
+}
+@keyframes fadeInFlex {
+  from {
+    opacity: 0;
+    display: none;
+  }
+  to {
+    opacity: 1;
+    display: flex;
+  }
+}
+.c-loading__back.hidden {
+  display: none;
+}
+
+.c-loading__back.show-flex {
+  animation: fadeInFlex 1s forwards;
+}
+
+.c-loading__spinner{
+  border: 16px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 16px solid #3498db;
+  width: 120px;
+  height: 120px;
+  -webkit-animation: spin 2s linear infinite; /* Safari */
+  animation: spin 2s linear infinite;
+}
+/* Safari */
+@-webkit-keyframes spin {
+  0% { -webkit-transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.c-loading__back{
+  background-color: #00000050;
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.c-loading{
+  background-color: white;
+  border-radius: 10px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
 }
