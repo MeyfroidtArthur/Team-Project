@@ -20,6 +20,7 @@ const ListenTo = () => {
     }
   });
   Confirm.addEventListener("click", function () {
+    console.log("clicked");
     ErrorDiv = document.querySelector(".js-errorDivID");
     if (GroepsnaamElement) {
       const Groepsnaam = GroepsnaamElement.value;
@@ -195,8 +196,10 @@ const ListenToStart = () => {
         players = [...new Set(players)];
         console.log(players);
         socketio.emit("BF2_Playing_Devices", {players: players});
+        const loadingDiv = document.querySelector(".c-loading__back");
         loadingDiv.classList.remove('hidden');
         loadingDiv.classList.add('show-flex');
+        
         socketio.on("BF2_Devices_Connected", (data) => {
           window.location.href = `game.html?SessionId=${gameID}`;
         });

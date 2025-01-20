@@ -43,52 +43,27 @@
                     </label>
                 </div>
                 <p class="c-bold--big">Selecteer de hartslagmeters</p>
-                <button type="button" class="o-button-reset c-btn--white">
-                    <svg class="c-btn--icon" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path
-                            d="M12.0313 10.4375L8.78106 8L12.0313 5.5625C12.0895 5.51884 12.1367 5.46222 12.1693 5.39713C12.2018 5.33204 12.2188 5.26027 12.2188 5.1875C12.2188 5.11473 12.2018 5.04296 12.1693 4.97787C12.1367 4.91278 12.0895 4.85616 12.0313 4.8125L8.28125 2C8.21161 1.94777 8.1288 1.91596 8.0421 1.90814C7.9554 1.90033 7.86823 1.91681 7.79037 1.95574C7.71251 1.99467 7.64703 2.05451 7.60126 2.12856C7.55549 2.20262 7.53125 2.28795 7.53125 2.375V7.0625L4.53125 4.8125C4.4318 4.73791 4.30678 4.70588 4.18371 4.72346C4.06064 4.74104 3.94959 4.80679 3.875 4.90625C3.80041 5.00571 3.76838 5.13072 3.78596 5.25379C3.80354 5.37686 3.8693 5.48791 3.96875 5.5625L7.21895 8L3.96875 10.4375C3.91951 10.4744 3.87802 10.5207 3.84665 10.5737C3.81529 10.6266 3.79467 10.6853 3.78596 10.7462C3.76838 10.8693 3.80041 10.9943 3.875 11.0938C3.94959 11.1932 4.06064 11.259 4.18371 11.2765C4.30678 11.2941 4.4318 11.2621 4.53125 11.1875L7.53125 8.9375V13.625C7.53125 13.7121 7.55549 13.7974 7.60126 13.8714C7.64703 13.9455 7.71251 14.0053 7.79037 14.0443C7.86823 14.0832 7.9554 14.0997 8.0421 14.0919C8.1288 14.084 8.21161 14.0522 8.28125 14L12.0313 11.1875C12.0895 11.1438 12.1367 11.0872 12.1693 11.0221C12.2018 10.957 12.2188 10.8853 12.2188 10.8125C12.2188 10.7397 12.2018 10.668 12.1693 10.6029C12.1367 10.5378 12.0895 10.4812 12.0313 10.4375ZM8.46875 3.3125L10.9689 5.1875L8.46875 7.0625V3.3125ZM8.46875 12.6875V8.9375L10.9689 10.8125L8.46875 12.6875Z"
-                            fill="#4F46E5" />
-                    </svg>
-                    Zoek hartslagmeters
-                </button>
-                <div class="c-form__player">
-                    <label class="c-form__player--container">
-                        <input class="c-form__player--checkbox" type="checkbox" name="players" value="player1">
-                        <p class="c-form__player--circle">Speler 1</p>
-                    </label>
-                    <label class="c-form__player--container">
-                        <input class="c-form__player--checkbox" type="checkbox" name="players" value="player2">
-                        <p class="c-form__player--circle">Speler 2</p>
-                    </label>
-                    <label class="c-form__player--container">
-                        <input class="c-form__player--checkbox" type="checkbox" name="players" value="player3">
-                        <p class="c-form__player--circle">Speler 3</p>
-                    </label>
-                    <label class="c-form__player--container">
-                        <input class="c-form__player--checkbox" type="checkbox" name="players" value="player4">
-                        <p class="c-form__player--circle">Speler 4</p>
-                    </label>
-                    <label class="c-form__player--container">
-                        <input class="c-form__player--checkbox" type="checkbox" name="players" value="player5">
-                        <p class="c-form__player--circle">Speler 5</p>
-                    </label>
+                <div class="c-form__player js-form__player">
                 </div>
                 <div class="c-loadbar">
                     <p class="c-loadbar__text">Bluetooth-apparaten laden ...</p>
-                    <div class="c-loadbar__bar"></div>
-                </div>
-                <div class="c-form__settings">
-                    <button type="submit" class="c-btn">Start (minimum 2 spelers)</button>
                 </div>
             </form>
+            <div class="c-form__settings">
+                <button type="submit" class="c-btn js-start__game">Start (minimum 2 spelers)</button>
+            </div>
         </main>
     </div>
-
+    <div class="c-loading__back hidden">
+        <div class="c-loading">
+          <div class="c-loading__spinner"></div>
+          <p class="c-loading__text">Verbinden met hartslagmeters ...</p>
+        </div>
+      </div>
     <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"
         integrity="sha384-2huaZvOR9iDzHqslqwpR87isEmrfxqyWOF7hr7BY6KG0+hVKLoEXMPUJw3ynWuhO"
         crossorigin="anonymous"></script>
-    <script src="script/app.js"></script>
+    <script src="script/appv2.js"></script>
     <script src="script/datahandler.js"></script>
     <script src="script/instellingen.js"></script>
 

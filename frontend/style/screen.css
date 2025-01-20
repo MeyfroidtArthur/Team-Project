@@ -86,22 +86,24 @@ h6,
 strong {
   color: #212529;
   font-weight: 600;
-  margin: 0;
 }
 
 h1 {
   font-size: 2.25rem;
   line-height: 2.2857142857rem;
+  margin: 0;
 }
 
 h2 {
   font-size: 1.2857142857rem;
   line-height: 1.7142857143rem;
+  margin-bottom: 0;
 }
 
 h3 {
   font-size: 1rem;
   line-height: 1.7142857143rem;
+  margin-bottom: 0;
 }
 
 h4,
@@ -109,6 +111,7 @@ h5,
 h6 {
   font-size: 1rem;
   line-height: 1.7142857143rem;
+  margin-bottom: 0;
 }
 
 p,
@@ -148,7 +151,6 @@ hr {
 a {
   color: #4f46e5;
   transition: all 0.1s ease-in-out;
-  text-decoration: none;
 }
 
 a:hover {
@@ -481,15 +483,18 @@ input::placeholder {
 }
 
 .c-bold {
+  margin-bottom: 1rem;
   font-weight: bold;
 }
 .c-bold--big {
   font-size: medium;
   font-weight: 500;
+  margin: 0;
 }
 .c-bold--title {
   font-size: large;
   font-weight: bold;
+  margin: 0;
 }
 .c-bold--small {
   margin: 0;
@@ -499,10 +504,12 @@ input::placeholder {
   font-style: italic;
   font-weight: bolder;
   font-size: medium;
+  margin: 0;
 }
 .c-bold--player {
   font-size: medium;
   font-weight: 500;
+  margin-bottom: 1rem;
 }
 .c-bold--important {
   font-size: xx-large;
@@ -519,7 +526,8 @@ input::placeholder {
   align-items: center;
   justify-content: space-between;
   position: relative;
-  padding: 1.5rem;
+  padding: 0 1rem;
+  height: 6rem;
   border-bottom: 1px solid rgba(79, 70, 229, 0.5);
 }
 @media (max-width: 36.0625em) {
@@ -659,7 +667,7 @@ input::placeholder {
   gap: 0.5rem;
   justify-content: center;
   position: absolute;
-  top: 1.5rem;
+  top: 1rem;
 }
 
 .c-progressbar__bar {
@@ -678,8 +686,8 @@ input::placeholder {
   background-color: #eef2ff;
   border: 2px solid #4f46e5;
   border-radius: 50%;
-  width: 125px;
-  height: 125px;
+  width: 10rem;
+  height: 10rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -704,8 +712,11 @@ input::placeholder {
   Components: c-footer
 */
 .c-footer {
+  bottom: 0;
+  left: 0;
+  right: 0;
   border-top: 1px solid rgba(79, 70, 229, 0.5);
-  padding: 1.5rem;
+  padding: 1rem;
   display: flex;
   justify-content: space-around;
 }
@@ -720,7 +731,7 @@ input::placeholder {
   Components: c-player_checkbox
 */
 .c-form__register {
-  width: 300px;
+  width: 75%;
 }
 
 .c-form__morsecode {
@@ -733,9 +744,8 @@ input::placeholder {
 }
 
 .c-form__player--container {
-  display: flex;
-  align-items: flex-end;
-  flex-direction: row-reverse;
+  position: relative;
+  display: inline-block;
 }
 
 .c-form__player--circle {
@@ -754,6 +764,7 @@ input::placeholder {
 }
 
 .c-form__player--checkbox {
+  position: absolute;
   bottom: 1rem;
   left: 9.5rem;
   cursor: pointer;
@@ -890,8 +901,8 @@ input::placeholder {
   background-color: #4f46e5;
   color: white;
   border: 2px solid;
-  min-width: 250px; /* Stel een minimale breedte in */
-  max-width: 50%;
+  min-width: 15.5rem; /* Stel een minimale breedte in */
+  width: 100%;
   position: relative;
   transition: background-color 0.3s ease; /* Smooth background transition */
 }
@@ -899,10 +910,6 @@ input::placeholder {
   .c-btn {
     width: auto;
   }
-}
-.c-errordivID{
-  padding-top: 1rem;
-  color: red;
 }
 .c-btn--white {
   display: flex;
@@ -1041,53 +1048,10 @@ input::placeholder {
 /*
   Components: Loadbar
 */
-.c-loading__back{
-  position: absolute;
-  height: 100vh;
-  width: 100vw;
-  top: 0;
-  background-color: #00000050;
-  align-items: center;
-  justify-content: center;
-  display: flex;
-}
-
-.c-loading__back.hidden {
-  display: none;
-}
-
-.c-loading__back.hidden {
-  display: none;
-}
-
-.c-loading{
-  padding: 2rem;
-  background-color: white;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 2rem;
-  border-radius: 10px;
-}
-.c-loading__spinner {
-  border: 16px solid #f3f3f3;
-  border-radius: 50%;
-  border-top: 16px solid #3498db;
-  width: 120px;
-  height: 120px;
-  -webkit-animation: spin 2s linear infinite; /* Safari */
-  animation: spin 2s linear infinite;
-}
-
-/* Safari */
-@-webkit-keyframes spin {
-  0% { -webkit-transform: rotate(0deg); }
-  100% { -webkit-transform: rotate(360deg); }
-}
-
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
+.c-loadbar__bar {
+  padding: 0.5rem 16rem;
+  border: 2px solid #4f46e5;
+  border-radius: 2.2857142857rem;
 }
 
 /*
@@ -1207,55 +1171,35 @@ input::placeholder {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh
-}
-.c-main-container-games{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: calc(100vh - 86px - 223px);
-  position: relative;;
+  height: 100vh;
 }
 
 .c-main {
-  gap: 2rem;
   position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   width: 100%; /* Ensure it doesn't go beyond full width */
+  gap: 1.5rem;
   max-width: 1000px; /* Control the max width of the content */
   margin-left: auto; /* Center horizontally */
   margin-right: auto; /* Center horizontally */
 }
-.c-main-container-without-nav{
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: calc(100vh - 86px);
-}
+
 /*
   Components: chart
 */
-.c-form, .c-input-groupname{
-  width: 100%;
-}
-.c-groepsnaam__input{
-  width: 50%;
-}
 .c-chart {
   display: flex;
   align-items: center;
   flex-direction: column;
-  width: 75vw;
+  width: 650px;
   text-align: center;
-  gap: 2rem;
-  padding: 2rem;
 }
-@media (max-width: 500px) {
-  .c-groepsnaam__input {
-    width: 100%;
+@media (max-width: 36.0625em) {
+  .c-chart {
+    width: 50%;
   }
 }
 
@@ -2172,3 +2116,50 @@ input::placeholder {
     display: flex;
   }
 }
+.c-loading__back.hidden {
+  display: none;
+}
+
+.c-loading__back.show-flex {
+  animation: fadeInFlex 1s forwards;
+}
+
+.c-loading__spinner {
+  border: 16px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 16px solid #3498db;
+  width: 120px;
+  height: 120px; /* Safari */
+  animation: spin 2s linear infinite;
+}
+
+/* Safari */
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+.c-loading__back {
+  background-color: rgba(0, 0, 0, 0.3137254902);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.c-loading {
+  background-color: white;
+  border-radius: 10px;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}/*# sourceMappingURL=screen.css.map */
