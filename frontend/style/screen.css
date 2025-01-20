@@ -1230,6 +1230,67 @@ input::placeholder {
   }
 }
 
+.input-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.input-container .input-wrapper {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px;
+  height: 50px;
+  border: 2px solid;
+  border-radius: 8px;
+}
+.input-container .input-wrapper input {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  border: none;
+  font-size: 20px;
+  outline: none;
+  /* Pijltjes volledig uitschakelen */
+  /* Verwijder spinner in Firefox */
+  -moz-appearance: textfield;
+}
+.input-container .input-wrapper input::-webkit-inner-spin-button, .input-container .input-wrapper input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.input-container .input-wrapper input::-moz-placeholder {
+  color: #aaa;
+  font-size: 16px;
+}
+.input-container .input-wrapper input::placeholder {
+  color: #aaa;
+  font-size: 16px;
+}
+.input-container .input-wrapper.red {
+  border-color: #ff4d4d;
+}
+.input-container .input-wrapper.blue {
+  border-color: #4d79ff;
+}
+.input-container .input-wrapper.green {
+  border-color: #4dff88;
+}
+.input-container .input-wrapper.yellow {
+  border-color: #ffd54d;
+}
+.input-container .label {
+  margin-top: 10px;
+  padding: 5px 20px;
+  background-color: #b3b3b3;
+  border-radius: 20px;
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
+}
+
 .c-nav__title {
   font-size: 1rem;
   color: currentColor;

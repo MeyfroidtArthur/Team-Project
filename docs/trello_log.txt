@@ -77,3 +77,44 @@ Jakub
 
 arthur
 
+------------ week 3 -----------
+
+dag 1
+
+yoran
+
+jakub
+
+arthur
+
+dag 2
+
+yoran
+
+jakub
+
+arthur
+
+dag 3
+
+yoran
+
+jakub
+
+arthur
+
+dag 4
+
+yoran
+
+jakub
+
+arthur
+
+dag 5
+
+yoran
+
+jakub
+
+arthur

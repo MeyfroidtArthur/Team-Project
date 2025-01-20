@@ -878,8 +878,8 @@ input::placeholder {
 .c-form__register {
   width: 300px;
 }
-.c-form__morsecode{
-   width: 385px;
+.c-form__morsecode {
+  width: 385px;
 }
 
 // .c-form__settings{
@@ -1410,6 +1410,75 @@ input::placeholder {
   margin-bottom: 0.5rem;
   /* Voeg wat ruimte toe onder het invoerveld */
 }
+
+.input-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+
+  .input-wrapper {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 80px; // Breder voor meer cijfers
+    height: 50px;
+    border: 2px solid;
+    border-radius: 8px;
+
+    input {
+      width: 100%;
+      height: 100%;
+      text-align: center;
+      border: none;
+      font-size: 20px; // Grotere tekst
+      outline: none;
+
+      /* Pijltjes volledig uitschakelen */
+      &::-webkit-inner-spin-button,
+      &::-webkit-outer-spin-button {
+        -webkit-appearance: none; // Verwijder spinner in Webkit-browsers
+        margin: 0;
+      }
+
+      /* Verwijder spinner in Firefox */
+      -moz-appearance: textfield; // Verwijder spinner in Firefox
+
+      &::placeholder {
+        color: #aaa; // Placeholderkleur
+        font-size: 16px;
+      }
+    }
+
+    &.red {
+      border-color: #ff4d4d;
+    }
+
+    &.blue {
+      border-color: #4d79ff;
+    }
+
+    &.green {
+      border-color: #4dff88;
+    }
+
+    &.yellow {
+      border-color: #ffd54d;
+    }
+  }
+
+  .label {
+    margin-top: 10px;
+    padding: 5px 20px;
+    background-color: #b3b3b3;
+    border-radius: 20px;
+    color: white;
+    font-size: 16px;
+    text-align: center;
+    cursor: pointer;
+  }
+}
+
 
 // .c-nav--header {
 //   @include mq(bp1, max) {
