@@ -606,6 +606,7 @@ input::placeholder {
   align-items: center;
   flex-direction: column;
   text-align: center;
+  gap: 1rem;
   @include mq(bp1, max) {
     position: static;
     transform: none;
@@ -620,11 +621,11 @@ input::placeholder {
 }
 
 .c-timer__clock {
-  margin: 1rem 0;
+  // margin: 1rem 0;
 }
 // bold
 .c-bold {
-  margin-bottom: 1rem;
+  // margin-bottom: 1rem;
   font-weight: bold;
   &--big {
     font-size: medium;
@@ -654,6 +655,7 @@ input::placeholder {
     font-size: medium;
     font-weight: 500;
     margin-bottom: 1rem;
+    margin: 0;
   }
 
   &--important {
@@ -869,16 +871,24 @@ input::placeholder {
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 1rem;
 }
 /*
   Components: c-player_checkbox
 */
 
 .c-form__register {
-  width: 75%;
+  width: 385px;
 }
 .c-form__morsecode {
+  display: flex;
+  flex-direction: column;
   width: 385px;
+}
+.c-form__maze {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 // .c-form__settings{
@@ -957,7 +967,6 @@ input::placeholder {
   gap: 1rem; /* Ruimte tussen de radio buttons */
   width: 100%;
   justify-content: space-around;
-  margin: 0 1rem 1rem 1rem;
 }
 
 .c-radio__player {
@@ -1012,7 +1021,7 @@ input::placeholder {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 1.5rem;
+  gap: 1rem;
 }
 /*
   Components: svg
@@ -1119,7 +1128,7 @@ input::placeholder {
   border: 2px solid $color-primary;
   position: relative;
   transition: background-color 0.3s ease; /* Smooth background transition */
-
+  text-decoration: none;
   @include mq(bp1, max) {
     width: auto;
   }
@@ -1267,7 +1276,7 @@ input::placeholder {
 .table {
   width: 100%;
   max-width: 800px;
-  margin: 20px auto;
+  // margin: 20px auto;
   border-collapse: collapse;
   text-align: left;
   border-radius: $space-xxs;
@@ -1309,9 +1318,6 @@ input::placeholder {
   Components: Maze
   ---
 */
-#maze {
-  margin: 2rem;
-}
 #maze div {
   display: flex;
 }
@@ -1397,7 +1403,7 @@ input::placeholder {
 }
 
 .c-main {
-  position: relative;
+  // position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1418,7 +1424,7 @@ input::placeholder {
   display: flex;
   align-items: center;
   flex-direction: column;
-  // background-color: lightgray;
+  gap: 1rem;
   width: 650px;
   @include mq(bp1, max) {
     width: 50%;
@@ -1452,15 +1458,13 @@ input::placeholder {
   /* Zorg ervoor dat het invoerveld de volledige breedte inneemt */
   box-sizing: border-box;
   /* Zorg ervoor dat de padding en de rand de breedte niet vergroten */
-  margin-bottom: 0.5rem;
-  /* Voeg wat ruimte toe onder het invoerveld */
 }
 
 .input-container {
   display: flex;
   align-items: center;
   gap: 1rem;
-  margin: 1rem 0;
+  // margin: 1rem 0;
 
   .input-wrapper {
     display: inline-flex;
