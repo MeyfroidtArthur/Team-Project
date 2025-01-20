@@ -1332,14 +1332,29 @@ input::placeholder {
     width: 10px;
     height: 10px;
   }
+  @media (max-height: 800px) {
+    width: 12px;
+    height: 12px;
+  }
+  @media (max-height: 720px) {
+    width: 10px;
+    height: 10px;
+  }
 }
 
 #maze div div p {
   margin: 0;
+  font-size: 16px;
   @include mq(bp3, max) {
     font-size: 12px;
   }
   @include mq(bp2, max) {
+    font-size: 10px;
+  }
+  @media (max-height: 800px) {
+    font-size: 12px;
+  }
+  @media (max-height: 720px) {
     font-size: 10px;
   }
 }

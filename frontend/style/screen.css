@@ -1158,9 +1158,22 @@ input::placeholder {
     height: 10px;
   }
 }
+@media (max-height: 800px) {
+  #maze div div {
+    width: 12px;
+    height: 12px;
+  }
+}
+@media (max-height: 720px) {
+  #maze div div {
+    width: 10px;
+    height: 10px;
+  }
+}
 
 #maze div div p {
   margin: 0;
+  font-size: 16px;
 }
 @media (max-width: 62.0625em) {
   #maze div div p {
@@ -1168,6 +1181,16 @@ input::placeholder {
   }
 }
 @media (max-width: 48.0625em) {
+  #maze div div p {
+    font-size: 10px;
+  }
+}
+@media (max-height: 800px) {
+  #maze div div p {
+    font-size: 12px;
+  }
+}
+@media (max-height: 720px) {
   #maze div div p {
     font-size: 10px;
   }
