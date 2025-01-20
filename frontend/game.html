@@ -26,27 +26,27 @@
     </header>
     <main class="c-container__main js-games">
         <div class="c-progressbar">
-            <div class="c-progressbar__bar c-progressbar__bar--checked"></div>
-            <div class="c-progressbar__bar"></div>
-            <div class="c-progressbar__bar"></div>
-            <div class="c-progressbar__bar"></div>
-            <div class="c-progressbar__bar"></div>
-            <div class="c-progressbar__bar"></div>
-            <div class="c-progressbar__bar"></div>
-            <div class="c-progressbar__bar"></div>
-            <div class="c-progressbar__bar"></div>
-            <div class="c-progressbar__bar"></div>
+            <div data-GameDone="0" class="c-progressbar__bar"></div>
+            <div data-GameDone="1" class="c-progressbar__bar"></div>
+            <div data-GameDone="2" class="c-progressbar__bar"></div>
+            <div data-GameDone="3" class="c-progressbar__bar"></div>
+            <div data-GameDone="4" class="c-progressbar__bar"></div>
+            <div data-GameDone="5" class="c-progressbar__bar"></div>
+            <div data-GameDone="6" class="c-progressbar__bar"></div>
+            <div data-GameDone="7" class="c-progressbar__bar"></div>
+            <div data-GameDone="8" class="c-progressbar__bar"></div>
+            <div data-GameDone="9" class="c-progressbar__bar"></div>
         </div>
         <div class="c-main">
             <!-- Game 1 -->
-
-            <!-- <img class="c-orion" src="images/ORION.png">
+            <div data-game="0" class="u-game__hidden">
+            <img class="c-orion" src="images/ORION.png">
             <p class="c-bold--italic">Welkom, wetenschappers. Laat zien dat jullie sterk genoeg zijn om mijn uitdaging aan te gaan. Verhoog je hartslag naar 110 bpm en bewijs dat jullie fysiek voorbereid zijn. Als je faalt, ben je niet klaar voor wat komen gaat
-            </p> -->
-
+            </p> 
+            </div>
             <!-- Game 2 -->
-
-            <!-- <img class="c-orion" src="images/ORION.png">
+            <div data-game="1" class="u-game__hidden">
+            <img class="c-orion" src="images/ORION.png">
         <p class="c-bold--italic">Sterk genoeg? Dat is pas het begin. Jullie brein moet net zo scherp zijn als
             jullie lichaam. Eén van jullie moet zijn
             hartslag naar 120 bpm brengen om mijn boodschap te onthullen. Deze code geeft toegang tot het eerste
@@ -59,8 +59,8 @@
             </div>
             <p class="c-error" id="errordivID"></p>
             <button class="o-button-reset c-btn">Indienen</button>
-        </form> -->
-
+        </form>
+        </div>
             <!-- Game 3 -->
 
             <!-- <img class="c-orion" src="images/ORION.png">
@@ -83,8 +83,8 @@
             <div><button class="c-btn" type="button">Volgende</button></div> -->
 
             <!-- B -->
-
-            <!-- <div id="maze">
+            <!-- 
+            <div id="maze">
                 <div>
                     <div class="wall">
                         <p style="color: black;">█</p>
@@ -2097,8 +2097,8 @@
                     <button class="c-btn__maze c-btn__maze--white">Ga Terug</button>
                     <button class="c-btn__maze">Indienen</button>
                 </div>
-            </div> -->
-
+            </div>
+            -->
             <!-- Game 5 -->
 
             <!-- <img class="c-orion" src="images/ORION.png">
