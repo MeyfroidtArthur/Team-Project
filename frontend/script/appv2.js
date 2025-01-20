@@ -195,15 +195,8 @@ const ListenToStart = () => {
         players = [...new Set(players)];
         console.log(players);
         socketio.emit("BF2_Playing_Devices", {players: players});
-        const loadingDiv = document.createElement('div');
-        loadingDiv.className = 'c-loading__back';
-        loadingDiv.innerHTML = `
-            <div class="c-loading">
-                <div class="c-loading__spinner"></div>
-                <p class="c-loading__text">Verbinden met hartslagmeters ...</p>
-            </div>
-        `;
-        document.body.appendChild(loadingDiv);
+        loadingDiv.classList.remove('hidden');
+        loadingDiv.classList.add('show-flex');
         socketio.on("BF2_Devices_Connected", (data) => {
           window.location.href = `game.html?SessionId=${gameID}`;
         });

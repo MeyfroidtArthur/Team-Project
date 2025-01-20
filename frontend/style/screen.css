@@ -1000,6 +1000,15 @@ input::placeholder {
   justify-content: center;
   display: flex;
 }
+
+.c-loading__back.hidden {
+  display: none;
+}
+
+.c-loading__back.hidden {
+  display: none;
+}
+
 .c-loading{
   padding: 2rem;
   background-color: white;
@@ -1977,4 +1986,15 @@ input::placeholder {
 }
 #sign:hover {
   cursor: pointer;
+}
+
+@keyframes fadeInFlex {
+  from {
+    opacity: 0;
+    display: none;
+  }
+  to {
+    opacity: 1;
+    display: flex;
+  }
 }
