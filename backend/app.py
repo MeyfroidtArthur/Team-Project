@@ -2,11 +2,13 @@ from flask import Flask, jsonify, request
 from Repositories.DataRepository import DataRepository
 from Classes.Memorygame import MemoryGame
 from Classes.Maze import Maze
-from Classes.Memorygame import MemoryGame
+from Classes.Morsecode import MorseCodeTranslator
+from Classes.Verborgencijfers import VerborgenCijfers
 import mysql.connector
 from datetime import datetime
 from flask_cors import CORS  # Import CORS
 import random
+import time
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'HELLOTHISISSCERET'
@@ -193,22 +195,103 @@ def check_answer():
 @app.route("/scoreboard", methods=['GET'])
 def get_scoreboard():
     if request.method == "GET":
+        print(DataRepository.calmeer_heartrate(6,17))
         data = DataRepository.get_scores()
         if data is None:
             return jsonify({'Scores': False}), 404
         return jsonify({'Scores': data}), 200
 
+
+
+@app.route('/get_morse', methods=['GET'])
+def get_morse():
+    PREDEFINED_MORSE = "- --- / -... . / --- .-. / -. --- - / - --- / -... ."
     
+    """Endpoint to retrieve the Morse code"""
+    return jsonify({'morse': PREDEFINED_MORSE})
+
+@app.route('/check_translation', methods=['POST'])
+def check_translation():
+    EXPECTED_TEXT = "TO BE OR NOT TO BE"
+    """Endpoint to verify user input"""
+    data = request.json
+    if not data or 'text' not in data:
+        return jsonify({'error': 'No translation provided'}), 400
+
+    user_translation = data['text'].strip().upper()
+    if user_translation == EXPECTED_TEXT:
+        return jsonify({'result': 'Correct Answer'})
+    else:
+        return jsonify({'result': 'Incorrect Answer, Try Again'})
 
 @app.route("/get_avg_heartrate", methods = ['GET'])
 def get_avg_heartrate():
     if request.method == "GET":
-        sessionID = DataRepository.get_correct_sessionID("arthur") # Replace "lol" with actual dynamic value
-        deviceID = DataRepository.get_correct_deviceID("test")
+        sessionID = DataRepository.get_correct_sessionID("Arthur") # Replace "lol" with actual dynamic value
+        deviceID = DataRepository.get_correct_deviceID("Speler 3")
+        print(deviceID)
+        print(sessionID)
         data = DataRepository.get_avg_heartrate(sessionID,deviceID)
         if data is None:
             return jsonify({'Error': False}), 404
         return jsonify({'Avg heartrate': data}), 200
+
+@app.route('/heartrate_below_85', methods=['GET'])
+def check_heartrate():
+    try:
+        # Extract sessionID and deviceID from request arguments
+        sessionID = 6
+        deviceID = 17
+        
+        # Check for 5 seconds
+        start_time = time.time()
+        while time.time() - start_time < 5:
+            if not DataRepository.calmeer_heartrate(sessionID, deviceID):
+                return jsonify({"status": "Fail", "message": "Device value exceeded 85 during the check."})
+            time.sleep(1)  # Wait for 1 second between checks
+        
+        return jsonify({"status": "Success", "message": "Device value remained below 85 for 5 seconds."})
+    except Exception as e:
+        return jsonify({"status": "Error", "message": str(e)}), 500
+    
+
+
+@app.route('/check_avg_heartrate_above_140', methods=['GET'])
+def check_avg_heartrate():
+    try:
+        # Extract sessionID and deviceID from request arguments
+        sessionID = 6
+        deviceID = 17
+        
+        # Check for 5 seconds
+        start_time = time.time()
+        while time.time() - start_time < 5:
+            avg_heartrate = DataRepository.get_avg_heartrate(sessionID, deviceID)
+            if avg_heartrate is None or avg_heartrate <= 140:
+                return jsonify({"status": "Fail", "message": "Average heart rate did not stay above 140 for 5 seconds."})
+            time.sleep(1) 
+        
+        return jsonify({"status": "Success", "message": "Average heart rate remained above 140 for 5 seconds."})
+    except Exception as e:
+        return jsonify({"status": "Error", "message": str(e)}), 500
+    
+
+
+@app.route('/verborgen_cijfers', methods=['POST'])
+def check_alle_cijfers():
+    verborgen_cijfers = VerborgenCijfers(rood=5, blauw=10, groen=15, geel=20)
+    try:
+        # Get JSON data from request
+        data = request.get_json()
+        if not data:
+            return jsonify({"status": "Error", "message": "Geen data ontvangen."}), 400
+        
+        # Check if all numbers match
+        result = verborgen_cijfers.controleer_alle_cijfers(data)
+        return jsonify({"status": "Success", "match": result})
+    except Exception as e:
+        return jsonify({"status": "Error", "message": str(e)}), 500
+
 
 
 if __name__ == '__main__':

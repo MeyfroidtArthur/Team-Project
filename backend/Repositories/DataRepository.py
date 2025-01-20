@@ -43,6 +43,13 @@ class DataRepository:
         except Exception as e:
             print(f"Error fetching session for Id: {id}: {e}")
             return None
+        
+    @staticmethod
+    def get_correct_sessionID(groupName):
+        sql = "SELECT sessionID FROM sessions WHERE groepName = %s"
+        params = [groupName]
+        result = Database.get_one_row(sql,params)['sessionID']
+        return result
 
     @staticmethod
     def create_device(name, macAdres):
@@ -145,3 +152,20 @@ class DataRepository:
         except Exception as e:
             print(f"Error sessionID or deviceID not found: {e}")
             return False
+
+    @staticmethod
+    def calmeer_heartrate(sessionID, deviceID):
+        try:
+            sql = "SELECT deviceValue FROM devicespersession WHERE sessionID = %s AND deviceID = %s"
+            params = [sessionID, deviceID]
+            
+            # Fetch the data from the database
+            result = Database.get_rows(sql, params)
+            if int(result[0]['deviceValue']) < 85:
+                return True
+            return False
+        except Exception as e:
+            print(f"Error checking device value: {e}")
+            return False
+
+

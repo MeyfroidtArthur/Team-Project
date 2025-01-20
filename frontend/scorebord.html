@@ -12,6 +12,7 @@
     <script src="script/app.js"></script>
     <script src="script/datahandler.js"></script>
     <script src="script/instellingen.js"></script>
+    <script src = "script/scoreboard.js"></script>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 
@@ -24,49 +25,51 @@
 
         <p class="o-button-reset c-bold--small">Het scorebord reset binnen: 00:00:00</p>
     </header>
-    <div class="c-main">
-        <img src="images/ORION.png">
-        <p class="c-bold--italic">Jullie hebben mij verslagen... deze keer. Maar herinner dit moment. Ik zal sterker terugkeren.</p>
-    <table class="table">
-        <thead class="table__header">
-            <tr>
-                <th class="table__cell table__cell--header">Groepsnaam</th>
-                <th class="table__cell table__cell--header">Tijd</th>
-                <th class="table__cell table__cell--header">Score</th>
-            </tr>
-        </thead>
-        <tbody class="table__body">
-            <tr class="table__row">
-                <td class="table__cell">De Codekrakers</td>
-                <td class="table__cell">15:35</td>
-                <td class="table__cell">2054</td>
-            </tr>
-            <tr class="table__row table__row--checked">
-                <td class="table__cell">De Tijdreizigers</td>
-                <td class="table__cell">18:43</td>
-                <td class="table__cell">1243</td>
-            </tr>
-            <tr class="table__row">
-                <td class="table__cell">De Mysteriejagers</td>
-                <td class="table__cell">25:12</td>
-                <td class="table__cell">983</td>
-            </tr>
-            <tr class="table__row">
-                <td class="table__cell">De Sleutelzoekers</td>
-                <td class="table__cell">27:48</td>
-                <td class="table__cell">874</td>
-            </tr>
-            <tr class="table__row">
-                <td class="table__cell">De Ontsnappers</td>
-                <td class="table__cell">31:42</td>
-                <td class="table__cell">754</td>
-            </tr>
-        </tbody>
-    </table>
-    <div class="c-buttons__score">
-        <button class="o-button-reset c-btn__score">Stoppen</button>
-        <button class="o-button-reset c-btn__score c-btn__score--white">Herstarten</button>
-    </div>
+    <div class="c-container__main--nofooter">
+        <div class="c-main">
+            <img class="c-orion" src="images/ORION.png">
+            <p class="c-bold--italic">Jullie hebben mij verslagen... deze keer. Maar herinner dit moment. Ik zal sterker terugkeren.</p>
+        <table class="table">
+            <thead class="table__header">
+                <tr>
+                    <th class="table__cell table__cell--header">Groepsnaam</th>
+                    <th class="table__cell table__cell--header">Tijd</th>
+                    <th class="table__cell table__cell--header">Score</th>
+                </tr>
+            </thead>
+            <tbody class="table__body">
+                <tr class="table__row">
+                    <td class="table__cell">De Codekrakers</td>
+                    <td class="table__cell">15:35</td>
+                    <td class="table__cell">2054</td>
+                </tr>
+                <tr class="table__row table__row--checked">
+                    <td class="table__cell">De Tijdreizigers</td>
+                    <td class="table__cell">18:43</td>
+                    <td class="table__cell">1243</td>
+                </tr>
+                <tr class="table__row">
+                    <td class="table__cell">De Mysteriejagers</td>
+                    <td class="table__cell">25:12</td>
+                    <td class="table__cell">983</td>
+                </tr>
+                <tr class="table__row">
+                    <td class="table__cell">De Sleutelzoekers</td>
+                    <td class="table__cell">27:48</td>
+                    <td class="table__cell">874</td>
+                </tr>
+                <tr class="table__row">
+                    <td class="table__cell">De Ontsnappers</td>
+                    <td class="table__cell">31:42</td>
+                    <td class="table__cell">754</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="c-buttons__score">
+            <button class="o-button-reset c-btn__score">Stoppen</button>
+            <button class="o-button-reset c-btn__score c-btn__score--white">Herstarten</button>
+        </div>
+        </div>
     </div>
 </body>
 

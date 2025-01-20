@@ -1,22 +1,52 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Maze Game</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maze Game</title>
+  <style>
+    #maze div {
+      display: flex;
+    }
+
+    #maze div div {
+      width: 20px;
+      height: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    #maze div div p {
+      margin: 0;
+    }
+
+
+    #maze div div.wall {
+      background-color: #4f46e5;
+      /* Make wall divs black */
+      color: transparent;
+    }
+
+    #maze div div.wall p {
+      display: none;
+    }
+  </style>
 </head>
+
 <body>
-    <h1>Maze Game</h1>
-    <pre id="maze"></pre>
-    <form id="code-form">
-        <label for="code">Enter the Path Code:</label>
-        <input type="text" id="code" name="code" placeholder="e.g., 12345" required>
-        <button type="submit">Submit</button>
-    </form>
-    <div id="response"></div>
+  <h1>Maze Game</h1>
+  <div id="maze"></div>
+  <form id="code-form">
+    <label for="code">Enter the Path Code:</label>
+    <input type="text" id="code" name="code" placeholder="e.g., 12345" required />
+    <button type="submit">Submit</button>
+  </form>
+  <div id="response"></div>
 
-    <!-- Move the script tag to the bottom -->
-    <script src="script/maze.js"></script>
+  <!-- Move the script tag to the bottom -->
+  <script src="script/maze.js"></script>
 </body>
-</html>
 
+</html>

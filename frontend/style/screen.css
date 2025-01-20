@@ -29,6 +29,10 @@
   box-sizing: border-box;
 }
 
+:root {
+  accent-color: #4f46e5;
+}
+
 * {
   padding: 0;
   margin: 0;
@@ -153,21 +157,6 @@ a:hover {
 
 a:active {
   color: #1c7ed6;
-}
-
-input {
-  padding: 10px;
-  /* Voeg wat padding toe voor een beter zichtbare grootte */
-  border-radius: 8px;
-  /* Voeg een border-radius toe om de hoeken af te ronden */
-  border: 2px solid #868e96;
-  /* Voeg een rand toe voor visuele scheiding */
-  width: 100%;
-  /* Zorg ervoor dat het invoerveld de volledige breedte inneemt */
-  box-sizing: border-box;
-  /* Zorg ervoor dat de padding en de rand de breedte niet vergroten */
-  margin-bottom: 0;
-  /* Voeg wat ruimte toe onder het invoerveld */
 }
 
 input::-moz-placeholder {
@@ -480,6 +469,17 @@ input::placeholder {
   }
 }
 
+.c-timer__bpm {
+  border: 2px solid #4f46e5;
+  color: #4f46e5;
+  border-radius: 0.5714285714rem;
+  padding: 0.2857142857rem 4.5714285714rem;
+}
+
+.c-timer__clock {
+  margin: 1rem 0;
+}
+
 .c-bold {
   font-weight: bold;
 }
@@ -498,7 +498,7 @@ input::placeholder {
 .c-bold--italic {
   font-style: italic;
   font-weight: bolder;
-  font-size: large;
+  font-size: medium;
 }
 .c-bold--player {
   font-size: medium;
@@ -585,6 +585,13 @@ input::placeholder {
 }
 
 /*
+  Components: orion
+*/
+.c-orion {
+  width: 5rem;
+}
+
+/*
   Components: account
 */
 .c-acc__list {
@@ -648,12 +655,11 @@ input::placeholder {
   Components: c-progressbar
 */
 .c-progressbar {
-  top: 1.5rem;
   display: flex;
   gap: 0.5rem;
   justify-content: center;
-  position: absolute; /* Fixed at the top of the screen */
-  z-index: 10; /* Ensure it's above the content */
+  position: absolute;
+  top: 1.5rem;
 }
 
 .c-progressbar__bar {
@@ -678,7 +684,6 @@ input::placeholder {
   align-items: center;
   justify-content: center;
   text-align: center;
-  cursor: pointer;
   transition: background-color 0.3s, border-color 0.3s;
   display: flex;
   flex-direction: column;
@@ -714,6 +719,14 @@ input::placeholder {
 /*
   Components: c-player_checkbox
 */
+.c-form__register {
+  width: 300px;
+}
+
+.c-form__morsecode {
+  width: 385px;
+}
+
 .c-form__player {
   display: flex;
   gap: 1rem;
@@ -744,15 +757,6 @@ input::placeholder {
   bottom: 1rem;
   left: 9.5rem;
   cursor: pointer;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  appearance: none;
-  width: 1rem;
-  height: 1rem;
-  border: 2px solid #495057;
-  border-radius: 0.5rem;
-  background-color: #fff;
-  transition: background-color 0.3s, border-color 0.3s;
 }
 
 .c-form__player--checkbox:checked {
@@ -786,6 +790,20 @@ input::placeholder {
   justify-content: center;
   text-align: center;
   align-items: center;
+}
+
+.c-radio__players {
+  display: flex; /* Zet de items in een rij */
+  gap: 1rem; /* Ruimte tussen de radio buttons */
+  width: 100%;
+  justify-content: space-around;
+  margin: 0 1rem 1rem 1rem;
+}
+
+.c-radio__player {
+  display: flex; /* Maak elke speler een flex container */
+  align-items: center; /* Zorg ervoor dat de radio button en het label verticaal in het midden staan */
+  gap: 0.5rem;
 }
 
 .c-radio__link {
@@ -834,7 +852,7 @@ input::placeholder {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 2rem;
+  gap: 1.5rem;
 }
 
 /*
@@ -872,8 +890,8 @@ input::placeholder {
   background-color: #4f46e5;
   color: white;
   border: 2px solid;
+  min-width: 250px; /* Stel een minimale breedte in */
   max-width: 50%;
-  min-width: 250px;
   position: relative;
   transition: background-color 0.3s ease; /* Smooth background transition */
 }
@@ -976,6 +994,34 @@ input::placeholder {
   background-color: #e6e6e6; /* Geen achtergrondverandering */
 }
 
+.c-btn__maze {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.8571428571rem 6.8571428571rem;
+  border-radius: 2.2857142857rem;
+  color: white;
+  background-color: #4f46e5;
+  border: 2px solid #4f46e5;
+  position: relative;
+  transition: background-color 0.3s ease;
+  cursor: pointer;
+}
+.c-btn__maze:hover {
+  background-color: #291fd9;
+}
+.c-btn__maze--white {
+  background-color: white;
+  color: #4f46e5;
+  border-color: #4f46e5;
+}
+.c-btn__maze--white::after, .c-btn__maze--white::before {
+  content: none; /* Verwijder eventuele iconen */
+}
+.c-btn__maze--white:hover {
+  background-color: #e6e6e6; /* Geen achtergrondverandering */
+}
+
 .c-buttons {
   display: flex;
   gap: 1rem;
@@ -983,6 +1029,11 @@ input::placeholder {
 }
 
 .c-buttons__score {
+  display: flex;
+  gap: 1rem;
+}
+
+.c-buttons__maze {
   display: flex;
   gap: 1rem;
 }
@@ -1098,10 +1149,60 @@ input::placeholder {
 }
 
 /*
+  Components: Maze
+  ---
+*/
+#maze {
+  margin: 2rem;
+}
+
+#maze div {
+  display: flex;
+}
+
+#maze div div {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+#maze div div p {
+  margin: 0;
+}
+
+#maze div div.wall {
+  background-color: #4f46e5;
+  /* Make wall divs black */
+  color: transparent;
+}
+
+#maze div div.wall p {
+  display: none;
+}
+
+/*
   Components: Main
   ---
   The main component is used to display the center of the site
 */
+.c-container__main {
+  height: calc(100vh - 84px - 210px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.c-container__main--nofooter {
+  height: calc(100vh - 84px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
 .c-main-container {
   display: flex;
   justify-content: center;
@@ -1124,8 +1225,9 @@ input::placeholder {
   align-items: center;
   text-align: center;
   width: 100%; /* Ensure it doesn't go beyond full width */
-  max-width: 900px; /* Control the max width of the content */
-  padding: 2rem; /* Add some padding around the content */
+  max-width: 1000px; /* Control the max width of the content */
+  margin-left: auto; /* Center horizontally */
+  margin-right: auto; /* Center horizontally */
 }
 .c-main-container-without-nav{
   display: flex;
@@ -1166,12 +1268,84 @@ input::placeholder {
   Components: input
 */
 .c-input {
-  width: 500px;
+  padding: 10px;
+  /* Voeg wat padding toe voor een beter zichtbare grootte */
+  border-radius: 8px;
+  /* Voeg een border-radius toe om de hoeken af te ronden */
+  border: 2px solid #868e96;
+  /* Voeg een rand toe voor visuele scheiding */
+  width: 100%;
+  /* Zorg ervoor dat het invoerveld de volledige breedte inneemt */
+  box-sizing: border-box;
+  /* Zorg ervoor dat de padding en de rand de breedte niet vergroten */
+  margin-bottom: 0.5rem;
+  /* Voeg wat ruimte toe onder het invoerveld */
 }
 @media (max-width: 36.0625em) {
   .c-input {
     width: 100%;
   }
+}
+
+.input-container {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+.input-container .input-wrapper {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  width: 80px;
+  height: 50px;
+  border: 2px solid;
+  border-radius: 8px;
+}
+.input-container .input-wrapper input {
+  width: 100%;
+  height: 100%;
+  text-align: center;
+  border: none;
+  font-size: 20px;
+  outline: none;
+  /* Pijltjes volledig uitschakelen */
+  /* Verwijder spinner in Firefox */
+  -moz-appearance: textfield;
+}
+.input-container .input-wrapper input::-webkit-inner-spin-button, .input-container .input-wrapper input::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+.input-container .input-wrapper input::-moz-placeholder {
+  color: #aaa;
+  font-size: 16px;
+}
+.input-container .input-wrapper input::placeholder {
+  color: #aaa;
+  font-size: 16px;
+}
+.input-container .input-wrapper.red {
+  border-color: #ff4d4d;
+}
+.input-container .input-wrapper.blue {
+  border-color: #4d79ff;
+}
+.input-container .input-wrapper.green {
+  border-color: #4dff88;
+}
+.input-container .input-wrapper.yellow {
+  border-color: #ffd54d;
+}
+.input-container .label {
+  margin-top: 10px;
+  padding: 5px 20px;
+  background-color: #b3b3b3;
+  border-radius: 20px;
+  color: white;
+  font-size: 16px;
+  text-align: center;
+  cursor: pointer;
 }
 
 .c-nav__title {

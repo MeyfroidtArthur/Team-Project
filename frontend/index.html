@@ -11,7 +11,7 @@
 
 <body>
     <div class="js-start c-main-container">
-        <div class="c-chart">
+        <div class="c-chart ">
             <img src="svg/Icon.svg" alt="Icon" class="c-icon__big">
             <h1>Escapegame</h1>
             <p>Jullie zijn een team van wetenschappers opgesloten in een onderzoeksfaciliteit. Een geavanceerde
@@ -22,20 +22,19 @@
                 jullie: los puzzels en fysieke uitdagingen op om toegang te krijgen tot het beveiligingssysteem en de AI
                 te
                 stoppen.</p>
-            <form class="c-form" id="register-form">
-                <div class="c-input-groupname">
-                    <input type="text" class="js-groepsnaam c-groepsnaam__input" name="groepsnaam" required placeholder="Groepsnaam">
+                <div class="c-form__register">
+                    <input type="text" class="js-groepsnaam c-input" name="groepsnaam" required placeholder="Groepsnaam">
+                    <p class="c-error" id="errordivID"></p>
+                    <button class="js-btn c-btn">
+                        <span>Bevestigen</span>
+                    </button>
                 </div>
-            </form>
-            <button class="js-btn c-btn">
-                <span>Bevestigen</span>
-            </button>
         </div>
     </div>
     <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"
-    integrity="sha384-2huaZvOR9iDzHqslqwpR87isEmrfxqyWOF7hr7BY6KG0+hVKLoEXMPUJw3ynWuhO"
-    crossorigin="anonymous"></script>
-    <script src="script/appv2.js"></script>
+        integrity="sha384-2huaZvOR9iDzHqslqwpR87isEmrfxqyWOF7hr7BY6KG0+hVKLoEXMPUJw3ynWuhO"
+        crossorigin="anonymous"></script>
+    <script src="script/app.js"></script>
     <script src="script/datahandler.js"></script>
 </body>
 
