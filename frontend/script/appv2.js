@@ -5,6 +5,9 @@ const socketio = io(lanIP);
 const urlParams = new URLSearchParams(window.location.search);
 const gameID = urlParams.get("SessionId");
 let hartslag = {}
+let gamegoing = false;
+let game = 0;
+let games = [0,1,2,3,4,5,6,7,8,9];
 
 const Instellingen = (data) => {
   window.location.href = `instellingen.html?SessionId=${data.SessionId}`;
@@ -237,6 +240,7 @@ const ListenToHeart = (devices) => {
     const bpm = document.querySelector(`[data-hartslag="${data.Device}"]`);
     hartslag[data.Device] = data.Heart_rate;
     bpm.innerHTML = `${data.Heart_rate} bpm`;
+    SelectGame();
   });
   document.querySelector(".js-stop").addEventListener("click", function () {
     socketio.emit("BF2_Stop");
@@ -265,9 +269,35 @@ const StartTimer = () => {
 }
 
 const SelectGame = () =>{
+  if (gamegoing == false){
+    gamegoing = true;
+    console.log(game);
 
+    const currentLevelElement = document.querySelector(`[data-game="${game}"]`);
+    if (currentLevelElement) {
+      currentLevelElement.classList.remove('u-game__hidden');
+    }
+
+    for (let i = 0; i <= game; i++) {
+      const levelElement = document.querySelector(`.c-progressbar__bar[data-GameData="${i}"]`);
+      if (levelElement) {
+        levelElement.classList.add('c-progressbar__bar--checked');
+      }
+    }
+  };
+  Game1();
 }
-
+const Game1 = () => {
+  if (Object.values(hartslag).every(value => value > 95 && value < 105)) {
+    console.log("Next game starting!!!!");
+    const currentLevelElement = document.querySelector(`[data-game="${game}"]`);
+    if (currentLevelElement) {
+      currentLevelElement.classList.add('u-game__hidden');
+    }
+    game += 1; 
+    gamegoing = false;
+  }
+}
 
 const init = () => {
   console.log("JavaScript loaded");
@@ -284,7 +314,6 @@ const init = () => {
     GetSession();
     GetDevicesGame();
     StartTimer();
-    SelectGame();
   }
 };
 
