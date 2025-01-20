@@ -4,6 +4,7 @@ const lanIP = `${window.location.hostname}:5000`;
 const socketio = io(lanIP);
 const urlParams = new URLSearchParams(window.location.search);
 const gameID = urlParams.get("SessionId");
+let hartslag = {}
 
 const Instellingen = (data) => {
   window.location.href = `instellingen.html?SessionId=${data.SessionId}`;
@@ -226,12 +227,15 @@ const ListenToHeart = (devices) => {
                 </svg>
             </div>
         </div>`
+    hartslag[device.deviceID] = 0;
   }
+
   const speler = document.querySelector(".c-footer");
   speler.innerHTML = spelerdevices;
   socketio.on("BF2_HeartRate", (data) => {
     console.log(data);
     const bpm = document.querySelector(`[data-hartslag="${data.Device}"]`);
+    hartslag[data.Device] = data.Heart_rate;
     bpm.innerHTML = `${data.Heart_rate} bpm`;
   });
   document.querySelector(".js-stop").addEventListener("click", function () {
@@ -260,6 +264,11 @@ const StartTimer = () => {
   }, 1000);
 }
 
+const SelectGame = () =>{
+
+}
+
+
 const init = () => {
   console.log("JavaScript loaded");
   if (document.querySelector(".js-start")) {
@@ -275,6 +284,7 @@ const init = () => {
     GetSession();
     GetDevicesGame();
     StartTimer();
+    SelectGame();
   }
 };
 
