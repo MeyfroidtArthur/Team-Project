@@ -1165,6 +1165,19 @@ input::placeholder {
   }
 }
 
+.c-btn__hint {
+  gap: 0.5rem;
+  padding: $space-xxs $space-xl;
+  position: absolute; // Absoluut positioneren in de container
+  right: 3rem; // Zorgt ervoor dat de knop 3rem van de rechterkant staat
+  top: 50%; // Plaatst de knop 50% vanaf de bovenkant van de container
+  transform: translateY(-50%); // Corrigeert de verticale positie naar het midden
+
+  @include mq(bp5, max) {
+    top: 15%;
+  }
+}
+
 .c-btn__maze {
   display: flex;
   align-items: center;
@@ -1310,10 +1323,25 @@ input::placeholder {
   display: flex;
   justify-content: center;
   align-items: center;
+
+  @include mq(bp3, max) {
+    width: 12px;
+    height: 12px;
+  }
+  @include mq(bp2, max) {
+    width: 10px;
+    height: 10px;
+  }
 }
 
 #maze div div p {
   margin: 0;
+  @include mq(bp3, max) {
+    font-size: 12px;
+  }
+  @include mq(bp2, max) {
+    font-size: 10px;
+  }
 }
 
 #maze div div.wall {
@@ -1451,19 +1479,19 @@ input::placeholder {
     }
 
     &.red {
-      border-color: #ff4d4d;
+      border-color: $oc-red-7;
     }
 
     &.blue {
-      border-color: #4d79ff;
+      border-color: $oc-blue-7;
     }
 
     &.green {
-      border-color: #4dff88;
+      border-color: $oc-green-7;
     }
 
     &.yellow {
-      border-color: #ffd54d;
+      border-color: $oc-yellow-7;
     }
   }
 
@@ -1478,7 +1506,6 @@ input::placeholder {
     cursor: pointer;
   }
 }
-
 
 // .c-nav--header {
 //   @include mq(bp1, max) {

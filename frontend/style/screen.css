@@ -1002,6 +1002,20 @@ input::placeholder {
   background-color: #e6e6e6; /* Geen achtergrondverandering */
 }
 
+.c-btn__hint {
+  gap: 0.5rem;
+  padding: 0.5714285714rem 3.4285714286rem;
+  position: absolute;
+  right: 3rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+@media (max-width: 87.5625em) {
+  .c-btn__hint {
+    top: 15%;
+  }
+}
+
 .c-btn__maze {
   display: flex;
   align-items: center;
@@ -1132,9 +1146,31 @@ input::placeholder {
   justify-content: center;
   align-items: center;
 }
+@media (max-width: 62.0625em) {
+  #maze div div {
+    width: 12px;
+    height: 12px;
+  }
+}
+@media (max-width: 48.0625em) {
+  #maze div div {
+    width: 10px;
+    height: 10px;
+  }
+}
 
 #maze div div p {
   margin: 0;
+}
+@media (max-width: 62.0625em) {
+  #maze div div p {
+    font-size: 12px;
+  }
+}
+@media (max-width: 48.0625em) {
+  #maze div div p {
+    font-size: 10px;
+  }
 }
 
 #maze div div.wall {
@@ -1269,16 +1305,16 @@ input::placeholder {
   font-size: 16px;
 }
 .input-container .input-wrapper.red {
-  border-color: #ff4d4d;
+  border-color: #f03e3e;
 }
 .input-container .input-wrapper.blue {
-  border-color: #4d79ff;
+  border-color: #1c7ed6;
 }
 .input-container .input-wrapper.green {
-  border-color: #4dff88;
+  border-color: #37b24d;
 }
 .input-container .input-wrapper.yellow {
-  border-color: #ffd54d;
+  border-color: #f59f00;
 }
 .input-container .label {
   margin-top: 10px;
