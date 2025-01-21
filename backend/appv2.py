@@ -7,6 +7,8 @@ import asyncio
 from threading import Thread
 from Classes.FindBluetooth import BluetoothScanner
 from Classes.ConnectBluetooth import ConnectBluetooth
+from Classes.Maze import Maze
+from Classes.Memorygame import MemoryGame
 
 scanner = BluetoothScanner()
 connect = ConnectBluetooth()
@@ -16,6 +18,7 @@ app.config['SECRET_KEY'] = 'HELLOTHISISSCERET'
 CORS(app)  # Enable CORS for the entire app
 endpoint = '/api/v1'
 socketio = SocketIO(app, cors_allowed_origins="*")
+game = MemoryGame(display_time=3)
 
 @app.route('/')
 def info():
@@ -109,7 +112,77 @@ def connect_task():
 def combined_task():
     bluetooth_task()
     connect_task()
-          
+
+#games begin
+#maze begin
+@app.route(f"{endpoint}/maze", methods=["GET"])
+def get_maze():
+    seed = request.args.get('seed', type=int, default=42)  # Get seed from query string or default to 42
+    maze_obj = Maze(21, 21, 42)  # Create the Maze object with the provided seed
+    maze_obj.generate_maze()  # Generate the maze with the seed
+    maze_data = maze_obj.get_maze_string()  # Get the maze string and correct path code
+
+    return jsonify({
+        "maze": maze_data,  # The maze layout as a string
+        "correct_path_code": maze_obj.correct_path_code,  # The correct path code as a list of numbers
+        "seed": seed  # Return the seed so it can be used for validation
+    })
+
+
+@app.route(f"{endpoint}/validate", methods=['POST'])
+def validate_code():
+    data = request.get_json()  # Get JSON data from the request
+    code = data.get('code', '')  # Get the code submitted by the user
+    seed = data.get('seed', None)  # Get the seed from the frontend for validation
+
+    # Ensure the seed is provided
+    if not seed:
+        return jsonify({'status': 'error', 'message': 'Seed is required for validation.'})
+
+    # Regenerate the maze with the given seed
+    maze = Maze(21, 21, seed=seed)
+    maze.generate_maze()  # Generate the maze based on the seed
+
+    # Clean up the code for validation: remove spaces and compare correctly
+    code = ''.join(code.split())  # Remove any spaces from the submitted code
+    correct_code = ''.join(map(str, maze.correct_path_code))  # Convert the path code to a string
+    
+    # Validate the code
+    if code == correct_code:
+        return jsonify({'status': 'success', 'message': 'Correct code!'})
+    else:
+        print(correct_code)
+        return jsonify({'status': 'error', 'message': 'Incorrect code, try again {correct_code}.'})
+#maze end
+
+#memorygame begin    
+@app.route(f"{endpoint}/get_number", methods=['GET'])
+def get_number():
+    if game.level > 10:
+        return jsonify({'game_over': True, 'level': game.level, 'won': True})
+    
+    game.generate_number()
+    return jsonify({
+        'level': game.level,
+        'number': game.number,
+        'display_time': game.display_time
+    })
+
+@app.route(f"{endpoint}/check_answer", methods=['POST'])
+def check_answer():
+    user_input = request.json.get('user_input')
+    correct = game.check_input(user_input)
+    
+    if correct:
+        return jsonify({'correct': True, 'game_over': False, 'won': game.level > 10})
+    else:
+        return jsonify({'correct': False, 'game_over': True, 'won': False})
+#memory game end
+
+
+
+#games end
+
 if __name__ == '__main__':
     combined_thread = Thread(target=combined_task)
     combined_thread.daemon = True

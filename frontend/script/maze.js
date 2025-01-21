@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", function () {
   async function fetchMaze() {
     try {
       const response = await fetch(
-        `http://127.0.0.1:5000/maze?seed=${currentSeed}`
+        `http://127.0.0.1:5000/api/v1/maze?seed=${currentSeed}`
       ); // Send seed in the query string
       const data = await response.json();
       mazeData = data.maze;
@@ -64,7 +64,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     try {
-      const response = await fetch("http://127.0.0.1:5000/validate", {
+      const response = await fetch("http://127.0.0.1:5000/api/v1/validate", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
