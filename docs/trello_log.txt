@@ -81,11 +81,11 @@ arthur
 
 dag 1
 
-yoran
+yoran frontend = 9
 
-jakub
+jakub bezig met doolhof = 0
 
-arthur
+arthur backend en frontend fusing
 
 dag 2
 
