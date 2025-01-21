@@ -169,10 +169,10 @@ class DataRepository:
             return False
             
     @staticmethod
-    def insert_scores():
+    def insert_scores(sessionID,gameID,score):
         try:
-            sql = ""
-            params = []
+            sql = "INSERT INTO gamespersession (sessionID, gameID,score) VALUES (%s, %s,%s)"
+            params = [sessionID,gameID,score]
             return Database.execute_sql(sql,params)
         except Exception as ex:
             print(f"Error inserting scores {ex}")

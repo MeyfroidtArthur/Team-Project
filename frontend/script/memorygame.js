@@ -7,7 +7,7 @@ let gameWon = false;
 function showNumber() {
   if (isGameOver) return;
 
-  fetch("http://127.0.0.1:5000/get_number")
+  fetch("http://127.0.0.1:5000/api/v1/get_number")
     .then((response) => response.json())
     .then((data) => {
       if (data.game_over) {
@@ -46,7 +46,7 @@ function showNumber() {
 function submitAnswer() {
   const userInput = document.getElementById("user-input").value;
 
-  fetch("http://127.0.0.1:5000/check_answer", {
+  fetch("http://127.0.0.1:5000/api/v1/check_answer", {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
