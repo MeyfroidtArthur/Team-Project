@@ -85,7 +85,7 @@ yoran frontend = 9
 
 jakub bezig met doolhof = 0
 
-arthur backend en frontend fusing
+arthur backend en frontend fusing = 0
 
 dag 2
 
