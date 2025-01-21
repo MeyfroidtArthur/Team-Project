@@ -150,25 +150,44 @@ def play_memorygame():
     except Exception as e:
         return jsonify({"error": f"Unexpected error: {e}"}), 500
 
-@app.route("/maze")
-def maze():
-    global maze_instance
-    # Generate maze with a random seed for unique codes
-    seed = random.randint(1, 1000000)
-    maze_instance = Maze(31, 21, seed=seed)
-    maze_instance.generate_maze()
-    # Return maze as JSON
-    return jsonify({"maze": maze_instance.get_maze_string()})
+@app.route("/maze", methods=["GET"])
+def get_maze():
+    seed = request.args.get('seed', type=int, default=42)  # Get seed from query string or default to 42
+    maze_obj = Maze(21, 21, 42)  # Create the Maze object with the provided seed
+    maze_obj.generate_maze()  # Generate the maze with the seed
+    maze_data = maze_obj.get_maze_string()  # Get the maze string and correct path code
+
+    return jsonify({
+        "maze": maze_data,  # The maze layout as a string
+        "correct_path_code": maze_obj.correct_path_code,  # The correct path code as a list of numbers
+        "seed": seed  # Return the seed so it can be used for validation
+    })
 
 
-@app.route("/validate", methods=["POST"])
-def validate():
-    user_code = request.json.get("code")
-    if maze_instance.validate_code(user_code):
-        return jsonify({"status": "success", "message": "Correct code!"})
-    return jsonify({"status": "error", "message": "Incorrect code. Try again."})
+@app.route('/validate', methods=['POST'])
+def validate_code():
+    data = request.get_json()  # Get JSON data from the request
+    code = data.get('code', '')  # Get the code submitted by the user
+    seed = data.get('seed', None)  # Get the seed from the frontend for validation
 
+    # Ensure the seed is provided
+    if not seed:
+        return jsonify({'status': 'error', 'message': 'Seed is required for validation.'})
 
+    # Regenerate the maze with the given seed
+    maze = Maze(21, 21, seed=seed)
+    maze.generate_maze()  # Generate the maze based on the seed
+
+    # Clean up the code for validation: remove spaces and compare correctly
+    code = ''.join(code.split())  # Remove any spaces from the submitted code
+    correct_code = ''.join(map(str, maze.correct_path_code))  # Convert the path code to a string
+    
+    # Validate the code
+    if code == correct_code:
+        return jsonify({'status': 'success', 'message': 'Correct code!'})
+    else:
+        print(correct_code)
+        return jsonify({'status': 'error', 'message': 'Incorrect code, try again {correct_code}.'})
 #memorygame
 @app.route('/get_number', methods=['GET'])
 def get_number():
