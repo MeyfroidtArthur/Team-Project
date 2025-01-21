@@ -3,8 +3,20 @@ const SessionId = new URLSearchParams(window.location.search).get("SessionId");
 const lanIP = `${window.location.hostname}:5000`;
 const socketio = io(lanIP);
 const urlParams = new URLSearchParams(window.location.search);
-const gameID = urlParams.get("SessionId");
-let hartslag = {}
+const gameID = urlParams.get("SessionId") | 1;
+const popupOverlay = document.querySelector(".js-popup-overlay");
+const popup = document.querySelector(".js-popup");
+const backButton = document.querySelector(".js-back-button");
+const confirmButton = document.querySelector(".js-confirm-button");
+const hintButton = document.querySelector(".js-hint-button");
+const gameHints = {
+  1: "Het antwoord zit in het woord ORION.",
+  2: "Gebruik je kennis van sterren om het juiste pad te vinden.",
+  3: "Zoek naar verborgen cijfers in de kamer en combineer ze.",
+  // Voeg hier meer hints toe voor andere games
+};
+
+let hartslag = {};
 
 const Instellingen = (data) => {
   window.location.href = `instellingen.html?SessionId=${data.SessionId}`;
@@ -196,11 +208,11 @@ const ListenToStart = () => {
         }
         players = [...new Set(players)];
         console.log(players);
-        socketio.emit("BF2_Playing_Devices", {players: players});
+        socketio.emit("BF2_Playing_Devices", { players: players });
         const loadingDiv = document.querySelector(".c-loading__back");
         loadingDiv.classList.remove('hidden');
         loadingDiv.classList.add('show-flex');
-        
+
         socketio.on("BF2_Devices_Connected", (data) => {
           window.location.href = `game.html?SessionId=${gameID}`;
         });
@@ -211,10 +223,10 @@ const ListenToStart = () => {
     }
   });
 };
-const HandleDataPlace = (data) => {};
+const HandleDataPlace = (data) => { };
 
 const ListenToHeart = (devices) => {
-  let spelerdevices = ""
+  let spelerdevices = "";
   for (const device of devices.Devices) {
     spelerdevices += `<div class="c-footer__player">
             <p class="c-bold--player">${device.name}</p>
@@ -226,7 +238,7 @@ const ListenToHeart = (devices) => {
                         stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
             </div>
-        </div>`
+        </div>`;
     hartslag[device.deviceID] = 0;
   }
 
@@ -241,7 +253,101 @@ const ListenToHeart = (devices) => {
   document.querySelector(".js-stop").addEventListener("click", function () {
     socketio.emit("BF2_Stop");
   });
+};
+
+const showHint = () => {
+  popupOverlay.style.display = "block";
+  popup.style.display = "block";
+};
+
+const closePopup = () => {
+  popupOverlay.style.display = "none";
+  popup.style.display = "none";
+};
+
+// Show hint when the hint button is clicked
+if (hintButton) {
+  hintButton.addEventListener("click", () => {
+    showHint();
+  });
 }
+
+// Close popup without showing a hint when the back button is clicked
+if (backButton) {
+  backButton.addEventListener("click", () => {
+    closePopup();
+  });
+}
+
+// Show the hint content and close the popup after showing it
+if (confirmButton) {
+  confirmButton.addEventListener("click", () => {
+    const popupContent = popup.querySelector(".c-popup__content");
+    popupContent.innerHTML = `
+      <h2>Hier is je hint!</h2>
+       <p>${hint}</p>
+      <button class="c-btn__hint--pop-up js-close-popup">Sluiten</button>
+    `;
+
+    // Close the popup when the "Sluiten" button is clicked
+    const closePopupButton = popup.querySelector(".js-close-popup");
+    closePopupButton.addEventListener("click", () => {
+      closePopup();
+    });
+  });
+}
+
+// Close popup when the overlay is clicked
+if (popupOverlay) {
+  popupOverlay.addEventListener("click", () => {
+    closePopup();
+  });
+};
+
+// Add the hint functionality to the js-games section
+const addHint = () => {
+  console.log("adding hint function");
+
+  // Initialize the popup for hint functionality if in the games section
+  if (document.querySelector(".js-games")) {
+    if (hintButton) {
+      hintButton.addEventListener("click", () => {
+        showHint();
+      });
+    }
+
+    if (backButton) {
+      backButton.addEventListener("click", () => {
+        closePopup();
+      });
+    }
+
+    if (confirmButton) {
+      confirmButton.addEventListener("click", () => {
+        const popupContent = popup.querySelector(".c-popup__content");
+        const hint = gameHints[gameID];
+        popupContent.innerHTML = `
+          <h2>Hier is je hint!</h2>
+          <p>${hint}</p>
+          <button class="c-btn__hint--pop-up js-close-popup">Sluiten</button>
+        `;
+
+        // Close the popup when the "Sluiten" button is clicked
+        const closePopupButton = popup.querySelector(".js-close-popup");
+        closePopupButton.addEventListener("click", () => {
+          closePopup();
+        });
+      });
+    }
+
+    if (popupOverlay) {
+      popupOverlay.addEventListener("click", () => {
+        closePopup();
+      });
+    }
+  }
+};
+
 
 const GetDevicesGame = () => {
   const url = `http://${lanIP}/api/v1/devicesgame/${gameID}`;
@@ -262,11 +368,11 @@ const StartTimer = () => {
     }
     timer.innerHTML = `${minutes}:${seconds}`;
   }, 1000);
-}
+};
 
-const SelectGame = () =>{
+const SelectGame = () => {
 
-}
+};
 
 
 const init = () => {
@@ -285,6 +391,7 @@ const init = () => {
     GetDevicesGame();
     StartTimer();
     SelectGame();
+    addHint();
   }
 };
 
