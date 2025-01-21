@@ -1,66 +1,92 @@
-document.addEventListener("DOMContentLoaded", async function () {
-  try {
-    const mazeResponse = await fetch("http://127.0.0.1:5000/maze"); // Fetch maze from Flask API
-    const mazeData = await mazeResponse.json();
-    const mazeElement = document.getElementById("maze");
+document.addEventListener("DOMContentLoaded", function () {
+  const mazeElement = document.getElementById("maze");
+  const codeInput = document.getElementById("code");
+  const codeForm = document.getElementById("code-form");
+  const responseElement = document.getElementById("response");
 
-    // Split the maze into rows and create divs for each element
-    const rows = mazeData.maze.split("\n"); // Assuming maze data is newline-separated
+  let mazeData = null;
+  let currentSeed = 42; // Store the current seed
 
-    rows.forEach((row) => {
-      const rowDiv = document.createElement("div"); // Create a div for each row
+  // Fetch the maze from the backend API
+  async function fetchMaze() {
+    try {
+      const response = await fetch(
+        `http://127.0.0.1:5000/maze?seed=${currentSeed}`
+      ); // Send seed in the query string
+      const data = await response.json();
+      mazeData = data.maze;
+      renderMaze(mazeData);
+    } catch (error) {
+      console.error("Error fetching maze:", error);
+    }
+  }
+
+  // Render the maze on the screen
+  function renderMaze(maze) {
+    const mazeRows = maze.split("\n");
+    mazeElement.innerHTML = ""; // Clear the maze element before rendering
+
+    mazeRows.forEach((row) => {
+      const rowDiv = document.createElement("div");
       row.split("").forEach((cell) => {
-        const cellDiv = document.createElement("div"); // Create a div for each cell
-        const p = document.createElement("p"); // Create a p tag for the number
-        p.innerText = cell; // Set the cell value in the p tag
-        cellDiv.appendChild(p); // Append the p to the cell div
+        const cellDiv = document.createElement("div");
+        const p = document.createElement("p");
 
-        // Add a class to walls (assuming '█' represents a wall)
-        if (cell === "█") {
-          cellDiv.classList.add("wall"); // Add 'wall' class to walls
-          p.style.color = "black"; // Make the block character black
+        if (cell === "E") {
+          cellDiv.classList.add("entry");
+          p.textContent = "E"; // Entry
+        } else if (cell === "X") {
+          cellDiv.classList.add("exit");
+          p.textContent = "X"; // Exit
+        } else if (cell === "█") {
+          cellDiv.classList.add("wall");
+          p.textContent = ""; // Wall
+        } else {
+          cellDiv.classList.add("path");
+          p.textContent = cell; // Number on the path
         }
 
-        rowDiv.appendChild(cellDiv); // Append the cell div to the row div
+        cellDiv.appendChild(p);
+        rowDiv.appendChild(cellDiv);
       });
-      mazeElement.appendChild(rowDiv); // Append the row div to the maze container
+      mazeElement.appendChild(rowDiv);
     });
-  } catch (error) {
-    console.error("Error fetching maze:", error);
   }
-});
 
-// Handle the form submission and validate the code
-document.getElementById("code-form").onsubmit = async function (e) {
-  e.preventDefault();
-  const code = document.getElementById("code").value;
-  try {
-    const response = await fetch("http://127.0.0.1:5000/validate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ code }),
-    });
-    const data = await response.json();
+  // Handle code submission
+  codeForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const userCode = codeInput.value.trim();
 
-    // Check if the response is as expected
-    console.log("Response from server:", data);
-
-    const responseDiv = document.getElementById("response");
-    responseDiv.innerText = data.message;
-
-    if (data.status === "success") {
-      responseDiv.style.color = "#4CAF50"; // Green color for success
-    } else {
-      responseDiv.style.color = "#e74c3c"; // Red color for error
+    if (!userCode) {
+      responseElement.textContent = "Please enter a code!";
+      return;
     }
 
-    // Reset the form after submission
-    document.getElementById("code-form").reset();
-  } catch (error) {
-    console.error("Error submitting code:", error);
-    const responseDiv = document.getElementById("response");
-    responseDiv.innerText =
-      "There was an error processing your request. Please try again.";
-    responseDiv.style.color = "#e74c3c"; // Red color for error
-  }
-};
+    try {
+      const response = await fetch("http://127.0.0.1:5000/validate", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ code: userCode, seed: currentSeed }), // Send seed for validation
+      });
+
+      const data = await response.json();
+      if (data.status === "success") {
+        responseElement.textContent = "Correct code! Well done!";
+        responseElement.style.color = "green";
+      } else {
+        responseElement.textContent = "Incorrect code. Try again.";
+        responseElement.style.color = "red";
+      }
+    } catch (error) {
+      console.error("Error validating code:", error);
+      responseElement.textContent = "An error occurred. Please try again.";
+      responseElement.style.color = "red";
+    }
+  });
+
+  // Fetch the maze when the page loads
+  fetchMaze();
+});
