@@ -754,33 +754,28 @@ input::placeholder {
 }
 
 .c-popup__content {
-  padding: 20px;
+  padding: 2.2857142857rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .c-popup__buttons {
   display: flex;
   justify-content: space-between;
-  margin-top: 20px;
 }
 
-.c-btn {
-  padding: 10px 15px;
-  font-size: 14px;
+.c-btn__hint--pop-up {
+  padding: 0.8571428571rem 1.7142857143rem;
   border: none;
-  border-radius: 5px;
+  border-radius: 2.2857142857rem;
   cursor: pointer;
-  background-color: #007bff;
+  background-color: #4f46e5;
   color: white;
   transition: background-color 0.3s;
 }
-.c-btn--danger {
-  background-color: #dc3545;
-}
-.c-btn--danger:hover {
-  background-color: #c82333;
-}
-.c-btn:hover {
-  background-color: #0056b3;
+.c-btn__hint--pop-up:hover {
+  background-color: #291fd9;
 }
 
 /*
