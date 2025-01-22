@@ -239,7 +239,6 @@ const HandleDataPlace = (data) => {};
 
 const ListenToHeart = (devices) => {
   let spelerdevices = "";
-  let spelerdevices = "";
   for (const device of devices.Devices) {
     spelerdevices += `<div class="c-footer__player">
             <p class="c-bold--player">${device.name}</p>
@@ -252,10 +251,9 @@ const ListenToHeart = (devices) => {
                 </svg>
             </div>
         </div>`;
-        </div>`;
     hartslag[device.deviceID] = 0;
   }
-
+  console.log(spelerdevices);
   const speler = document.querySelector(".c-footer");
   speler.innerHTML = spelerdevices;
   socketio.on("BF2_HeartRate", (data) => {
@@ -362,18 +360,6 @@ const addHint = () => {
   }
 };
 
-};
-
-const showHint = () => {
-  popupOverlay.style.display = "block";
-  popup.style.display = "block";
-};
-
-const closePopup = () => {
-  popupOverlay.style.display = "none";
-  popup.style.display = "none";
-};
-
 // Show hint when the hint button is clicked
 if (hintButton) {
   hintButton.addEventListener("click", () => {
@@ -412,51 +398,6 @@ if (popupOverlay) {
     closePopup();
   });
 };
-
-// Add the hint functionality to the js-games section
-const addHint = () => {
-  console.log("adding hint function");
-
-  // Initialize the popup for hint functionality if in the games section
-  if (document.querySelector(".js-games")) {
-    if (hintButton) {
-      hintButton.addEventListener("click", () => {
-        showHint();
-      });
-    }
-
-    if (backButton) {
-      backButton.addEventListener("click", () => {
-        closePopup();
-      });
-    }
-
-    if (confirmButton) {
-      confirmButton.addEventListener("click", () => {
-        const popupContent = popup.querySelector(".c-popup__content");
-        const hint = gameHints[gameID];
-        popupContent.innerHTML = `
-          <h2>Hier is je hint!</h2>
-          <p>${hint}</p>
-          <button class="c-btn__hint--pop-up js-close-popup">Sluiten</button>
-        `;
-
-        // Close the popup when the "Sluiten" button is clicked
-        const closePopupButton = popup.querySelector(".js-close-popup");
-        closePopupButton.addEventListener("click", () => {
-          closePopup();
-        });
-      });
-    }
-
-    if (popupOverlay) {
-      popupOverlay.addEventListener("click", () => {
-        closePopup();
-      });
-    }
-  }
-};
-
 
 const GetDevicesGame = () => {
   const url = `http://${lanIP}/api/v1/devicesgame/${gameID}`;
