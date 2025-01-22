@@ -620,6 +620,13 @@ input::placeholder {
   padding: $space-xxxs $space-xxl;
 }
 
+.c-timer__bpm--small {
+  border: 2px solid $color-primary;
+  color: $color-primary;
+  border-radius: $space-xxs;
+  padding: $space-xxxs $space-m;
+}
+
 // bold
 .c-bold {
   // margin-bottom: 1rem;
@@ -807,12 +814,6 @@ input::placeholder {
   justify-content: center;
   position: absolute;
   top: 1rem;
-  // margin-top: 2rem; /* Keeps a small gap between the progress bar and the top */
-  // position: fixed; /* Fixed at the top of the screen */
-  // top: 7rem;
-  // left: 50%;
-  // transform: translateX(-50%); /* Center horizontally */
-  // z-index: 10; /* Ensure it's above the content */
 }
 .c-progressbar__bar {
   border-radius: $space-l;
@@ -822,6 +823,36 @@ input::placeholder {
     background-color: $color-primary;
   }
 }
+
+.c-progressbar--heart {
+  display: flex;
+  justify-content: center;
+  position: absolute;
+  top: 4rem; /* Zelfde topwaarde als .c-progressbar voor consistente positionering */
+
+  .c-progressbar--heart--heart {
+    position: absolute;
+    left: -20px; /* Verschuift het hartje naar links zodat het over de progressbar valt */
+    top: -20px; /* Verschuift het hartje omhoog zodat het deels over de balk staat */
+    z-index: 1; /* Zorgt ervoor dat het hartje boven de progressbar staat */
+  }
+
+  .c-progressbar__bar--heart {
+    border-radius: 2px;
+    margin-left: -4px;
+    border: 2px solid $color-primary;
+    padding: $space-xxxs $space-l;
+    background-color: $color-primary-light;
+    z-index: 0; /* Zorgt ervoor dat de progressbalk achter het hartje blijft */
+
+    &--checked {
+      background-color: $color-primary;
+    }
+  }
+}
+
+
+
 /*
   Components: c-heartrate
 */
@@ -923,7 +954,6 @@ input::placeholder {
     background-color: darken($color-primary, 10%);
   }
 }
-
 
 /*
   Components: c-player_checkbox
@@ -1217,7 +1247,6 @@ input::placeholder {
   background-color: darken($color-primary, 10%); /* Darken background color */
   border: 2px solid darken($color-primary, 10%);
 }
-
 
 .c-btn__score {
   display: flex;
