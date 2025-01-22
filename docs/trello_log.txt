@@ -99,11 +99,11 @@ arthur = backend combinern game 1 en 2 = 2
 
 dag 3
 
-yoran
+yoran = design gemaakt en frontend deels gemaakt
 
-jakub
+jakub = memory game en maze
 
-arthur
+arthur = puzzel
 
 dag 4
 
