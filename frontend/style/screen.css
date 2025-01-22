@@ -1032,6 +1032,33 @@ input::placeholder {
   border: 2px solid #291fd9;
 }
 
+.c-btn__round {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the content (text and arrow) */
+  height: 43.2px;
+  width: 43.2px;
+  cursor: pointer;
+  background-color: #4f46e5;
+  border-radius: 50%; /* Zorg dat het een cirkel wordt */
+  color: white;
+  border: 2px solid #4f46e5;
+  position: relative;
+  transition: background-color 0.3s ease; /* Smooth background transition */
+  text-decoration: none;
+}
+@media (max-width: 36.0625em) {
+  .c-btn__round {
+    width: auto;
+  }
+}
+
+.c-btn__round:hover {
+  cursor: pointer;
+  background-color: #291fd9; /* Darken background color */
+  border: 2px solid #291fd9;
+}
+
 .c-btn__score {
   display: flex;
   align-items: center;
@@ -1135,10 +1162,10 @@ input::placeholder {
   display: flex;
   align-items: center;
   justify-content: center; /* Center the content (text and arrow) initially */
-  padding: 0.5714285714rem 1.1428571429rem;
+  padding: 0.5714285714rem 0.8571428571rem;
   background-color: #eef2ff;
   border-radius: 2.2857142857rem;
-  color: black;
+  color: #4f46e5;
   border: 2px solid #4f46e5;
   position: relative;
   transition: background-color 0.3s ease; /* Smooth background transition */
