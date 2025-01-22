@@ -3,7 +3,6 @@ let currentNumber = "";
 let displayTime = 3;
 let isGameOver = false;
 let gameWon = false;
-
 function showNumber() {
   if (isGameOver) return;
 
@@ -73,3 +72,4 @@ function submitAnswer() {
 }
 
 window.onload = showNumber;
+

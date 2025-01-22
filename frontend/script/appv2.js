@@ -576,7 +576,9 @@ const Game4 = () => {
 }
 
 const Game5 = () => {
-}
+  
+};
+
 
 const Game6 = () => {
 }
