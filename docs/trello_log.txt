@@ -81,19 +81,21 @@ arthur
 
 dag 1
 
-yoran
+yoran frontend = 9
 
-jakub
+jakub bezig met doolhof = 0
 
-arthur
+arthur backend en frontend fusing = 0
 
 dag 2
 
-yoran
+yoran Backend Hint, Image voor escapegame 8 = 2
 
-jakub
+jakub = Fix doolhof = 1
 
-arthur
+arthur = backend combinern game 1 en 2 = 2
+
+= 5
 
 dag 3
 

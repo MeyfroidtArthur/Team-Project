@@ -726,6 +726,59 @@ input::placeholder {
 }
 
 /*
+  Components: pop-up
+*/
+.c-popup-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 10;
+}
+
+.c-popup {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 300px;
+  background-color: white;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  z-index: 11;
+  text-align: center;
+}
+
+.c-popup__content {
+  padding: 2.2857142857rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.c-popup__buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.c-btn__hint--pop-up {
+  padding: 0.8571428571rem 1.7142857143rem;
+  border: none;
+  border-radius: 2.2857142857rem;
+  cursor: pointer;
+  background-color: #4f46e5;
+  color: white;
+  transition: background-color 0.3s;
+}
+.c-btn__hint--pop-up:hover {
+  background-color: #291fd9;
+}
+
+/*
   Components: c-player_checkbox
 */
 .c-form__register {
@@ -979,6 +1032,33 @@ input::placeholder {
   border: 2px solid #291fd9;
 }
 
+.c-btn__round {
+  display: flex;
+  align-items: center;
+  justify-content: center; /* Center the content (text and arrow) */
+  height: 43.2px;
+  width: 43.2px;
+  cursor: pointer;
+  background-color: #4f46e5;
+  border-radius: 50%; /* Zorg dat het een cirkel wordt */
+  color: white;
+  border: 2px solid #4f46e5;
+  position: relative;
+  transition: background-color 0.3s ease; /* Smooth background transition */
+  text-decoration: none;
+}
+@media (max-width: 36.0625em) {
+  .c-btn__round {
+    width: auto;
+  }
+}
+
+.c-btn__round:hover {
+  cursor: pointer;
+  background-color: #291fd9; /* Darken background color */
+  border: 2px solid #291fd9;
+}
+
 .c-btn__score {
   display: flex;
   align-items: center;
@@ -1082,10 +1162,10 @@ input::placeholder {
   display: flex;
   align-items: center;
   justify-content: center; /* Center the content (text and arrow) initially */
-  padding: 0.5714285714rem 1.1428571429rem;
+  padding: 0.5714285714rem 0.8571428571rem;
   background-color: #eef2ff;
   border-radius: 2.2857142857rem;
-  color: black;
+  color: #4f46e5;
   border: 2px solid #4f46e5;
   position: relative;
   transition: background-color 0.3s ease; /* Smooth background transition */
@@ -2170,13 +2250,32 @@ input::placeholder {
 @keyframes fadeInFlex {
   from {
     opacity: 0;
-    display: none;
   }
   to {
     opacity: 1;
-    display: flex;
   }
 }
+@keyframes fadeOutFlex {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.fadeOutFlex {
+  display: none;
+  animation: fadeOutFlex 1s backwards;
+}
+
+.fadeInFlex {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeInFlex 1s forwards;
+}
+
 .c-loading__back.hidden {
   display: none;
 }
@@ -2224,3 +2323,7 @@ input::placeholder {
   align-items: center;
   gap: 1.5rem;
 }
+
+.c-morsecode__game {
+  opacity: 0%;
+}/*# sourceMappingURL=screen.css.map */

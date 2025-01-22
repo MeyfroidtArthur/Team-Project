@@ -7,6 +7,10 @@ import asyncio
 from threading import Thread
 from Classes.FindBluetooth import BluetoothScanner
 from Classes.ConnectBluetooth import ConnectBluetooth
+from Classes.Maze import Maze
+from Classes.Memorygame import MemoryGame
+import random
+from Classes.Morsecode import MorseCodeTranslator
 
 scanner = BluetoothScanner()
 connect = ConnectBluetooth()
@@ -16,6 +20,8 @@ app.config['SECRET_KEY'] = 'HELLOTHISISSCERET'
 CORS(app)  # Enable CORS for the entire app
 endpoint = '/api/v1'
 socketio = SocketIO(app, cors_allowed_origins="*")
+game = MemoryGame(display_time=3)
+maze_seed = random.randint(1,999)
 
 @app.route('/')
 def info():
@@ -87,6 +93,26 @@ def createsession():
         if data is None:
             return jsonify({'Sessions': False}), 404
         return jsonify({'Sessions': data}), 200
+    
+@app.route(f"{endpoint}/morse", methods=['GET'])
+def get_morse():
+    ai_messages = [
+    "ORION ziet je falen",
+    "De AI speelt met je",
+    "Ik ben overal",
+    "Kun je ORION stoppen",
+    "Sterker dan jij",
+    "Jullie tijd tikt weg",
+    "Ik ken jullie geheimen",
+    "Mensheid is fout",
+    "Mijn macht groeit",
+    "Jullie gehoorzamen mij"
+    ]
+    random_message = random.choice(ai_messages)
+    random_message_morse = MorseCodeTranslator.text_to_morse(random_message)
+    """Endpoint to retrieve the Morse code"""
+    return jsonify({'morse': random_message_morse, 'antwoord': random_message})
+
 def bluetooth_task():
     print("Bluetooth task started.")
     loop = asyncio.new_event_loop()  # Create a new event loop for this thread
@@ -109,7 +135,81 @@ def connect_task():
 def combined_task():
     bluetooth_task()
     connect_task()
-          
+
+#games begin
+#maze begin
+@app.route(f"{endpoint}/maze", methods=["GET"])
+def get_maze():
+    # Generate a new random seed for each request
+    maze_seed = random.randint(1, 999)
+    
+    # Create and generate the maze with the provided seed
+    maze_obj = Maze(21, 21, maze_seed)
+    maze_obj.generate_maze()
+    
+    maze_data = maze_obj.get_maze_string()
+    
+    return jsonify({
+        "maze": maze_data,
+        "correct_path_code": maze_obj.correct_path_code,
+        "seed": maze_seed
+    })
+
+@app.route(f"{endpoint}/validate", methods=['POST'])
+def validate_code():
+    data = request.get_json()
+    code = data.get('code', '')
+    seed = data.get('seed')  # Retrieve the seed from the POST request
+
+    # Ensure the seed is provided
+    if seed is None:
+        return jsonify({'status': 'error', 'message': 'Seed is required for validation.'})
+
+    # Create the maze using the provided seed
+    maze_obj = Maze(21, 21, seed)
+    maze_obj.generate_maze()
+
+    # Clean up the submitted code and generate correct code
+    submitted_code = ''.join(str(c) for c in code if str(c).isdigit())
+    correct_code = ''.join(str(n) for n in maze_obj.correct_path_code)
+    print(correct_code)
+    # Validate the code
+    is_valid = submitted_code == correct_code
+    
+    return jsonify({
+        'status': 'success' if is_valid else 'error',
+        'message': 'Correct code!' if is_valid else f'Incorrect code. Please try again.'
+    })
+#maze end
+
+#memorygame begin    
+@app.route(f"{endpoint}/get_number", methods=['GET'])
+def get_number():
+    if game.level > 10:
+        return jsonify({'game_over': True, 'level': game.level, 'won': True})
+    
+    game.generate_number()
+    return jsonify({
+        'level': game.level,
+        'number': game.number,
+        'display_time': game.display_time
+    })
+
+@app.route(f"{endpoint}/check_answer", methods=['POST'])
+def check_answer():
+    user_input = request.json.get('user_input')
+    correct = game.check_input(user_input)
+    
+    if correct:
+        return jsonify({'correct': True, 'game_over': False, 'won': game.level > 10})
+    else:
+        return jsonify({'correct': False, 'game_over': True, 'won': False})
+#memory game end
+
+
+
+#games end
+
 if __name__ == '__main__':
     combined_thread = Thread(target=combined_task)
     combined_thread.daemon = True

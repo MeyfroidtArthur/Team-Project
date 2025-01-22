@@ -167,5 +167,13 @@ class DataRepository:
         except Exception as e:
             print(f"Error checking device value: {e}")
             return False
-
+            
+    @staticmethod
+    def insert_scores(sessionID,gameID,score):
+        try:
+            sql = "INSERT INTO gamespersession (sessionID, gameID,score) VALUES (%s, %s,%s)"
+            params = [sessionID,gameID,score]
+            return Database.execute_sql(sql,params)
+        except Exception as ex:
+            print(f"Error inserting scores {ex}")
 

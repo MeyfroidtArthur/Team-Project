@@ -3,11 +3,28 @@ const SessionId = new URLSearchParams(window.location.search).get("SessionId");
 const lanIP = `${window.location.hostname}:5000`;
 const socketio = io(lanIP);
 const urlParams = new URLSearchParams(window.location.search);
-const gameID = urlParams.get("SessionId");
-let hartslag = {}
+const gameID = urlParams.get("SessionId") | 1;
+const popupOverlay = document.querySelector(".js-popup-overlay");
+const popup = document.querySelector(".js-popup");
+const backButton = document.querySelector(".js-back-button");
+const confirmButton = document.querySelector(".js-confirm-button");
+const hintButton = document.querySelector(".js-hint-button");
+const gameHints = {
+  1: "Het antwoord zit in het woord ORION.",
+  2: "Gebruik je kennis van sterren om het juiste pad te vinden.",
+  3: "Zoek naar verborgen cijfers in de kamer en combineer ze.",
+  // Voeg hier meer hints toe voor andere games
+};
+
 let gamegoing = false;
+let hartslag = {}
+let gamedone = true;
 let game = 0;
 let games = [0,1,2,3,4,5,6,7,8,9];
+let antwoord = "";
+let antwoordSpeler = "";
+let dataget = false;
+
 
 const Instellingen = (data) => {
   window.location.href = `instellingen.html?SessionId=${data.SessionId}`;
@@ -79,6 +96,7 @@ const CreateUser = (data) => {
     );
   }
 };
+
 const GetSession = () => {
   const url = `http://${lanIP}/api/v1/session/${SessionId}`;
   handleData(url, ShowSession, (error) => {
@@ -199,11 +217,11 @@ const ListenToStart = () => {
         }
         players = [...new Set(players)];
         console.log(players);
-        socketio.emit("BF2_Playing_Devices", {players: players});
+        socketio.emit("BF2_Playing_Devices", { players: players });
         const loadingDiv = document.querySelector(".c-loading__back");
         loadingDiv.classList.remove('hidden');
         loadingDiv.classList.add('show-flex');
-        
+
         socketio.on("BF2_Devices_Connected", (data) => {
           window.location.href = `game.html?SessionId=${gameID}`;
         });
@@ -214,14 +232,15 @@ const ListenToStart = () => {
     }
   });
 };
+
 const HandleDataPlace = (data) => {};
 
 const ListenToHeart = (devices) => {
-  let spelerdevices = ""
+  let spelerdevices = "";
   for (const device of devices.Devices) {
     spelerdevices += `<div class="c-footer__player">
             <p class="c-bold--player">${device.name}</p>
-            <div class="c-heartrate c-heartrate--red">
+            <div data-hartslagID ="${device.deviceID}" class="c-heartrate">
                 <p data-hartslag="${device.deviceID}" class="c-heartrate__bpm">0 bpm</p>
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -229,14 +248,13 @@ const ListenToHeart = (devices) => {
                         stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
             </div>
-        </div>`
+        </div>`;
     hartslag[device.deviceID] = 0;
   }
 
   const speler = document.querySelector(".c-footer");
   speler.innerHTML = spelerdevices;
   socketio.on("BF2_HeartRate", (data) => {
-    console.log(data);
     const bpm = document.querySelector(`[data-hartslag="${data.Device}"]`);
     hartslag[data.Device] = data.Heart_rate;
     bpm.innerHTML = `${data.Heart_rate} bpm`;
@@ -245,7 +263,101 @@ const ListenToHeart = (devices) => {
   document.querySelector(".js-stop").addEventListener("click", function () {
     socketio.emit("BF2_Stop");
   });
+};
+
+const showHint = () => {
+  popupOverlay.style.display = "block";
+  popup.style.display = "block";
+};
+
+const closePopup = () => {
+  popupOverlay.style.display = "none";
+  popup.style.display = "none";
+};
+
+// Show hint when the hint button is clicked
+if (hintButton) {
+  hintButton.addEventListener("click", () => {
+    showHint();
+  });
 }
+
+// Close popup without showing a hint when the back button is clicked
+if (backButton) {
+  backButton.addEventListener("click", () => {
+    closePopup();
+  });
+}
+
+// Show the hint content and close the popup after showing it
+if (confirmButton) {
+  confirmButton.addEventListener("click", () => {
+    const popupContent = popup.querySelector(".c-popup__content");
+    popupContent.innerHTML = `
+      <h2>Hier is je hint!</h2>
+       <p>${hint}</p>
+      <button class="c-btn__hint--pop-up js-close-popup">Sluiten</button>
+    `;
+
+    // Close the popup when the "Sluiten" button is clicked
+    const closePopupButton = popup.querySelector(".js-close-popup");
+    closePopupButton.addEventListener("click", () => {
+      closePopup();
+    });
+  });
+}
+
+// Close popup when the overlay is clicked
+if (popupOverlay) {
+  popupOverlay.addEventListener("click", () => {
+    closePopup();
+  });
+};
+
+// Add the hint functionality to the js-games section
+const addHint = () => {
+  console.log("adding hint function");
+
+  // Initialize the popup for hint functionality if in the games section
+  if (document.querySelector(".js-games")) {
+    if (hintButton) {
+      hintButton.addEventListener("click", () => {
+        showHint();
+      });
+    }
+
+    if (backButton) {
+      backButton.addEventListener("click", () => {
+        closePopup();
+      });
+    }
+
+    if (confirmButton) {
+      confirmButton.addEventListener("click", () => {
+        const popupContent = popup.querySelector(".c-popup__content");
+        const hint = gameHints[gameID];
+        popupContent.innerHTML = `
+          <h2>Hier is je hint!</h2>
+          <p>${hint}</p>
+          <button class="c-btn__hint--pop-up js-close-popup">Sluiten</button>
+        `;
+
+        // Close the popup when the "Sluiten" button is clicked
+        const closePopupButton = popup.querySelector(".js-close-popup");
+        closePopupButton.addEventListener("click", () => {
+          closePopup();
+        });
+      });
+    }
+
+    if (popupOverlay) {
+      popupOverlay.addEventListener("click", () => {
+        closePopup();
+      });
+    }
+  }
+};
+
 
 const GetDevicesGame = () => {
   const url = `http://${lanIP}/api/v1/devicesgame/${gameID}`;
@@ -266,36 +378,213 @@ const StartTimer = () => {
     }
     timer.innerHTML = `${minutes}:${seconds}`;
   }, 1000);
+};
+
+const MorseCode = (data) => {
+  antwoord = data.antwoord.toLowerCase();
+  console.log(antwoord);
+  const morse = document.querySelector(".js-morscode");
+  morse.innerHTML = data.morse;
+  dataget = true;
 }
 
-const SelectGame = () =>{
-  if (gamegoing == false){
-    gamegoing = true;
-    console.log(game);
+const SelectGame = () => {
+  if(gamedone == true){
+  const currentGameElement = document.querySelector(`[data-game="${game}"]`);
 
-    const currentLevelElement = document.querySelector(`[data-game="${game}"]`);
-    if (currentLevelElement) {
-      currentLevelElement.classList.remove('u-game__hidden');
-    }
+  if (currentGameElement) {
+    currentGameElement.classList.remove('fadeInFlex');
+    currentGameElement.classList.add('fadeOutFlex');
+    setTimeout(() => {
+      currentGameElement.classList.add('u-game__hidden');
+    }, 1000); // Match the duration of the fadeOutFlex animation
+  }
 
-    for (let i = 0; i <= game; i++) {
-      const levelElement = document.querySelector(`.c-progressbar__bar[data-GameData="${i}"]`);
-      if (levelElement) {
-        levelElement.classList.add('c-progressbar__bar--checked');
+  game += 1;
+
+  const nextGameElement = document.querySelector(`[data-game="${game}"]`);
+  if (nextGameElement) {
+    nextGameElement.classList.remove('u-game__hidden', 'fadeOutFlex');
+    nextGameElement.classList.add('fadeInFlex');
+  }
+
+  const progressBar = document.querySelector(`.c-progressbar__bar[data-GameDone="${game}"]`);
+  if (progressBar) {
+    progressBar.classList.add('c-progressbar__bar--checked');
+  }
+  gamedone = false;
+  }
+  switch (game) {
+    case 1:
+      Game0();
+      break;
+    case 2:
+      if(dataget == false){
+        const url = `http://${lanIP}/api/v1/morse`;
+        handleData(url, MorseCode, (error) => {
+          console.error("Error fetching morse:", error), 'GET';
+        })
+      }
+      if(dataget == true){
+        Game1();
+      }
+      break;
+    case 3:
+      Game2();
+      break;
+    case 4:
+      
+      if(dataget == true){     
+        Game3();
+      }
+      break;
+    case 5:
+      Game4();
+      break;
+    case 6:
+      Game5();
+      break;
+    case 7:
+      Game6();
+      break;
+    case 8:
+      Game7();
+      break;
+    case 9:
+      Game8();
+      break;
+    case 10:
+      Game9();
+      break;
+  }
+}
+
+const Game0 = () => {
+  const outOfRange = [];
+
+  for (const [id, value] of Object.entries(hartslag)) {
+    const element = document.querySelector(`[data-hartslagID="${id}"]`);
+    if (value < 110) {
+      outOfRange.push({ id, value });
+      if (element) {
+        element.classList.remove('c-heartrate--green');
+        element.classList.add('c-heartrate--red');
+      }
+    } else {
+      if (element) {
+        element.classList.remove('c-heartrate--red');
+        element.classList.add('c-heartrate--green');
       }
     }
-  };
-  Game1();
-}
-const Game1 = () => {
-  if (Object.values(hartslag).every(value => value > 95 && value < 105)) {
-    console.log("Next game starting!!!!");
-    const currentLevelElement = document.querySelector(`[data-game="${game}"]`);
-    if (currentLevelElement) {
-      currentLevelElement.classList.add('u-game__hidden');
+  }
+
+  if (outOfRange.length === 0) {
+    console.log("hello");
+    gamedone = true;
+    for (const [id, value] of Object.entries(hartslag)) {
+      const element = document.querySelector(`[data-hartslagID="${id}"]`);
+      if (element) {
+        element.classList.remove('c-heartrate--green');
+        element.classList.remove('c-heartrate--red');
+      }
     }
-    game += 1; 
-    gamegoing = false;
+  }
+}
+
+const Game1 = () => {
+  checkHartslag();
+  if (antwoordSpeler == antwoord) {
+    gamedone = true;
+  }
+}
+
+const Game2 = () => {
+  const outOfRange = [];
+
+  for (const [id, value] of Object.entries(hartslag)) {
+    const element = document.querySelector(`[data-hartslagID="${id}"]`);
+    if (value < 95 || value > 105) {
+      outOfRange.push({ id, value });
+      if (element) {
+        element.classList.remove('c-heartrate--green');
+        element.classList.add('c-heartrate--red');
+      }
+    } else {
+      if (element) {
+        element.classList.remove('c-heartrate--red');
+        element.classList.add('c-heartrate--green');
+      }
+    }
+  }
+
+  if (outOfRange.length === 0) {
+    console.log("hello");
+    gamedone = true;
+    for (const [id, value] of Object.entries(hartslag)) {
+      const element = document.querySelector(`[data-hartslagID="${id}"]`);
+      if (element) {
+        element.classList.remove('c-heartrate--green');
+        element.classList.remove('c-heartrate--red');
+      }
+    }
+  }
+}
+const Game3 = () => {
+}
+
+const Game4 = () => {
+}
+
+const Game5 = () => {
+}
+
+const Game6 = () => {
+}
+
+const Game7 = () => {
+}
+
+const Game8 = () => {
+}
+
+const Game9 = () => {
+}
+
+function checkHartslag() {
+    let values = Object.values(hartslag);
+    let avgBPM = values.reduce((a, b) => a + b) / values.length;
+    
+    let newOpacity;
+    if (avgBPM <= 110) {
+        newOpacity = 0;
+    } else if (avgBPM >= 130) {
+        newOpacity = 1;
+    } else {
+        newOpacity = (avgBPM - 110) / 20; // Linear interpolation between 120 and 140
+    }
+    
+    document.querySelector(".c-morsecode__game").style.opacity = newOpacity.toString();
+}
+
+
+
+const ListenToButton = () => {
+    const nextbutton = document.querySelector(".js-next");
+    nextbutton.addEventListener("click", function () {
+    dataget = true;
+  });
+
+  const antwoordButton = document.querySelectorAll(".js-antwoord__button");
+  for (const button of antwoordButton) {
+    button.addEventListener("click", function () {
+      console.log("clicked");
+      const allElements = document.querySelectorAll('.js-antwoord'); 
+      const visibleElements = Array.from(allElements).filter(el => window.getComputedStyle(el).display !== 'none');
+      for (const element of visibleElements) {
+        antwoordSpeler = element.value;
+      }
+      SelectGame();
+    });
   }
 }
 
@@ -314,6 +603,7 @@ const init = () => {
     GetSession();
     GetDevicesGame();
     StartTimer();
+    ListenToButton();
   }
 };
 

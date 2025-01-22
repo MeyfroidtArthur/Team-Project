@@ -150,25 +150,44 @@ def play_memorygame():
     except Exception as e:
         return jsonify({"error": f"Unexpected error: {e}"}), 500
 
-@app.route("/maze")
-def maze():
-    global maze_instance
-    # Generate maze with a random seed for unique codes
-    seed = random.randint(1, 1000000)
-    maze_instance = Maze(31, 21, seed=seed)
-    maze_instance.generate_maze()
-    # Return maze as JSON
-    return jsonify({"maze": maze_instance.get_maze_string()})
+@app.route("/maze", methods=["GET"])
+def get_maze():
+    seed = request.args.get('seed', type=int, default=42)  # Get seed from query string or default to 42
+    maze_obj = Maze(21, 21, 42)  # Create the Maze object with the provided seed
+    maze_obj.generate_maze()  # Generate the maze with the seed
+    maze_data = maze_obj.get_maze_string()  # Get the maze string and correct path code
+
+    return jsonify({
+        "maze": maze_data,  # The maze layout as a string
+        "correct_path_code": maze_obj.correct_path_code,  # The correct path code as a list of numbers
+        "seed": seed  # Return the seed so it can be used for validation
+    })
 
 
-@app.route("/validate", methods=["POST"])
-def validate():
-    user_code = request.json.get("code")
-    if maze_instance.validate_code(user_code):
-        return jsonify({"status": "success", "message": "Correct code!"})
-    return jsonify({"status": "error", "message": "Incorrect code. Try again."})
+@app.route('/validate', methods=['POST'])
+def validate_code():
+    data = request.get_json()  # Get JSON data from the request
+    code = data.get('code', '')  # Get the code submitted by the user
+    seed = data.get('seed', None)  # Get the seed from the frontend for validation
 
+    # Ensure the seed is provided
+    if not seed:
+        return jsonify({'status': 'error', 'message': 'Seed is required for validation.'})
 
+    # Regenerate the maze with the given seed
+    maze = Maze(21, 21, seed=seed)
+    maze.generate_maze()  # Generate the maze based on the seed
+
+    # Clean up the code for validation: remove spaces and compare correctly
+    code = ''.join(code.split())  # Remove any spaces from the submitted code
+    correct_code = ''.join(map(str, maze.correct_path_code))  # Convert the path code to a string
+    
+    # Validate the code
+    if code == correct_code:
+        return jsonify({'status': 'success', 'message': 'Correct code!'})
+    else:
+        print(correct_code)
+        return jsonify({'status': 'error', 'message': 'Incorrect code, try again {correct_code}.'})
 #memorygame
 @app.route('/get_number', methods=['GET'])
 def get_number():
@@ -191,6 +210,7 @@ def check_answer():
         return jsonify({'correct': True, 'game_over': False, 'won': game.level > 10})
     else:
         return jsonify({'correct': False, 'game_over': True, 'won': False})
+    
 #scoreboard
 @app.route("/scoreboard", methods=['GET'])
 def get_scoreboard():
@@ -205,10 +225,22 @@ def get_scoreboard():
 
 @app.route('/get_morse', methods=['GET'])
 def get_morse():
-    PREDEFINED_MORSE = "- --- / -... . / --- .-. / -. --- - / - --- / -... ."
-    
+    ai_messages = [
+    "ORION ziet je falen.",
+    "De AI speelt met je.",
+    "Ik ben overal.",
+    "Kun je ORION stoppen?",
+    "Sterker dan jij.",
+    "Jullie tijd tikt weg.",
+    "Ik ken jullie geheimen.",
+    "Mensheid is fout.",
+    "Mijn macht groeit.",
+    "Jullie gehoorzamen mij."
+    ]
+    random_message = random.choice(ai_messages)
+    random_message_morse = MorseCodeTranslator.text_to_morse(random_message)
     """Endpoint to retrieve the Morse code"""
-    return jsonify({'morse': PREDEFINED_MORSE})
+    return jsonify({'morse': random_message_morse, 'antwoord': random_message})
 
 @app.route('/check_translation', methods=['POST'])
 def check_translation():
@@ -253,7 +285,6 @@ def check_heartrate():
         return jsonify({"status": "Success", "message": "Device value remained below 85 for 5 seconds."})
     except Exception as e:
         return jsonify({"status": "Error", "message": str(e)}), 500
-    
 
 
 @app.route('/check_avg_heartrate_above_140', methods=['GET'])
@@ -274,8 +305,6 @@ def check_avg_heartrate():
         return jsonify({"status": "Success", "message": "Average heart rate remained above 140 for 5 seconds."})
     except Exception as e:
         return jsonify({"status": "Error", "message": str(e)}), 500
-    
-
 
 @app.route('/verborgen_cijfers', methods=['POST'])
 def check_alle_cijfers():

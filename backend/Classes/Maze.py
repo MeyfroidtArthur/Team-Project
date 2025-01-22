@@ -1,4 +1,5 @@
 import random
+
 class Maze:
     def __init__(self, width, height, seed=None):
         assert width % 2 == 1 and width >= 3, "Width must be an odd number >= 3"
@@ -10,8 +11,10 @@ class Maze:
         self.maze = {}
         self.correct_path = []
         self.correct_path_code = []
+        self.dead_ends = []  # Track dead-end paths for placing decoy numbers
         self.entry = (1, 1)  # Entry point
         self.exit = (width - 2, height - 2)  # Exit point
+        self.visited = set()  # Keep track of visited cells
 
         if seed is not None:
             random.seed(seed)
@@ -28,106 +31,219 @@ class Maze:
                 self.maze[(x, y)] = self.WALL
 
     def generate_maze(self):
-        self._carve_path(self.entry, self.exit)  # Carve a single correct path
-        self._add_fake_paths()  # Add fake paths branching from the correct path
-        self._place_numbers()  # Place numbers along the correct and fake paths
-        self._mark_entry_and_exit()  # Mark entry and exit points
+        self._carve_path(self.entry, self.exit)
+        self._fill_with_deceptive_paths()
+        self._connect_all_walls()
+        self._place_numbers_with_decoys()
+        self._mark_entry_and_exit()
 
     def _carve_path(self, current, goal):
-        """
-        Carve a single valid path from entry to exit using recursive backtracking.
-        """
         x, y = current
         self.maze[(x, y)] = self.EMPTY
         self.correct_path.append((x, y))
+        self.visited.add((x, y))
 
         if current == goal:
             return True
 
-        directions = [(0, -2), (0, 2), (-2, 0), (2, 0)]
-        random.shuffle(directions)
+        # Prioritize directions that lead towards the goal
+        directions = self._prioritize_directions(current, goal)
 
         for dx, dy in directions:
             nx, ny = x + dx, y + dy
             if 1 <= nx < self.width - 1 and 1 <= ny < self.height - 1 and self.maze[(nx, ny)] == self.WALL:
                 if self._can_carve(nx, ny):
-                    self.maze[(x + dx // 2, y + dy // 2)] = self.EMPTY  # Carve connecting hallway
+                    self.maze[(x + dx // 2, y + dy // 2)] = self.EMPTY
+                    self.visited.add((x + dx // 2, y + dy // 2))
                     if self._carve_path((nx, ny), goal):
                         return True
 
-        self.correct_path.pop()  # Backtrack if no path is found
+        self.correct_path.pop()
         return False
 
+    def _prioritize_directions(self, current, goal):
+        """Prioritize directions that lead towards the goal."""
+        x, y = current
+        gx, gy = goal
+        directions = [(0, -2), (0, 2), (-2, 0), (2, 0)]
+        
+        # Score each direction based on distance to goal
+        scored_directions = []
+        for dx, dy in directions:
+            nx, ny = x + dx, y + dy
+            score = abs(gx - nx) + abs(gy - ny)
+            scored_directions.append((score, (dx, dy)))
+        
+        # Sort by score but add some randomness
+        scored_directions.sort()
+        if random.random() < 0.3:  # 30% chance to shuffle
+            random.shuffle(scored_directions)
+        
+        return [d for _, d in scored_directions]
+
+    def _fill_with_deceptive_paths(self):
+        # Create longer deceptive paths
+        for _ in range(max(5, len(self.correct_path) // 2)):
+            start_point = random.choice(self.correct_path[:-1])  # Don't start from exit
+            self._carve_deceptive_path(start_point)
+
+    def _carve_deceptive_path(self, start_point):
+        path = []
+        stack = [(start_point, [])]
+        min_length = 8  # Minimum length for deceptive paths
+        max_length = 12  # Maximum length for deceptive paths
+        
+        while stack and len(path) < max_length:
+            current, current_path = stack.pop()
+            x, y = current
+            
+            if len(current_path) >= min_length:
+                self.dead_ends.append(current)  # Mark as potential spot for decoy number
+            
+            if len(current_path) >= max_length:
+                break
+                
+            directions = [(0, -2), (0, 2), (-2, 0), (2, 0)]
+            random.shuffle(directions)
+            
+            for dx, dy in directions:
+                next_x, next_y = x + dx, y + dy
+                mid_x, mid_y = x + dx // 2, y + dy // 2
+                
+                if (1 <= next_x < self.width - 1 and 
+                    1 <= next_y < self.height - 1 and 
+                    self.maze[(next_x, next_y)] == self.WALL and
+                    (next_x, next_y) != self.exit and
+                    self._can_carve(next_x, next_y)):
+                    
+                    self.maze[(mid_x, mid_y)] = self.EMPTY
+                    self.maze[(next_x, next_y)] = self.EMPTY
+                    self.visited.add((mid_x, mid_y))
+                    self.visited.add((next_x, next_y))
+                    
+                    new_path = current_path + [(next_x, next_y)]
+                    stack.append(((next_x, next_y), new_path))
+                    path = new_path
+                    break
+
+    def _place_numbers_with_decoys(self):
+        # Place numbers on the correct path with more spacing
+        positions = self.correct_path[1:-1]
+        path_length = len(positions)
+        
+        # Ensure more spread out placement on correct path
+        min_spacing = max(3, path_length // 6)  # Minimum spaces between numbers
+        possible_positions = positions[::min_spacing]  # Take every nth position
+        
+        # Select fewer positions for correct path numbers
+        num_correct_numbers = min(5, len(possible_positions))
+        random_positions = random.sample(possible_positions, num_correct_numbers)
+        random_positions.sort(key=lambda pos: self.correct_path.index(pos))
+
+        # Place numbers on correct path
+        for pos in random_positions:
+            number = random.randint(1, 9)
+            self.maze[pos] = str(number)
+            self.correct_path_code.append(number)
+
+        # Place more decoy numbers on dead ends and side paths
+        if self.dead_ends:
+            # Increase number of decoys
+            num_decoys = min(len(self.dead_ends), len(self.correct_path_code) * 2)  # Double the decoys
+            decoy_positions = random.sample(self.dead_ends, num_decoys)
+            
+            used_numbers = set(self.correct_path_code)
+            
+            for pos in decoy_positions:
+                if random.random() < 0.4:  # 40% chance to use a number from correct path
+                    number = random.choice(self.correct_path_code)
+                else:
+                    # Generate a new number that's not in the correct path
+                    available_numbers = [n for n in range(1, 10) if n not in used_numbers]
+                    if available_numbers:
+                        number = random.choice(available_numbers)
+                    else:
+                        number = random.randint(1, 9)
+                
+                self.maze[pos] = str(number)
+
+    def _connect_all_walls(self):
+        """Ensure all walls are connected to at least one other wall."""
+        changes_made = True
+        while changes_made:
+            changes_made = False
+            for x in range(1, self.width - 1):
+                for y in range(1, self.height - 1):
+                    if self.maze[(x, y)] == self.WALL:
+                        if not self._is_wall_connected(x, y):
+                            if self._connect_wall(x, y):
+                                changes_made = True
+
+    def _is_wall_connected(self, x, y):
+        """Check if a wall is connected to at least one other wall."""
+        adjacent = [(0, 1), (0, -1), (1, 0), (-1, 0)]
+        return any(self.maze.get((x + dx, y + dy)) == self.WALL for dx, dy in adjacent)
+
+    def _connect_wall(self, x, y):
+        if (x, y) in self.correct_path:
+            return False
+
+        directions = [
+            (0, 1), (0, -1), (1, 0), (-1, 0),
+            (1, 1), (1, -1), (-1, 1), (-1, -1)
+        ]
+        
+        min_dist = float('inf')
+        best_connection = None
+        
+        for d in range(1, 4):
+            for dx, dy in directions:
+                nx, ny = x + dx * d, y + dy * d
+                if (1 <= nx < self.width - 1 and 
+                    1 <= ny < self.height - 1 and 
+                    self.maze[(nx, ny)] == self.WALL):
+                    dist = abs(dx * d) + abs(dy * d)
+                    if dist < min_dist:
+                        min_dist = dist
+                        best_connection = (nx, ny)
+
+        if best_connection:
+            tx, ty = best_connection
+            path = self._get_connection_path(x, y, tx, ty)
+            
+            if not any(pos in self.correct_path for pos in path):
+                for px, py in path:
+                    if self.maze[(px, py)] == self.EMPTY:
+                        self.maze[(px, py)] = self.WALL
+                return True
+        return False
+
+    def _get_connection_path(self, x1, y1, x2, y2):
+        path = []
+        x, y = x1, y1
+        
+        while (x, y) != (x2, y2):
+            path.append((x, y))
+            if abs(x2 - x) > abs(y2 - y):
+                x += 1 if x2 > x else -1
+            else:
+                y += 1 if y2 > y else -1
+        
+        return path
+
     def _can_carve(self, nx, ny):
-        """
-        Ensure that carving into (nx, ny) does not create loops.
-        """
+        # More restrictive carving to ensure single solution
         empty_neighbors = sum(
             self.maze.get((nx + dx, ny + dy), self.WALL) == self.EMPTY
             for dx, dy in [(0, -1), (0, 1), (-1, 0), (1, 0)]
         )
         return empty_neighbors <= 1
 
-    def _add_fake_paths(self):
-        """
-        Add multiple fake paths branching from the correct path.
-        """
-        # Select a few points along the correct path where fake paths will branch
-        branch_points = random.sample(self.correct_path[1:-1], max(5, len(self.correct_path) // 6))
-
-        for bx, by in branch_points:
-            # Create a fake path that branches out from the correct path
-            self._create_fake_path(bx, by)
-
-    def _create_fake_path(self, bx, by):
-        """
-        Create a fake path that branches from (bx, by) and leads to a dead end.
-        """
-        directions = [(0, -2), (0, 2), (-2, 0), (2, 0)]
-        random.shuffle(directions)
-
-        fake_path_length = random.randint(8, 12)  # Increase the range for longer paths
-        for _ in range(fake_path_length):
-            for dx, dy in directions:
-                nx, ny = bx + dx, by + dy
-                if 1 <= nx < self.width - 1 and 1 <= ny < self.height - 1 and self.maze[(nx, ny)] == self.WALL:
-                    self.maze[(bx + dx // 2, by + dy // 2)] = self.EMPTY  # Carve connecting hallway
-                    self.maze[(nx, ny)] = self.EMPTY  # Fake path step
-
-                    # Randomly place a number on the fake path (low chance)
-                    if random.random() < 0.2:  # 20% chance
-                        self.maze[(nx, ny)] = str(random.randint(1, 9))
-
-                    bx, by = nx, ny
-                    break
-            else:
-                # No valid moves, stop and create a dead end
-                break
-
-    def _place_numbers(self):
-        """
-        Place numbers along the correct path and some fake paths.
-        """
-        positions = self.correct_path[1:-1]  # Exclude entry and exit
-        random_positions = random.sample(positions, max(7, len(positions) // 4))  # Place 7–10 numbers
-        random_positions.sort(key=lambda pos: self.correct_path.index(pos))  # Keep order along the path
-
-        for pos in random_positions:
-            number = random.randint(1, 9)
-            self.maze[pos] = str(number)
-            self.correct_path_code.append(number)
-
     def _mark_entry_and_exit(self):
-        """
-        Mark entry ('E') and exit ('X') points.
-        """
         self.maze[self.entry] = 'E'
         self.maze[self.exit] = 'X'
 
     def get_maze_string(self):
-        """
-        Return a string representation of the maze.
-        """
         maze_str = ""
         for y in range(self.height):
             for x in range(self.width):
@@ -136,7 +252,4 @@ class Maze:
         return maze_str.strip()
 
     def validate_code(self, code):
-        """
-        Validate user input code.
-        """
         return code == ''.join(map(str, self.correct_path_code))
