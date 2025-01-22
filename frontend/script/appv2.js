@@ -5,9 +5,12 @@ const socketio = io(lanIP);
 const urlParams = new URLSearchParams(window.location.search);
 const gameID = urlParams.get("SessionId");
 let hartslag = {}
-let gamegoing = false;
+let gamedone = true;
 let game = 0;
 let games = [0,1,2,3,4,5,6,7,8,9];
+let antwoord = "";
+let antwoordSpeler = "";
+let dataget = false;
 
 const Instellingen = (data) => {
   window.location.href = `instellingen.html?SessionId=${data.SessionId}`;
@@ -79,6 +82,7 @@ const CreateUser = (data) => {
     );
   }
 };
+
 const GetSession = () => {
   const url = `http://${lanIP}/api/v1/session/${SessionId}`;
   handleData(url, ShowSession, (error) => {
@@ -214,6 +218,7 @@ const ListenToStart = () => {
     }
   });
 };
+
 const HandleDataPlace = (data) => {};
 
 const ListenToHeart = (devices) => {
@@ -221,7 +226,7 @@ const ListenToHeart = (devices) => {
   for (const device of devices.Devices) {
     spelerdevices += `<div class="c-footer__player">
             <p class="c-bold--player">${device.name}</p>
-            <div class="c-heartrate c-heartrate--red">
+            <div data-hartslagID ="${device.deviceID}" class="c-heartrate">
                 <p data-hartslag="${device.deviceID}" class="c-heartrate__bpm">0 bpm</p>
                 <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -236,7 +241,6 @@ const ListenToHeart = (devices) => {
   const speler = document.querySelector(".c-footer");
   speler.innerHTML = spelerdevices;
   socketio.on("BF2_HeartRate", (data) => {
-    console.log(data);
     const bpm = document.querySelector(`[data-hartslag="${data.Device}"]`);
     hartslag[data.Device] = data.Heart_rate;
     bpm.innerHTML = `${data.Heart_rate} bpm`;
@@ -268,34 +272,211 @@ const StartTimer = () => {
   }, 1000);
 }
 
-const SelectGame = () =>{
-  if (gamegoing == false){
-    gamegoing = true;
-    console.log(game);
+const MorseCode = (data) => {
+  antwoord = data.antwoord.toLowerCase();
+  console.log(antwoord);
+  const morse = document.querySelector(".js-morscode");
+  morse.innerHTML = data.morse;
+  dataget = true;
+}
 
-    const currentLevelElement = document.querySelector(`[data-game="${game}"]`);
-    if (currentLevelElement) {
-      currentLevelElement.classList.remove('u-game__hidden');
-    }
+const SelectGame = () => {
+  if(gamedone == true){
+  const currentGameElement = document.querySelector(`[data-game="${game}"]`);
 
-    for (let i = 0; i <= game; i++) {
-      const levelElement = document.querySelector(`.c-progressbar__bar[data-GameData="${i}"]`);
-      if (levelElement) {
-        levelElement.classList.add('c-progressbar__bar--checked');
+  if (currentGameElement) {
+    currentGameElement.classList.remove('fadeInFlex');
+    currentGameElement.classList.add('fadeOutFlex');
+    setTimeout(() => {
+      currentGameElement.classList.add('u-game__hidden');
+    }, 1000); // Match the duration of the fadeOutFlex animation
+  }
+
+  game += 1;
+
+  const nextGameElement = document.querySelector(`[data-game="${game}"]`);
+  if (nextGameElement) {
+    nextGameElement.classList.remove('u-game__hidden', 'fadeOutFlex');
+    nextGameElement.classList.add('fadeInFlex');
+  }
+
+  const progressBar = document.querySelector(`.c-progressbar__bar[data-GameDone="${game}"]`);
+  if (progressBar) {
+    progressBar.classList.add('c-progressbar__bar--checked');
+  }
+  gamedone = false;
+  }
+  switch (game) {
+    case 1:
+      Game0();
+      break;
+    case 2:
+      if(dataget == false){
+        const url = `http://${lanIP}/api/v1/morse`;
+        handleData(url, MorseCode, (error) => {
+          console.error("Error fetching morse:", error), 'GET';
+        })
+      }
+      if(dataget == true){
+        Game1();
+      }
+      break;
+    case 3:
+      Game2();
+      break;
+    case 4:
+      
+      if(dataget == true){     
+        Game3();
+      }
+      break;
+    case 5:
+      Game4();
+      break;
+    case 6:
+      Game5();
+      break;
+    case 7:
+      Game6();
+      break;
+    case 8:
+      Game7();
+      break;
+    case 9:
+      Game8();
+      break;
+    case 10:
+      Game9();
+      break;
+  }
+}
+
+const Game0 = () => {
+  const outOfRange = [];
+
+  for (const [id, value] of Object.entries(hartslag)) {
+    const element = document.querySelector(`[data-hartslagID="${id}"]`);
+    if (value < 110) {
+      outOfRange.push({ id, value });
+      if (element) {
+        element.classList.remove('c-heartrate--green');
+        element.classList.add('c-heartrate--red');
+      }
+    } else {
+      if (element) {
+        element.classList.remove('c-heartrate--red');
+        element.classList.add('c-heartrate--green');
       }
     }
-  };
-  Game1();
-}
-const Game1 = () => {
-  if (Object.values(hartslag).every(value => value > 95 && value < 105)) {
-    console.log("Next game starting!!!!");
-    const currentLevelElement = document.querySelector(`[data-game="${game}"]`);
-    if (currentLevelElement) {
-      currentLevelElement.classList.add('u-game__hidden');
+  }
+
+  if (outOfRange.length === 0) {
+    console.log("hello");
+    gamedone = true;
+    for (const [id, value] of Object.entries(hartslag)) {
+      const element = document.querySelector(`[data-hartslagID="${id}"]`);
+      if (element) {
+        element.classList.remove('c-heartrate--green');
+        element.classList.remove('c-heartrate--red');
+      }
     }
-    game += 1; 
-    gamegoing = false;
+  }
+}
+
+const Game1 = () => {
+  checkHartslag();
+  if (antwoordSpeler == antwoord) {
+    gamedone = true;
+  }
+}
+
+const Game2 = () => {
+  const outOfRange = [];
+
+  for (const [id, value] of Object.entries(hartslag)) {
+    const element = document.querySelector(`[data-hartslagID="${id}"]`);
+    if (value < 95 || value > 105) {
+      outOfRange.push({ id, value });
+      if (element) {
+        element.classList.remove('c-heartrate--green');
+        element.classList.add('c-heartrate--red');
+      }
+    } else {
+      if (element) {
+        element.classList.remove('c-heartrate--red');
+        element.classList.add('c-heartrate--green');
+      }
+    }
+  }
+
+  if (outOfRange.length === 0) {
+    console.log("hello");
+    gamedone = true;
+    for (const [id, value] of Object.entries(hartslag)) {
+      const element = document.querySelector(`[data-hartslagID="${id}"]`);
+      if (element) {
+        element.classList.remove('c-heartrate--green');
+        element.classList.remove('c-heartrate--red');
+      }
+    }
+  }
+}
+const Game3 = () => {
+}
+
+const Game4 = () => {
+}
+
+const Game5 = () => {
+}
+
+const Game6 = () => {
+}
+
+const Game7 = () => {
+}
+
+const Game8 = () => {
+}
+
+const Game9 = () => {
+}
+
+function checkHartslag() {
+    let values = Object.values(hartslag);
+    let avgBPM = values.reduce((a, b) => a + b) / values.length;
+    
+    let newOpacity;
+    if (avgBPM <= 110) {
+        newOpacity = 0;
+    } else if (avgBPM >= 130) {
+        newOpacity = 1;
+    } else {
+        newOpacity = (avgBPM - 110) / 20; // Linear interpolation between 120 and 140
+    }
+    
+    document.querySelector(".c-morsecode__game").style.opacity = newOpacity.toString();
+}
+
+
+
+const ListenToButton = () => {
+    const nextbutton = document.querySelector(".js-next");
+    nextbutton.addEventListener("click", function () {
+    dataget = true;
+  });
+
+  const antwoordButton = document.querySelectorAll(".js-antwoord__button");
+  for (const button of antwoordButton) {
+    button.addEventListener("click", function () {
+      console.log("clicked");
+      const allElements = document.querySelectorAll('.js-antwoord'); 
+      const visibleElements = Array.from(allElements).filter(el => window.getComputedStyle(el).display !== 'none');
+      for (const element of visibleElements) {
+        antwoordSpeler = element.value;
+      }
+      SelectGame();
+    });
   }
 }
 
@@ -314,6 +495,7 @@ const init = () => {
     GetSession();
     GetDevicesGame();
     StartTimer();
+    ListenToButton();
   }
 };
 

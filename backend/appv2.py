@@ -7,6 +7,8 @@ import asyncio
 from threading import Thread
 from Classes.FindBluetooth import BluetoothScanner
 from Classes.ConnectBluetooth import ConnectBluetooth
+import random
+from Classes.Morsecode import MorseCodeTranslator
 
 scanner = BluetoothScanner()
 connect = ConnectBluetooth()
@@ -87,6 +89,26 @@ def createsession():
         if data is None:
             return jsonify({'Sessions': False}), 404
         return jsonify({'Sessions': data}), 200
+    
+@app.route(f"{endpoint}/morse", methods=['GET'])
+def get_morse():
+    ai_messages = [
+    "ORION ziet je falen",
+    "De AI speelt met je",
+    "Ik ben overal",
+    "Kun je ORION stoppen",
+    "Sterker dan jij",
+    "Jullie tijd tikt weg",
+    "Ik ken jullie geheimen",
+    "Mensheid is fout",
+    "Mijn macht groeit",
+    "Jullie gehoorzamen mij"
+    ]
+    random_message = random.choice(ai_messages)
+    random_message_morse = MorseCodeTranslator.text_to_morse(random_message)
+    """Endpoint to retrieve the Morse code"""
+    return jsonify({'morse': random_message_morse, 'antwoord': random_message})
+
 def bluetooth_task():
     print("Bluetooth task started.")
     loop = asyncio.new_event_loop()  # Create a new event loop for this thread

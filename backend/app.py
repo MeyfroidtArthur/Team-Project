@@ -191,6 +191,7 @@ def check_answer():
         return jsonify({'correct': True, 'game_over': False, 'won': game.level > 10})
     else:
         return jsonify({'correct': False, 'game_over': True, 'won': False})
+    
 #scoreboard
 @app.route("/scoreboard", methods=['GET'])
 def get_scoreboard():
@@ -205,10 +206,22 @@ def get_scoreboard():
 
 @app.route('/get_morse', methods=['GET'])
 def get_morse():
-    PREDEFINED_MORSE = "- --- / -... . / --- .-. / -. --- - / - --- / -... ."
-    
+    ai_messages = [
+    "ORION ziet je falen.",
+    "De AI speelt met je.",
+    "Ik ben overal.",
+    "Kun je ORION stoppen?",
+    "Sterker dan jij.",
+    "Jullie tijd tikt weg.",
+    "Ik ken jullie geheimen.",
+    "Mensheid is fout.",
+    "Mijn macht groeit.",
+    "Jullie gehoorzamen mij."
+    ]
+    random_message = random.choice(ai_messages)
+    random_message_morse = MorseCodeTranslator.text_to_morse(random_message)
     """Endpoint to retrieve the Morse code"""
-    return jsonify({'morse': PREDEFINED_MORSE})
+    return jsonify({'morse': random_message_morse, 'antwoord': random_message})
 
 @app.route('/check_translation', methods=['POST'])
 def check_translation():
@@ -253,7 +266,6 @@ def check_heartrate():
         return jsonify({"status": "Success", "message": "Device value remained below 85 for 5 seconds."})
     except Exception as e:
         return jsonify({"status": "Error", "message": str(e)}), 500
-    
 
 
 @app.route('/check_avg_heartrate_above_140', methods=['GET'])
@@ -274,8 +286,6 @@ def check_avg_heartrate():
         return jsonify({"status": "Success", "message": "Average heart rate remained above 140 for 5 seconds."})
     except Exception as e:
         return jsonify({"status": "Error", "message": str(e)}), 500
-    
-
 
 @app.route('/verborgen_cijfers', methods=['POST'])
 def check_alle_cijfers():

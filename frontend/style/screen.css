@@ -2170,13 +2170,32 @@ input::placeholder {
 @keyframes fadeInFlex {
   from {
     opacity: 0;
-    display: none;
   }
   to {
     opacity: 1;
-    display: flex;
   }
 }
+@keyframes fadeOutFlex {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+.fadeOutFlex {
+  display: none;
+  animation: fadeOutFlex 1s backwards;
+}
+
+.fadeInFlex {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fadeInFlex 1s forwards;
+}
+
 .c-loading__back.hidden {
   display: none;
 }
@@ -2224,3 +2243,7 @@ input::placeholder {
   align-items: center;
   gap: 1.5rem;
 }
+
+.c-morsecode__game {
+  opacity: 0%;
+}/*# sourceMappingURL=screen.css.map */
