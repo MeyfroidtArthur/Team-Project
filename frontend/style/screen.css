@@ -2286,20 +2286,6 @@ input::placeholder {
     opacity: 1;
   }
 }
-@keyframes fadeOutFlex {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-  }
-}
-
-.fadeOutFlex {
-  display: none;
-  animation: fadeOutFlex 1s backwards;
-}
-
 .fadeInFlex {
   display: flex;
   flex-direction: column;
@@ -2357,4 +2343,4 @@ input::placeholder {
 
 .c-morsecode__game {
   opacity: 0%;
-}/*# sourceMappingURL=screen.css.map */
+}
