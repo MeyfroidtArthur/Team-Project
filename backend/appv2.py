@@ -9,6 +9,7 @@ from Classes.FindBluetooth import BluetoothScanner
 from Classes.ConnectBluetooth import ConnectBluetooth
 from Classes.Maze import Maze
 from Classes.Memorygame import MemoryGame
+import random
 
 scanner = BluetoothScanner()
 connect = ConnectBluetooth()
@@ -19,6 +20,7 @@ CORS(app)  # Enable CORS for the entire app
 endpoint = '/api/v1'
 socketio = SocketIO(app, cors_allowed_origins="*")
 game = MemoryGame(display_time=3)
+maze_seed = random.randint(1,999)
 
 @app.route('/')
 def info():
@@ -117,42 +119,46 @@ def combined_task():
 #maze begin
 @app.route(f"{endpoint}/maze", methods=["GET"])
 def get_maze():
-    seed = request.args.get('seed', type=int, default=42)  # Get seed from query string or default to 42
-    maze_obj = Maze(21, 21, 42)  # Create the Maze object with the provided seed
-    maze_obj.generate_maze()  # Generate the maze with the seed
-    maze_data = maze_obj.get_maze_string()  # Get the maze string and correct path code
-
+    # Generate a new random seed for each request
+    maze_seed = random.randint(1, 999)
+    
+    # Create and generate the maze with the provided seed
+    maze_obj = Maze(21, 21, maze_seed)
+    maze_obj.generate_maze()
+    
+    maze_data = maze_obj.get_maze_string()
+    
     return jsonify({
-        "maze": maze_data,  # The maze layout as a string
-        "correct_path_code": maze_obj.correct_path_code,  # The correct path code as a list of numbers
-        "seed": seed  # Return the seed so it can be used for validation
+        "maze": maze_data,
+        "correct_path_code": maze_obj.correct_path_code,
+        "seed": maze_seed
     })
-
 
 @app.route(f"{endpoint}/validate", methods=['POST'])
 def validate_code():
-    data = request.get_json()  # Get JSON data from the request
-    code = data.get('code', '')  # Get the code submitted by the user
-    seed = data.get('seed', None)  # Get the seed from the frontend for validation
+    data = request.get_json()
+    code = data.get('code', '')
+    seed = data.get('seed')  # Retrieve the seed from the POST request
 
     # Ensure the seed is provided
-    if not seed:
+    if seed is None:
         return jsonify({'status': 'error', 'message': 'Seed is required for validation.'})
 
-    # Regenerate the maze with the given seed
-    maze = Maze(21, 21, seed=seed)
-    maze.generate_maze()  # Generate the maze based on the seed
+    # Create the maze using the provided seed
+    maze_obj = Maze(21, 21, seed)
+    maze_obj.generate_maze()
 
-    # Clean up the code for validation: remove spaces and compare correctly
-    code = ''.join(code.split())  # Remove any spaces from the submitted code
-    correct_code = ''.join(map(str, maze.correct_path_code))  # Convert the path code to a string
-    
+    # Clean up the submitted code and generate correct code
+    submitted_code = ''.join(str(c) for c in code if str(c).isdigit())
+    correct_code = ''.join(str(n) for n in maze_obj.correct_path_code)
+    print(correct_code)
     # Validate the code
-    if code == correct_code:
-        return jsonify({'status': 'success', 'message': 'Correct code!'})
-    else:
-        print(correct_code)
-        return jsonify({'status': 'error', 'message': 'Incorrect code, try again {correct_code}.'})
+    is_valid = submitted_code == correct_code
+    
+    return jsonify({
+        'status': 'success' if is_valid else 'error',
+        'message': 'Correct code!' if is_valid else f'Incorrect code. Please try again.'
+    })
 #maze end
 
 #memorygame begin    

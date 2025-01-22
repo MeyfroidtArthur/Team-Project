@@ -5,19 +5,20 @@ document.addEventListener("DOMContentLoaded", function () {
   const responseElement = document.getElementById("response");
 
   let mazeData = null;
-  let currentSeed = 42; // Store the current seed
+  let currentSeed = null; // Store the current seed
 
   // Fetch the maze from the backend API
   async function fetchMaze() {
     try {
-      const response = await fetch(
-        `http://127.0.0.1:5000/api/v1/maze?seed=${currentSeed}`
-      ); // Send seed in the query string
+      const response = await fetch(`http://127.0.0.1:5000/api/v1/maze`);
       const data = await response.json();
       mazeData = data.maze;
+      currentSeed = data.seed; // Save the seed for later validation
       renderMaze(mazeData);
     } catch (error) {
       console.error("Error fetching maze:", error);
+      responseElement.textContent = "Failed to load maze. Please try again.";
+      responseElement.style.color = "red";
     }
   }
 
@@ -28,8 +29,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     mazeRows.forEach((row) => {
       const rowDiv = document.createElement("div");
+      rowDiv.classList.add("maze-row"); // Optional: Add a class for styling rows
+
       row.split("").forEach((cell) => {
         const cellDiv = document.createElement("div");
+        cellDiv.classList.add("maze-cell"); // Add a general cell class for styling
         const p = document.createElement("p");
 
         if (cell === "E") {
@@ -49,6 +53,7 @@ document.addEventListener("DOMContentLoaded", function () {
         cellDiv.appendChild(p);
         rowDiv.appendChild(cellDiv);
       });
+
       mazeElement.appendChild(rowDiv);
     });
   }
@@ -60,6 +65,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!userCode) {
       responseElement.textContent = "Please enter a code!";
+      responseElement.style.color = "red";
       return;
     }
 
