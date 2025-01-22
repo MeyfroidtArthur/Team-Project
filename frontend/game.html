@@ -7,7 +7,6 @@
     <title>Escapegame</title>
     <link rel="stylesheet" type="text/css" media="screen" href="style/screen.css" />
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <link>
 </head>
 
 <body>
@@ -22,6 +21,20 @@
         </div>
         <div class="c-buttons">
             <a class="c-btn__small o-button-reset js-stop" href="index.html">Stop</a>
+            <a class="c-btn__round">
+                <svg width="30" height="30" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M18.8 5.71022C18.41 5.32022 17.78 5.32022 17.39 5.71022L12.5 10.5902L7.60997 5.70021C7.21997 5.31021 6.58997 5.31021 6.19997 5.70021C5.80997 6.09021 5.80997 6.72022 6.19997 7.11022L11.09 12.0002L6.19997 16.8902C5.80997 17.2802 5.80997 17.9102 6.19997 18.3002C6.58997 18.6902 7.21997 18.6902 7.60997 18.3002L12.5 13.4102L17.39 18.3002C17.78 18.6902 18.41 18.6902 18.8 18.3002C19.19 17.9102 19.19 17.2802 18.8 16.8902L13.91 12.0002L18.8 7.11022C19.18 6.73022 19.18 6.09022 18.8 5.71022Z"
+                        fill="#EEF2FF" />
+                </svg>
+            </a>
+            <p class="c-points"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M19 5H17V3H7V5H5C3.9 5 3 5.9 3 7V8C3 10.55 4.92 12.63 7.39 12.94C8.02 14.44 9.37 15.57 11 15.9V19H7V21H17V19H13V15.9C14.63 15.57 15.98 14.44 16.61 12.94C19.08 12.63 21 10.55 21 8V7C21 5.9 20.1 5 19 5ZM5 8V7H7V10.82C5.84 10.4 5 9.3 5 8ZM12 14C10.35 14 9 12.65 9 11V5H15V11C15 12.65 13.65 14 12 14ZM19 8C19 9.3 18.16 10.4 17 10.82V7H19V8Z"
+                        fill="#4F46E5" />
+                </svg>
+                0 Punten</p>
             <a class="c-btn__round">
                 <svg width="30" height="30" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path
@@ -2212,6 +2225,18 @@
                 </div>
             </div>
             <button class="c-btn__score c-btn__hint js-hint-button">
+            <div class="c-popup-overlay js-popup-overlay"></div>
+            <div class="c-popup js-popup">
+                <div class="c-popup__content">
+                    <h2>Pas op!</h2>
+                    <p>Een hint kost <span class="c-bold--small">100 punten</span>. Wil je doorgaan?</p>
+                    <div class="c-popup__buttons">
+                        <button class="c-btn__hint--pop-up js-back-button">Ga terug</button>
+                        <button class="c-btn__hint--pop-up js-confirm-button">Doorgaan</button>
+                    </div>
+                </div>
+            </div>
+            <button class="c-btn__score c-btn__hint js-hint-button">
                 <span class="icon">
                     <svg width="14" height="19" viewBox="0 0 14 19" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
@@ -2318,7 +2343,7 @@
             </div>
         </div>
     </footer>
-
+    
     <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"
         integrity="sha384-2huaZvOR9iDzHqslqwpR87isEmrfxqyWOF7hr7BY6KG0+hVKLoEXMPUJw3ynWuhO"
         crossorigin="anonymous"></script>
