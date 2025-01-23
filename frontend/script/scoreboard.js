@@ -1,17 +1,16 @@
 document.addEventListener("DOMContentLoaded", function () {
   fetchScoreboard();
 
-      const stopButton = document.querySelector(".c-btn__score");
-      if (stopButton) {
-        stopButton.addEventListener("click", function () {
-          window.location.href = "/frontend/index.html"; // Verwijst naar de indexpagina
-        });
-      }
-
+  const stopButton = document.querySelector(".c-btn__score");
+  if (stopButton) {
+    stopButton.addEventListener("click", function () {
+      window.location.href = "/frontend/index.html"; // Redirects to the index page
+    });
+  }
 
   // Fetch scoreboard data from the backend
   function fetchScoreboard() {
-    fetch("http://127.0.0.1:5000/scoreboard")
+    fetch("http://127.0.0.1:5000/api/v1/scoreboard")
       .then((response) => response.json())
       .then((data) => {
         if (data.Scores) {
@@ -34,24 +33,30 @@ document.addEventListener("DOMContentLoaded", function () {
       const row = document.createElement("tr");
       row.classList.add("table__row");
 
+      // Validate and format session duration to hh:mm:ss
+      const duration = Number(score.sessionDurationInSeconds);
+      const formattedDuration = isNaN(duration)
+        ? "00:00:00"
+        : formatTimeToHHMMSS(duration);
+
       row.innerHTML = `
-                <td class="table__cell">${score.groepName}</td>
-                <td class="table__cell">${formatTime(
-                  score.sessionDurationInSeconds
-                )}</td>
-                <td class="table__cell">${score.score}</td>
-            `;
+        <td class="table__cell">${score.groepName}</td>
+        <td class="table__cell">${formattedDuration}</td>
+        <td class="table__cell">${score.score}</td>
+      `;
       tableBody.appendChild(row);
     });
   }
 
-  // Helper function to format time from seconds to MM:SS
-  function formatTime(seconds) {
-    const minutes = Math.floor(seconds / 60);
+  // Helper function to format time from seconds to HH:MM:SS
+  function formatTimeToHHMMSS(seconds) {
+    const hours = Math.floor(seconds / 3600);
+    const minutes = Math.floor((seconds % 3600) / 60);
     const remainingSeconds = seconds % 60;
-    return `${String(minutes).padStart(
+
+    return `${String(hours).padStart(
       2,
       "0"
-    )}:${String(remainingSeconds).padStart(2, "0")}`;
+    )}:${String(minutes).padStart(2, "0")}:${String(remainingSeconds).padStart(2, "0")}`;
   }
 });

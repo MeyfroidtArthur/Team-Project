@@ -205,10 +205,20 @@ def check_answer():
     else:
         return jsonify({'correct': False, 'game_over': True, 'won': False})
 #memory game end
-
-
-
 #games end
+
+
+#scoreboard
+@app.route(f"{endpoint}/scoreboard", methods=['GET'])
+def get_scoreboard():
+    if request.method == "GET":
+        data = DataRepository.get_scores()
+        if data is None:
+            return jsonify({'Scores': False}), 404
+        return jsonify({'Scores': data}), 200
+    
+
+
 
 if __name__ == '__main__':
     combined_thread = Thread(target=combined_task)

@@ -1,5 +1,5 @@
 from Repositories.Database import Database
-
+from datetime import timedelta
 
 class DataRepository:
     @staticmethod
@@ -68,12 +68,28 @@ class DataRepository:
             print(f"Error updating end time: {e}")
             return False
         
-    #scoreboard
+
     @staticmethod
     def get_scores():
-        sql = "SELECT gps.gameID, s.groepName, TIMESTAMPDIFF(SECOND, s.starttijd, s.eindtijd) AS sessionDurationInSeconds, gps.score FROM teamprojectdb.GamesPerSession gps JOIN teamprojectdb.Sessions s ON gps.sessionID = s.sessionID;"
+        sql = """
+            SELECT 
+                gps.gameID, 
+                s.groepName, 
+                TIMESTAMPDIFF(SECOND, s.starttijd, s.eindtijd) AS sessionDurationInSeconds, 
+                gps.score 
+            FROM 
+                teamprojectdb.GamesPerSession gps 
+            JOIN 
+                teamprojectdb.Sessions s 
+            ON 
+                gps.sessionID = s.sessionID;
+        """
         try:
-            return Database.get_rows(sql)
+            rows = Database.get_rows(sql)
+            # Ensure all values are JSON serializable
+            for row in rows:
+                row['sessionDurationInSeconds'] = int(row['sessionDurationInSeconds']) if row['sessionDurationInSeconds'] is not None else 0
+            return rows
         except Exception as e:
             print(f"Error getting scores: {e}")
             return False
