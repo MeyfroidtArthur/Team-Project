@@ -689,7 +689,7 @@ input::placeholder {
 }
 
 .c-acc__link--active:hover {
-  color: #d0ebff;
+  color: #726ceb;
 }
 
 /*
@@ -938,11 +938,6 @@ input::placeholder {
   gap: 1rem;
 }
 
-.c-form__player {
-  display: flex;
-  gap: 1rem;
-}
-
 .c-form__player--container {
   position: relative;
   display: inline-block;
@@ -1065,6 +1060,70 @@ input::placeholder {
   gap: 1rem;
 }
 
+.c-form__player {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+}
+.c-form__player img {
+  width: 130px;
+  height: 130px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  display: block;
+  border-radius: 50%;
+  border: 4px solid #868e96;
+  cursor: pointer;
+  transition: border-color 0.3s, transform 0.2s;
+}
+.c-form__player img.c-scientist__red {
+  background-color: #ffd3c2;
+}
+.c-form__player img.c-scientist__green {
+  background-color: #e3ffc2;
+}
+.c-form__player img.c-scientist__blue {
+  background-color: #c2f7ff;
+}
+.c-form__player img.c-scientist__yellow {
+  background-color: #fffcc2;
+}
+.c-form__player img.c-scientist__purple {
+  background-color: #f2c2ff;
+}
+.c-form__player img:hover {
+  transform: scale(1.1);
+}
+.c-form__player img.c-is-selected {
+  border-color: #4f46e5;
+}
+
+/*
+  Components: difficulty
+*/
+.c-difficulty__container {
+  display: flex;
+  gap: 1rem;
+}
+
+.c-difficulty__stars {
+  display: flex;
+  background-color: #eef2ff;
+  border-radius: 2.2857142857rem;
+  padding: 0.2857142857rem 0.5714285714rem;
+}
+
+.c-difficulty__option {
+  cursor: pointer;
+}
+.c-difficulty__option:hover {
+  fill: #726ceb;
+}
+.c-difficulty__option--selected {
+  fill: #726ceb;
+}
+
 /*
   Components: svg
 */
@@ -1150,6 +1209,10 @@ input::placeholder {
 }
 .c-btn--white:hover {
   cursor: pointer;
+}
+.c-btn--settings {
+  padding: 1.1428571429rem 8rem;
+  font-size: 1.2rem;
 }
 
 .c-btn__small {
@@ -1496,6 +1559,19 @@ input::placeholder {
 @media (max-height: 950px) {
   .c-main {
     gap: 0.5rem;
+  }
+}
+.c-main--settings {
+  gap: 4rem;
+}
+@media (max-height: 900px) {
+  .c-main--settings {
+    gap: 3rem;
+  }
+}
+@media (max-height: 800px) {
+  .c-main--settings {
+    gap: 2rem;
   }
 }
 
@@ -1873,7 +1949,7 @@ input::placeholder {
 }
 
 .c-timeline__icon--advanced {
-  background-color: #d0ebff;
+  background-color: #726ceb;
   color: #1c7ed6;
 }
 

@@ -25,17 +25,103 @@
     </header>
 
     <div class="c-container__main--nofooter">
-        <main class="c-main">
-            <p class="c-bold--big">Geef je groepsnaam in</p>
-                <input type="text" class="c-input js-antwoord" name="groepsnaam" required placeholder="Groepsnaam"/>
-            <p class="c-bold--big" >Selecteer de moeilijkheidsgraad</p>
-            <form class="c-form">
-                <p class="c-bold--big">Selecteer de hartslagmeters</p>
-                <div class="c-form__player js-form__player">
+        <main class="c-main c-main--settings">
+            <div class="c-form">
+                <h5>Geef je groepsnaam in</h5>
+                <div class="c-form__register"><input type="text" class="c-input js-antwoord" name="groepsnaam" required
+                        placeholder="Groepsnaam" /></div>
+            </div>
+            <div class="c-form">
+                <h5>Selecteer de moeilijkheidsgraad</h5>
+                <div class="c-difficulty__container">
+                    <div>
+                        <svg class="c-difficulty__option c-difficulty__option--selected" data-star="1" width="125"
+                            height="125" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M68.65 17.5502L77.45 35.1502C78.65 37.6002 81.85 39.9502 84.55 40.4002L100.5 43.0502C110.7 44.7502 113.1 52.1502 105.75 59.4502L93.35 71.8502C91.25 73.9502 90.1 78.0002 90.75 80.9002L94.3 96.2502C97.1 108.4 90.65 113.1 79.9 106.75L64.95 97.9002C62.25 96.3002 57.8 96.3002 55.05 97.9002L40.1 106.75C29.4 113.1 22.9 108.35 25.7 96.2502L29.25 80.9002C29.9 78.0002 28.75 73.9502 26.65 71.8502L14.25 59.4502C6.94997 52.1502 9.29997 44.7502 19.5 43.0502L35.45 40.4002C38.1 39.9502 41.3 37.6002 42.5 35.1502L51.3 17.5502C56.1 8.0002 63.9 8.0002 68.65 17.5502Z"
+                                stroke="#4F46E5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <div class="c-difficulty__stars">
+                            <svg width="25" height="25" viewBox="0 0 120 120" fill="#4f46e5"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M68.65 17.5502L77.45 35.1502C78.65 37.6002 81.85 39.9502 84.55 40.4002L100.5 43.0502C110.7 44.7502 113.1 52.1502 105.75 59.4502L93.35 71.8502C91.25 73.9502 90.1 78.0002 90.75 80.9002L94.3 96.2502C97.1 108.4 90.65 113.1 79.9 106.75L64.95 97.9002C62.25 96.3002 57.8 96.3002 55.05 97.9002L40.1 106.75C29.4 113.1 22.9 108.35 25.7 96.2502L29.25 80.9002C29.9 78.0002 28.75 73.9502 26.65 71.8502L14.25 59.4502C6.94997 52.1502 9.29997 44.7502 19.5 43.0502L35.45 40.4002C38.1 39.9502 41.3 37.6002 42.5 35.1502L51.3 17.5502C56.1 8.0002 63.9 8.0002 68.65 17.5502Z"
+                                    stroke="#4F46E5" stroke-width="5.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <svg class="c-difficulty__option c-difficulty__option--selected" data-star="2" width="125"
+                            height="125" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M68.65 17.5502L77.45 35.1502C78.65 37.6002 81.85 39.9502 84.55 40.4002L100.5 43.0502C110.7 44.7502 113.1 52.1502 105.75 59.4502L93.35 71.8502C91.25 73.9502 90.1 78.0002 90.75 80.9002L94.3 96.2502C97.1 108.4 90.65 113.1 79.9 106.75L64.95 97.9002C62.25 96.3002 57.8 96.3002 55.05 97.9002L40.1 106.75C29.4 113.1 22.9 108.35 25.7 96.2502L29.25 80.9002C29.9 78.0002 28.75 73.9502 26.65 71.8502L14.25 59.4502C6.94997 52.1502 9.29997 44.7502 19.5 43.0502L35.45 40.4002C38.1 39.9502 41.3 37.6002 42.5 35.1502L51.3 17.5502C56.1 8.0002 63.9 8.0002 68.65 17.5502Z"
+                                stroke="#4F46E5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <div class="c-difficulty__stars">
+                            <svg width="25" height="25" viewBox="0 0 120 120" fill="#4f46e5"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M68.65 17.5502L77.45 35.1502C78.65 37.6002 81.85 39.9502 84.55 40.4002L100.5 43.0502C110.7 44.7502 113.1 52.1502 105.75 59.4502L93.35 71.8502C91.25 73.9502 90.1 78.0002 90.75 80.9002L94.3 96.2502C97.1 108.4 90.65 113.1 79.9 106.75L64.95 97.9002C62.25 96.3002 57.8 96.3002 55.05 97.9002L40.1 106.75C29.4 113.1 22.9 108.35 25.7 96.2502L29.25 80.9002C29.9 78.0002 28.75 73.9502 26.65 71.8502L14.25 59.4502C6.94997 52.1502 9.29997 44.7502 19.5 43.0502L35.45 40.4002C38.1 39.9502 41.3 37.6002 42.5 35.1502L51.3 17.5502C56.1 8.0002 63.9 8.0002 68.65 17.5502Z"
+                                    stroke="#4F46E5" stroke-width="5.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <svg width="25" height="25" viewBox="0 0 120 120" fill="#4f46e5"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M68.65 17.5502L77.45 35.1502C78.65 37.6002 81.85 39.9502 84.55 40.4002L100.5 43.0502C110.7 44.7502 113.1 52.1502 105.75 59.4502L93.35 71.8502C91.25 73.9502 90.1 78.0002 90.75 80.9002L94.3 96.2502C97.1 108.4 90.65 113.1 79.9 106.75L64.95 97.9002C62.25 96.3002 57.8 96.3002 55.05 97.9002L40.1 106.75C29.4 113.1 22.9 108.35 25.7 96.2502L29.25 80.9002C29.9 78.0002 28.75 73.9502 26.65 71.8502L14.25 59.4502C6.94997 52.1502 9.29997 44.7502 19.5 43.0502L35.45 40.4002C38.1 39.9502 41.3 37.6002 42.5 35.1502L51.3 17.5502C56.1 8.0002 63.9 8.0002 68.65 17.5502Z"
+                                    stroke="#4F46E5" stroke-width="5.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <svg class="c-difficulty__option" data-star="3" width="125" height="125" viewBox="0 0 120 120"
+                            fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M68.65 17.5502L77.45 35.1502C78.65 37.6002 81.85 39.9502 84.55 40.4002L100.5 43.0502C110.7 44.7502 113.1 52.1502 105.75 59.4502L93.35 71.8502C91.25 73.9502 90.1 78.0002 90.75 80.9002L94.3 96.2502C97.1 108.4 90.65 113.1 79.9 106.75L64.95 97.9002C62.25 96.3002 57.8 96.3002 55.05 97.9002L40.1 106.75C29.4 113.1 22.9 108.35 25.7 96.2502L29.25 80.9002C29.9 78.0002 28.75 73.9502 26.65 71.8502L14.25 59.4502C6.94997 52.1502 9.29997 44.7502 19.5 43.0502L35.45 40.4002C38.1 39.9502 41.3 37.6002 42.5 35.1502L51.3 17.5502C56.1 8.0002 63.9 8.0002 68.65 17.5502Z"
+                                stroke="#4F46E5" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                        <div class="c-difficulty__stars">
+                            <svg width="25" height="25" viewBox="0 0 120 120" fill="#4f46e5"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M68.65 17.5502L77.45 35.1502C78.65 37.6002 81.85 39.9502 84.55 40.4002L100.5 43.0502C110.7 44.7502 113.1 52.1502 105.75 59.4502L93.35 71.8502C91.25 73.9502 90.1 78.0002 90.75 80.9002L94.3 96.2502C97.1 108.4 90.65 113.1 79.9 106.75L64.95 97.9002C62.25 96.3002 57.8 96.3002 55.05 97.9002L40.1 106.75C29.4 113.1 22.9 108.35 25.7 96.2502L29.25 80.9002C29.9 78.0002 28.75 73.9502 26.65 71.8502L14.25 59.4502C6.94997 52.1502 9.29997 44.7502 19.5 43.0502L35.45 40.4002C38.1 39.9502 41.3 37.6002 42.5 35.1502L51.3 17.5502C56.1 8.0002 63.9 8.0002 68.65 17.5502Z"
+                                    stroke="#4F46E5" stroke-width="5.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <svg width="25" height="25" viewBox="0 0 120 120" fill="#4f46e5"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M68.65 17.5502L77.45 35.1502C78.65 37.6002 81.85 39.9502 84.55 40.4002L100.5 43.0502C110.7 44.7502 113.1 52.1502 105.75 59.4502L93.35 71.8502C91.25 73.9502 90.1 78.0002 90.75 80.9002L94.3 96.2502C97.1 108.4 90.65 113.1 79.9 106.75L64.95 97.9002C62.25 96.3002 57.8 96.3002 55.05 97.9002L40.1 106.75C29.4 113.1 22.9 108.35 25.7 96.2502L29.25 80.9002C29.9 78.0002 28.75 73.9502 26.65 71.8502L14.25 59.4502C6.94997 52.1502 9.29997 44.7502 19.5 43.0502L35.45 40.4002C38.1 39.9502 41.3 37.6002 42.5 35.1502L51.3 17.5502C56.1 8.0002 63.9 8.0002 68.65 17.5502Z"
+                                    stroke="#4F46E5" stroke-width="5.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                            <svg width="25" height="25" viewBox="0 0 120 120" fill="#4f46e5"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                    d="M68.65 17.5502L77.45 35.1502C78.65 37.6002 81.85 39.9502 84.55 40.4002L100.5 43.0502C110.7 44.7502 113.1 52.1502 105.75 59.4502L93.35 71.8502C91.25 73.9502 90.1 78.0002 90.75 80.9002L94.3 96.2502C97.1 108.4 90.65 113.1 79.9 106.75L64.95 97.9002C62.25 96.3002 57.8 96.3002 55.05 97.9002L40.1 106.75C29.4 113.1 22.9 108.35 25.7 96.2502L29.25 80.9002C29.9 78.0002 28.75 73.9502 26.65 71.8502L14.25 59.4502C6.94997 52.1502 9.29997 44.7502 19.5 43.0502L35.45 40.4002C38.1 39.9502 41.3 37.6002 42.5 35.1502L51.3 17.5502C56.1 8.0002 63.9 8.0002 68.65 17.5502Z"
+                                    stroke="#4F46E5" stroke-width="5.5" stroke-linecap="round"
+                                    stroke-linejoin="round" />
+                            </svg>
+                        </div>
+                    </div>
                 </div>
+            </div>
+
+            <form class="c-form">
+                <h5>Selecteer de wetenschappers die meedoen</h5>
+                <div class="c-form__player js-form__player">
+                    <img class="c-scientist__red c-is-selected" src="images/Scientist_red.png">
+                    <img class="c-scientist__green" src="images/Scientist_green.png">
+                    <img class="c-scientist__blue c-is-selected" src="images/Scientist_lightblue.png">
+                    <img class="c-scientist__yellow" src="images/Scientist_yellow.png">
+                    <img class="c-scientist__purple" src="images/Scientist_purple.png">
+                </div>
+                <p>Aan het verbinden, een momentje...</p>
             </form>
             <div class="c-form__settings">
-                <button type="submit" class="c-btn js-start__game">Start</button>
+                <button type="submit" class="c-btn c-btn--settings js-start__game">Start</button>
                 <p>Minimum 2 spelers</p>
             </div>
         </main>

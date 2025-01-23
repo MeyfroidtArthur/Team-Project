@@ -42,7 +42,7 @@ $color-text-lighter: $oc-gray-6;
 $color-primary: #4f46e5;
 $color-primary-light: #eef2ff;
 $color-primary-lighter: #6159e8;
-$color-primary-lightest: $oc-blue-1;
+$color-primary-lightest: #726ceb;
 $color-primary-dark: $oc-blue-7;
 
 $color-border: $oc-gray-3;
@@ -1072,11 +1072,6 @@ input::placeholder {
 //   // width: 100%;
 // }
 
-.c-form__player {
-  display: flex;
-  gap: 1rem;
-}
-
 .c-form__player--container {
   position: relative;
   display: inline-block;
@@ -1200,6 +1195,73 @@ input::placeholder {
   text-align: center;
   gap: 1rem;
 }
+
+.c-form__player {
+  display: flex;
+  justify-content: center; // Zorg dat de hele rij gecentreerd is
+  align-items: center; // Verticaal centreren als de hoogte verschilt
+  gap: 1rem;
+
+  img {
+    width: 130px;
+    height: 130px;
+    object-fit: cover; // Zorg dat de afbeelding mooi past zonder vervorming
+    display: block; // Verwijder mogelijke inline whitespace
+    border-radius: 50%;
+    border: 4px solid $oc-gray-6;
+    cursor: pointer;
+    transition: border-color 0.3s, transform 0.2s;
+    &.c-scientist__red {
+      background-color: #ffd3c2;
+    }
+    &.c-scientist__green {
+      background-color: #e3ffc2;
+    }
+    &.c-scientist__blue {
+      background-color: #c2f7ff;
+    }
+    &.c-scientist__yellow {
+      background-color: #fffcc2;
+    }
+    &.c-scientist__purple {
+      background-color: #f2c2ff;
+    }
+
+    &:hover {
+      transform: scale(1.1);
+    }
+
+    &.c-is-selected {
+      border-color: $color-primary;
+    }
+  }
+}
+
+/*
+  Components: difficulty
+*/
+.c-difficulty__container {
+  display: flex;
+  gap: 1rem;
+}
+
+.c-difficulty__stars {
+  display: flex;
+  background-color: $color-primary-light;
+  border-radius: $space-l;
+  padding: $space-xxxs $space-xxs;
+}
+
+.c-difficulty__option {
+  cursor: pointer;
+  &:hover{
+    fill: $color-primary-lightest;
+  }
+  &--selected {
+    fill: $color-primary-lightest;
+  }
+}
+
 /*
   Components: svg
 */
@@ -1295,6 +1357,10 @@ input::placeholder {
     &:hover {
       cursor: pointer;
     }
+  }
+  &--settings{
+    padding: $space-s 8rem;
+    font-size: 1.2rem;
   }
 }
 
@@ -1615,12 +1681,12 @@ input::placeholder {
   height: calc(100vh - 84px);
 }
 
-.c-index__image{
- width: 500px;
- @media (max-height: 900px) {
+.c-index__image {
+  width: 500px;
+  @media (max-height: 900px) {
     width: 400px;
   }
-   @media (max-height: 800px) {
+  @media (max-height: 800px) {
     width: 350px;
   }
 }
@@ -1637,6 +1703,15 @@ input::placeholder {
   margin-right: auto;
   @media (max-height: 950px) {
     gap: 0.5rem;
+  }
+  &--settings {
+    gap: 4rem;
+    @media (max-height: 900px) {
+     gap: 3rem;
+  }
+      @media (max-height: 800px) {
+     gap: 2rem;
+  }
   }
 }
 
