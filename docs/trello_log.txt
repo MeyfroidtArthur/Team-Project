@@ -89,7 +89,7 @@ arthur backend en frontend fusing = 0
 
 dag 2
 
-yoran Backend Hint, Image voor escapegame 8 = 2
+yoran Backend Hint, Image voor escapegame, design fix 8 = 2
 
 jakub = Fix doolhof = 1
 
