@@ -291,23 +291,23 @@ if (backButton) {
   });
 }
 
-// Show the hint content and close the popup after showing it
-if (confirmButton) {
-  confirmButton.addEventListener("click", () => {
-    const popupContent = popup.querySelector(".c-popup__content");
-    popupContent.innerHTML = `
-      <h2>Hier is je hint!</h2>
-       <p>${hint}</p>
-      <button class="c-btn__hint--pop-up js-close-popup">Sluiten</button>
-    `;
+// // Show the hint content and close the popup after showing it
+// if (confirmButton) {
+//   confirmButton.addEventListener("click", () => {
+//     const popupContent = popup.querySelector(".c-popup__items");
+//     popupContent.innerHTML = `
+//       <h3>Hifer is je hint!</h3>
+//        <p>${hint}</p>
+//       <button class="c-btn__hint--pop-up js-close-popup">Sluiten</button>
+//     `;
 
-    // Close the popup when the "Sluiten" button is clicked
-    const closePopupButton = popup.querySelector(".js-close-popup");
-    closePopupButton.addEventListener("click", () => {
-      closePopup();
-    });
-  });
-}
+//     // Close the popup when the "Sluiten" button is clicked
+//     const closePopupButton = popup.querySelector(".js-close-popup");
+//     closePopupButton.addEventListener("click", () => {
+//       closePopup();
+//     });
+//   });
+// }
 
 // Close popup when the overlay is clicked
 if (popupOverlay) {
@@ -336,10 +336,10 @@ const addHint = () => {
 
     if (confirmButton) {
       confirmButton.addEventListener("click", () => {
-        const popupContent = popup.querySelector(".c-popup__content");
+        const popupContent = popup.querySelector(".c-popup__items");
         const hint = gameHints[gameID];
         popupContent.innerHTML = `
-          <h2>Hier is je hint!</h2>
+          <h2 class="c-popup__title">Hier is je hint!</h2>
           <p>${hint}</p>
           <button class="c-btn__hint--pop-up js-close-popup">Sluiten</button>
         `;

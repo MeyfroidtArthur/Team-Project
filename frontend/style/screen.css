@@ -84,7 +84,7 @@ h4,
 h5,
 h6,
 strong {
-  color: #212529;
+  color: #343a40;
   font-weight: 600;
 }
 
@@ -122,6 +122,7 @@ h6 {
   font-size: 1.2rem;
   line-height: 1.7142857143rem;
   margin-bottom: 0;
+  width: 50%;
 }
 
 p,
@@ -445,6 +446,7 @@ input::placeholder {
   margin-bottom: 0;
   font-size: 1.3rem;
   font-weight: bold;
+  color: #343a40;
 }
 
 .c-logo__link {
@@ -492,7 +494,18 @@ input::placeholder {
   border: 2px solid #4f46e5;
   color: #4f46e5;
   border-radius: 0.5714285714rem;
-  padding: 0.2857142857rem 1.7142857143rem;
+  padding: 0.1rem 0.8571428571rem;
+}
+
+@media (max-width: 950px) {
+  .c-bpm_text {
+    font-size: 2.074rem;
+  }
+}
+@media (max-width: 800px) {
+  .c-bpm_text {
+    font-size: 1.728rem;
+  }
 }
 
 .c-bold {
@@ -616,6 +629,11 @@ input::placeholder {
 .c-orion {
   width: 300px;
 }
+@media (max-height: 900px) {
+  .c-orion {
+    width: 200px;
+  }
+}
 
 /*
   Components: account
@@ -700,6 +718,11 @@ input::placeholder {
   background-color: #eef2ff;
   z-index: 0; /* Zorgt ervoor dat de progressbalk achter het hartje blijft */
 }
+@media (max-width: 700px) {
+  .c-progressbar .c-progressbar__bar {
+    padding: 0.2857142857rem 1.7142857143rem;
+  }
+}
 .c-progressbar .c-progressbar__bar--checked {
   background-color: #4f46e5;
 }
@@ -737,6 +760,7 @@ input::placeholder {
   Components: c-footer
 */
 .c-footer {
+  position: absolute;
   bottom: 0;
   left: 0;
   right: 0;
@@ -752,6 +776,45 @@ input::placeholder {
   flex-direction: column;
   align-items: center;
   gap: 1rem;
+}
+
+.c-footer__player__content {
+  position: relative;
+}
+.c-footer__player__content svg {
+  display: block;
+}
+@media (max-width: 950px) {
+  .c-footer__player__content svg {
+    width: 149px !important;
+    height: 130px !important;
+  }
+}
+@media (max-width: 800px) {
+  .c-footer__player__content svg {
+    width: 120px !important;
+    height: 105px !important;
+  }
+}
+.c-footer__player__content__text {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.c-footer__player__content__text h2 {
+  color: #343a40;
+}
+.c-footer__player__content__text p {
+  color: #343a40;
+}
+
+.c-bpm--low {
+  color: #e03131 !important;
 }
 
 /*
@@ -771,13 +834,9 @@ input::placeholder {
 .c-popup {
   display: none;
   position: fixed;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 300px;
   background-color: white;
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
-  border-radius: 10px;
+  border-radius: 2.2857142857rem;
   z-index: 11;
   text-align: center;
 }
@@ -785,17 +844,65 @@ input::placeholder {
 .c-popup__content {
   padding: 2.2857142857rem;
   display: flex;
-  flex-direction: column;
-  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  flex-direction: row;
+  width: 775px;
+  height: 500px;
+}
+@media (max-height: 800px) {
+  .c-popup__content {
+    height: 400px;
+  }
+}
+@media (max-width: 900px) {
+  .c-popup__content {
+    width: 675px;
+  }
 }
 
 .c-popup__buttons {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.c-popup__items {
+  width: 370px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.c-popup__image {
+  width: 325px;
+}
+@media (max-height: 800px) {
+  .c-popup__image {
+    width: 243.75px;
+  }
+}
+@media (max-width: 900px) {
+  .c-popup__image {
+    width: 243.75px;
+  }
+}
+
+@media (max-height: 800px) {
+  .c-popup__title {
+    font-size: 2.074rem;
+  }
+}
+@media (max-width: 900px) {
+  .c-popup__title {
+    font-size: 2.074rem;
+  }
 }
 
 .c-btn__hint--pop-up {
-  padding: 0.8571428571rem 1.7142857143rem;
+  padding: 0.8571428571rem 3.4285714286rem;
   border: none;
   border-radius: 2.2857142857rem;
   cursor: pointer;
@@ -1321,11 +1428,21 @@ input::placeholder {
   The main component is used to display the center of the site
 */
 .c-container__main {
-  height: calc(100vh - 84px - 210px);
+  height: calc(100vh - 84px - 182px);
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+}
+@media (max-width: 950px) {
+  .c-container__main {
+    height: calc(100vh - 84px - 159px);
+  }
+}
+@media (max-width: 800px) {
+  .c-container__main {
+    height: calc(100vh - 84px - 134px);
+  }
 }
 
 .c-container__main--nofooter {
@@ -1348,11 +1465,15 @@ input::placeholder {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  width: 100%; /* Ensure it doesn't go beyond full width */
+  width: 100%;
   gap: 1.5rem;
-  max-width: 1000px; /* Control the max width of the content */
-  margin-left: auto; /* Center horizontally */
-  margin-right: auto; /* Center horizontally */
+  margin-left: auto;
+  margin-right: auto;
+}
+@media (max-height: 950px) {
+  .c-main {
+    gap: 0.5rem;
+  }
 }
 
 /*
@@ -1388,6 +1509,7 @@ input::placeholder {
   border: 2px solid #868e96;
   /* Voeg een rand toe voor visuele scheiding */
   width: 100%;
+  height: 50px;
   /* Zorg ervoor dat het invoerveld de volledige breedte inneemt */
   box-sizing: border-box;
   /* Zorg ervoor dat de padding en de rand de breedte niet vergroten */
