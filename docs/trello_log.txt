@@ -107,11 +107,13 @@ arthur = puzzel
 
 dag 4
 
-yoran
+yoran, nieuw design implementatie = 1
 
-jakub
+jakub reaserch for hosting webapp, in leverdocumenten fixn en scoreboard api verbeteren = 3
 
-arthur
+arthur = maze en memory = 2
+
+=6
 
 dag 5
 
