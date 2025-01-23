@@ -245,6 +245,9 @@ h6 {
   margin-bottom: 0;
   width: 50%;
 }
+p {
+  color: $oc-gray-8;
+}
 
 p,
 ol,
@@ -712,6 +715,9 @@ input::placeholder {
     justify-content: space-between;
     position: static;
   }
+  &--noborder {
+    border: none;
+  }
 }
 
 .c-header__user {
@@ -1016,8 +1022,8 @@ input::placeholder {
   @media (max-height: 800px) {
     width: 243.75px;
   }
-   @media (max-width: 900px) {
-   width: 243.75px;
+  @media (max-width: 900px) {
+    width: 243.75px;
   }
 }
 
@@ -1237,6 +1243,10 @@ input::placeholder {
 
   @include mq(bp1, max) {
     width: auto;
+  }
+  p {
+    color: white;
+    font-size: 1.2rem;
   }
 
   &--white {
@@ -1598,11 +1608,21 @@ input::placeholder {
   justify-content: center;
   position: relative;
 }
-.c-main-container {
+.c-main__index--container {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
+  height: calc(100vh - 84px);
+}
+
+.c-index__image{
+ width: 500px;
+ @media (max-height: 900px) {
+    width: 400px;
+  }
+   @media (max-height: 800px) {
+    width: 350px;
+  }
 }
 
 .c-main {
@@ -1641,8 +1661,8 @@ input::placeholder {
   display: flex;
   align-items: center;
   flex-direction: column;
-  gap: 1rem;
-  width: 650px;
+  gap: 2rem;
+  width: 500px;
   @include mq(bp1, max) {
     width: 50%;
   }
