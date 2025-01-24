@@ -1138,11 +1138,18 @@ input::placeholder {
     input[type="checkbox"] {
       display: none; // Verberg de checkbox
     }
-
-
     // Gebruik de `:checked`-status van de `input` om de img te beïnvloeden
     input[type="checkbox"]:checked ~ img {
       border-color: $color-primary; // Paarse border bij selectie
+    }
+
+     // Radio-specifieke styling
+    input[type="radio"] {
+      display: none; // Verberg de radio button
+    }
+
+    input[type="radio"]:checked + img {
+      border-color: $color-primary; // Gebruik een andere kleur voor radio buttons (optioneel)
     }
   }
 }

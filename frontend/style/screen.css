@@ -1010,6 +1010,12 @@ input::placeholder {
 .c-form__player .c-player__option input[type=checkbox]:checked ~ img {
   border-color: #4f46e5;
 }
+.c-form__player .c-player__option input[type=radio] {
+  display: none;
+}
+.c-form__player .c-player__option input[type=radio]:checked + img {
+  border-color: #4f46e5;
+}
 
 /*
   Components: c-player_checkbox
