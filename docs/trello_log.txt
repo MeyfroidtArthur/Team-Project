@@ -117,7 +117,7 @@ arthur = maze en memory = 2
 
 dag 5
 
-yoran
+yoran popup connection error, radio buttons en checkboxes implemented, responsivnes
 
 jakub
 

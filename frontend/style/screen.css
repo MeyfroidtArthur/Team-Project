@@ -60,6 +60,13 @@ html {
   scroll-behavior: smooth;
 }
 
+body {
+  user-select: none; /* Disables text and element selection */
+  -webkit-user-select: none; /* For WebKit-based browsers like Chrome, Safari */
+  -moz-user-select: none; /* For Firefox */
+  -ms-user-select: none; /* For older versions of Edge */
+}
+
 /*
     Customize the background color and color to match your design.
 */
@@ -787,6 +794,14 @@ input::placeholder {
     transform: rotate(360deg);
   }
 }
+/*
+  Components: c-number__error
+*/
+.c-number__error {
+  background-color: #ffe3e3;
+  border-radius: 100px;
+}
+
 /*
   Components: c-heartrate
 */

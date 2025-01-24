@@ -184,6 +184,13 @@ html {
   // background-color: #edf2f5;
 }
 
+body {
+  user-select: none; /* Disables text and element selection */
+  -webkit-user-select: none; /* For WebKit-based browsers like Chrome, Safari */
+  -moz-user-select: none; /* For Firefox */
+  -ms-user-select: none; /* For older versions of Edge */
+}
+
 /*
     Customize the background color and color to match your design.
 */
@@ -929,6 +936,14 @@ input::placeholder {
 }
 
 /*
+  Components: c-number__error
+*/
+.c-number__error{
+  background-color: $oc-red-1;
+  border-radius: 100px;
+}
+
+/*
   Components: c-heartrate
 */
 
@@ -1135,26 +1150,24 @@ input::placeholder {
     cursor: pointer;
     position: relative; // Voor consistent gedrag
 
-    input[type="checkbox"] {
+    input[type='checkbox'] {
       display: none; // Verberg de checkbox
     }
     // Gebruik de `:checked`-status van de `input` om de img te beïnvloeden
-    input[type="checkbox"]:checked ~ img {
+    input[type='checkbox']:checked ~ img {
       border-color: $color-primary; // Paarse border bij selectie
     }
 
-     // Radio-specifieke styling
-    input[type="radio"] {
+    // Radio-specifieke styling
+    input[type='radio'] {
       display: none; // Verberg de radio button
     }
 
-    input[type="radio"]:checked + img {
+    input[type='radio']:checked + img {
       border-color: $color-primary; // Gebruik een andere kleur voor radio buttons (optioneel)
     }
   }
 }
-
-
 
 /*
   Components: c-player_checkbox

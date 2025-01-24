@@ -2161,9 +2161,9 @@
 
         <!-- Game 6 -->
 
-        <div data-game="6" class="c-main u-game__visbile">
+        <div data-game="6" class="c-main u-game__hidden">
             <h5>Selecteer een speler</h5>
-            <div class="c-form__player js-form__player">
+            <div class="c-form__player js-radio__player">
                 <label class="c-player__option">
                     <input type="radio" name="scientist" value="red">
                     <img class="c-img--small c-scientist__red" src="images/Scientist_red.png" alt="Red Scientist">
@@ -2174,15 +2174,18 @@
                 </label>
                 <label class="c-player__option">
                     <input type="radio" name="scientist" value="blue">
-                    <img class="c-img--small c-scientist__blue" src="images/Scientist_lightblue.png" alt="Blue Scientist">
+                    <img class="c-img--small c-scientist__blue" src="images/Scientist_lightblue.png"
+                        alt="Blue Scientist">
                 </label>
                 <label class="c-player__option">
                     <input type="radio" name="scientist" value="yellow">
-                    <img class="c-img--small c-scientist__yellow" src="images/Scientist_yellow.png" alt="Yellow Scientist">
+                    <img class="c-img--small c-scientist__yellow" src="images/Scientist_yellow.png"
+                        alt="Yellow Scientist">
                 </label>
                 <label class="c-player__option">
                     <input type="radio" name="scientist" value="purple">
-                    <img class="c-img--small c-scientist__purple" src="images/Scientist_purple.png" alt="Purple Scientist">
+                    <img class="c-img--small c-scientist__purple" src="images/Scientist_purple.png"
+                        alt="Purple Scientist">
                 </label>
             </div>
 
@@ -2198,7 +2201,7 @@
 
         <!-- Game 7 -->
 
-        <div data-game="7" class="c-main u-game__hidden">
+        <div data-game="7" class="c-main u-game__visible">
             <img class="c-orion" src="images/ai.png">
             <h6>Wat denken jullie? Denken jullie dat ik het simpel maak? Ik heb de cijfers
                 verstopt in de kamer, Zoek goed. Elk vakje
@@ -2207,13 +2210,13 @@
                 Als je het fout hebt, blijft de deur gesloten… voor altijd.
             </h6>
             <div class="input-container">
-                <div class="input-wrapper red">
+                <div class="c-number__error input-wrapper red">
                     <input class="o-button-reset" type="number" min="0" max="99" placeholder="0" />
                 </div>
-                <div class="input-wrapper blue">
+                <div class="c-number__error input-wrapper blue">
                     <input class="o-button-reset" type="number" min="0" max="99" placeholder="0" />
                 </div>
-                <div class="input-wrapper green">
+                <div class=" c-number__error input-wrapper green">
                     <input class="o-button-reset" type="number" min="0" max="99" placeholder="0" />
                 </div>
                 <div class="input-wrapper yellow">
@@ -2229,7 +2232,9 @@
             <img class="c-orion" src="images/ai.png">
             <h6>Hier scheiden we de sterken van de zwakken. Kunnen jullie de puzzel kraken? Je
                 zult de code pas kunnen invoeren als
-                jullie allemaal een hartslag van minstens 100 bpm hebben bereikt. Laat zien wat jullie kunnen
+                jullie allemaal een hartslag van minstens <span data-game--bpm="8">100</span> bpm hebben bereikt. Laat
+                zien
+                wat jullie kunnen
             </h6>
             <div class="c-form__register">
                 <input type="text" class="c-input js-puzzle" required>
@@ -2242,7 +2247,7 @@
         <div data-game="9" class="c-main u-game__hidden">
             <img class="c-orion" src="images/ai.png">
             <h6>Een team werkt als een machine. Eén fout, en alles stort in. Jullie moeten als
-                groep samen gemiddeld 140 bpm voor 5
+                groep samen gemiddeld <span data-game--bpm="9">140</span> bpm voor 5
                 seconden behalen. Beweeg, adem, en werk samen… anders wordt het einde van jullie avontuur.
             </h6>
             <h5>Gemiddelde</h5>
@@ -2268,7 +2273,7 @@
         <div data-game="10" class="c-main u-game__hidden">
             <img class="c-orion" src="images/ai.png">
             <h6>De ultieme test: kalmeer je geest, stabiliseer je hart. Alleen dan ben je vrij.
-                Als je hartslag 85 bpm bereikt en
+                Als je hartslag <span data-game--bpm="8">85</span> bpm bereikt en
                 vasthoudt voor 5 seconden, zijn jullie vrij.
             </h6>
         </div>
