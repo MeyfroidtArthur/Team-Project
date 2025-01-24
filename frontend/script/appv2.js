@@ -249,9 +249,11 @@ const ListenToHeart = (devices) => {
             </div>
         </div>`;
     hartslag[device.deviceID] = 0;
-    spelerdeviceschoose += `<div class="c-radio__player"><input type="radio" id="${device.name}" name="player" value="1"><label for="player1" class="c-radio__label">${device.name}</label></div>`
+    spelerdeviceschoose += `<div class="c-radio__player"><input type="radio" id="${device.name}" name="player" value="${device.deviceID}"><label for="${device.name}" class="c-radio__label">${device.name}</label></div>`
   }
   const speler = document.querySelector(".c-footer");
+  const spelerchoose = document.querySelector(".js-radio__players");
+  spelerchoose.innerHTML = spelerdeviceschoose;
   speler.innerHTML = spelerdevices;
   socketio.on("BF2_HeartRate", (data) => {
     const bpm = document.querySelector(`[data-hartslag="${data.Device}"]`);
