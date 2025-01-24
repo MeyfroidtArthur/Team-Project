@@ -157,7 +157,7 @@ $columns: (2, 3, 4, 5, 6) !default;
   padding: 0;
   margin: 0;
   font-size: 100%;
-  font-weight: normal;
+  // font-weight: normal;
 }
 
 img {
@@ -655,6 +655,11 @@ input::placeholder {
   @media (max-width: 800px) {
     font-size: 1.728rem;
   }
+  &--average{
+     @media (max-height: 900px) {
+    font-size: 1.728rem;
+    }
+  }
 }
 
 // bold
@@ -784,10 +789,10 @@ input::placeholder {
 */
 .c-orion {
   width: 300px;
-  @media (max-height: 900px) {
+  @media (max-height: 1000px) {
     width: 200px;
   }
-  @media (max-height: 799px) {
+  @media (max-height: 900px) {
     width: 150px;
   }
 }
@@ -877,7 +882,7 @@ input::placeholder {
     background-color: $color-primary-light;
     z-index: 0;
     transition: background-color 0.3s, transform 0.3s ease;
-    
+
     @media (max-width: 700px) {
       padding: $space-xxxs $space-m;
     }
@@ -887,10 +892,6 @@ input::placeholder {
     }
   }
 }
-
-
-
-
 
 /*
   Components: c-loader
@@ -946,7 +947,7 @@ input::placeholder {
 /*
   Components: c-number__error
 */
-.c-number__error{
+.c-number__error {
   background-color: $oc-red-1;
   border-radius: 100px;
 }
@@ -1014,6 +1015,14 @@ input::placeholder {
     @media (max-width: 800px) {
       width: 120px !important;
       height: 105px !important;
+    }
+  }
+  &--average {
+    svg {
+      @media (max-height: 900px) {
+      width: 120px !important;
+      height: 105px !important;
+    }
     }
   }
 
@@ -1644,9 +1653,35 @@ input::placeholder {
   Components: Loadbar
 */
 .c-loadbar__bar {
-  padding: 0.5rem 16rem;
-  border: 2px solid $color-primary;
-  border-radius: $space-l;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none; /* Remove default styles */
+  width: 50vw; /* Full width */
+  border: 2px solid #eef2ff; /* Border color */
+  border-radius: 8px; /* Optional rounded corners */
+  background-color: #FFFFFF; /* White background */
+  overflow: hidden; /* Prevent content overflow */
+}
+
+// Style the progress value for WebKit browsers (Chrome, Safari, etc.)
+.c-loadbarbar::-webkit-progress-value {
+  background-color: $color-primary; // Set progress color
+  border-radius: 8px; // Match container radius
+}
+
+// Style the remaining part of the progress bar for WebKit browsers
+.c-loadbar__bar::-webkit-progress-bar {
+  background-color: $color-primary-light; // White background
+}
+
+// Style the progress value for Firefox
+.c-loadbar__bar::-moz-progress-bar {
+  background-color: $color-primary; // Set progress color
+}
+
+// Style for legacy Edge/IE
+.c-loadbar__bar::-ms-fill {
+  background-color: $color-primary; // Set progress color
 }
 
 /*
@@ -1832,8 +1867,8 @@ input::placeholder {
   // max-width: 1000px;
   margin-left: auto;
   margin-right: auto;
-  @media (max-height: 950px) {
-    gap: 0.5rem;
+  @media (max-height: 850px) {
+    gap: .5rem;
   }
   &--settings {
     gap: 4rem;

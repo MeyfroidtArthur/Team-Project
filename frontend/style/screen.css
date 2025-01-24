@@ -37,7 +37,6 @@
   padding: 0;
   margin: 0;
   font-size: 100%;
-  font-weight: normal;
 }
 
 img {
@@ -518,6 +517,11 @@ input::placeholder {
     font-size: 1.728rem;
   }
 }
+@media (max-height: 900px) {
+  .c-bpm_text--average {
+    font-size: 1.728rem;
+  }
+}
 
 .c-bold {
   font-weight: bold;
@@ -643,12 +647,12 @@ input::placeholder {
 .c-orion {
   width: 300px;
 }
-@media (max-height: 900px) {
+@media (max-height: 1000px) {
   .c-orion {
     width: 200px;
   }
 }
-@media (max-height: 799px) {
+@media (max-height: 900px) {
   .c-orion {
     width: 150px;
   }
@@ -869,6 +873,12 @@ input::placeholder {
 }
 @media (max-width: 800px) {
   .c-footer__player__content svg {
+    width: 120px !important;
+    height: 105px !important;
+  }
+}
+@media (max-height: 900px) {
+  .c-footer__player__content--average svg {
     width: 120px !important;
     height: 105px !important;
   }
@@ -1477,9 +1487,31 @@ input::placeholder {
   Components: Loadbar
 */
 .c-loadbar__bar {
-  padding: 0.5rem 16rem;
-  border: 2px solid #4f46e5;
-  border-radius: 2.2857142857rem;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none; /* Remove default styles */
+  width: 50vw; /* Full width */
+  border: 2px solid #eef2ff; /* Border color */
+  border-radius: 8px; /* Optional rounded corners */
+  background-color: #FFFFFF; /* White background */
+  overflow: hidden; /* Prevent content overflow */
+}
+
+.c-loadbarbar::-webkit-progress-value {
+  background-color: #4f46e5;
+  border-radius: 8px;
+}
+
+.c-loadbar__bar::-webkit-progress-bar {
+  background-color: #eef2ff;
+}
+
+.c-loadbar__bar::-moz-progress-bar {
+  background-color: #4f46e5;
+}
+
+.c-loadbar__bar::-ms-fill {
+  background-color: #4f46e5;
 }
 
 /*
@@ -1676,7 +1708,7 @@ input::placeholder {
   margin-left: auto;
   margin-right: auto;
 }
-@media (max-height: 950px) {
+@media (max-height: 850px) {
   .c-main {
     gap: 0.5rem;
   }
