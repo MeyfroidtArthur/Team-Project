@@ -75,7 +75,7 @@ document.addEventListener("DOMContentLoaded", function () {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({ code: userCode, seed: currentSeed }), // Send seed for validation
+        body: JSON.stringify({ code: userCode, seed: currentSeed }) // Send seed for validation
       });
 
       const data = await response.json();

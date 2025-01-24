@@ -35,7 +35,7 @@ class DataRepository:
     @staticmethod
     def get_session_by_ID(id):
         try:
-            sql = "SELECT sessionID, groepName, starttijd FROM sessions WHERE sessionID = %s"
+            sql = "SELECT sessionID, groepName, starttijd, moeilijkheid FROM sessions WHERE sessionID = %s"
             params = [id]
             # Assuming Database.get_one_row returns a dictionary-like object or a tuple
             result = Database.get_one_row(sql, params)
