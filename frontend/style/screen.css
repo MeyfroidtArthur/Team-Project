@@ -721,13 +721,15 @@ input::placeholder {
   display: flex;
   justify-content: center;
   position: absolute;
-  top: 2rem; /* Zelfde topwaarde als .c-progressbar voor consistente positionering */
+  top: 2rem;
+  z-index: 0;
 }
-.c-progressbar .c-progressbar {
+.c-progressbar .c-progressbar--heart {
   position: absolute;
-  left: -20px; /* Verschuift het hartje naar links zodat het over de progressbar valt */
-  top: -20px; /* Verschuift het hartje omhoog zodat het deels over de balk staat */
-  z-index: 1; /* Zorgt ervoor dat het hartje boven de progressbar staat */
+  top: -20px; /* Startpositie van het hartje */
+  left: -20px; /* Startpositie van het hartje */
+  z-index: 1;
+  transition: left 0.3s ease; /* Zorgt voor soepele beweging */
 }
 .c-progressbar .c-progressbar__bar {
   border-radius: 2px;
@@ -735,7 +737,8 @@ input::placeholder {
   border: 2px solid #4f46e5;
   padding: 0.2857142857rem 2.2857142857rem;
   background-color: #eef2ff;
-  z-index: 0; /* Zorgt ervoor dat de progressbalk achter het hartje blijft */
+  z-index: 0;
+  transition: background-color 0.3s, transform 0.3s ease;
 }
 @media (max-width: 700px) {
   .c-progressbar .c-progressbar__bar {
@@ -901,7 +904,7 @@ input::placeholder {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: rgba(0, 0, 0, 0.8);
   z-index: 10;
 }
 .c-popup-overlay--connection {
