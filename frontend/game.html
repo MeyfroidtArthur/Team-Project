@@ -2145,7 +2145,7 @@
         <!-- Game 5 -->
         <!-- Memory Game -->
 
-        <div data-game="5" class=" c-main u-game__visible">
+        <div data-game="5" class=" c-main u-game__hidden">
             <img class="c-orion" src="images/ai.png">
             <h6 id="instructions">Je geheugen is je zwakste schakel. Probeer deze reeks getallen niet te vergeten...
                 als je kunt.
@@ -2161,21 +2161,32 @@
 
         <!-- Game 6 -->
 
-        <div data-game="6" class="c-main u-game__hidden">
+        <div data-game="6" class="c-main u-game__visbile">
             <h5>Selecteer een speler</h5>
-            <div class="c-radio__players">
-                <div class="c-radio__player">
-                    <input type="radio" id="player1" name="player" value="1">
-                    <label for="player1" class="c-radio__label">Speler 1</label>
-                </div>
-                <div class="c-radio__player">
-                    <input type="radio" id="player2" name="player" value="2">
-                    <label for="player2" class="c-radio__label">Speler 2</label>
-                </div>
-                <div class="c-radio__player">
-                    <input type="radio" id="player3" name="player" value="3">
-                    <label for="player3" class="c-radio__label">Speler 3</label>
-                </div>
+            <div class="c-form__player js-form__player">
+                <label class="c-player__option">
+                    <input type="checkbox" name="scientist" value="red">
+                    <img class="c-img--small c-scientist__red" src="images/Scientist_red.png" alt="Red Scientist">
+                </label>
+                <label class="c-player__option">
+                    <input type="checkbox" name="scientist" value="green">
+                    <img class="c-img--small c-scientist__green" src="images/Scientist_green.png" alt="Green Scientist">
+                </label>
+                <label class="c-player__option">
+                    <input type="checkbox" name="scientist" value="blue">
+                    <img class="c-img--small c-scientist__blue" src="images/Scientist_lightblue.png"
+                        alt="Blue Scientist">
+                </label>
+                <label class="c-player__option">
+                    <input type="checkbox" name="scientist" value="yellow">
+                    <img class="c-img--small c-scientist__yellow" src="images/Scientist_yellow.png"
+                        alt="Yellow Scientist">
+                </label>
+                <label class="c-player__option">
+                    <input type="checkbox" name="scientist" value="purple">
+                    <img class="c-img--small c-scientist__purple" src="images/Scientist_purple.png"
+                        alt="Purple Scientist">
+                </label>
             </div>
             <img class="c-orion" src="images/ai.png">
             <h6>Kies één van jullie om de druk te doorstaan. Deze speler moet 30 seconden hun

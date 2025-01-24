@@ -528,6 +528,7 @@ input::placeholder {
 .c-bold--small {
   margin: 0;
   font-weight: 500;
+  color: #343a40;
 }
 .c-bold--italic {
   font-style: italic;
@@ -638,6 +639,11 @@ input::placeholder {
 @media (max-height: 900px) {
   .c-orion {
     width: 200px;
+  }
+}
+@media (max-height: 799px) {
+  .c-orion {
+    width: 150px;
   }
 }
 
@@ -987,6 +993,25 @@ input::placeholder {
 }
 
 /*
+  Components: c-player
+*/
+.c-form__player {
+  display: flex;
+  gap: 10px;
+}
+.c-form__player .c-player__option {
+  display: inline-block;
+  cursor: pointer;
+  position: relative;
+}
+.c-form__player .c-player__option input[type=checkbox] {
+  display: none;
+}
+.c-form__player .c-player__option input[type=checkbox]:checked ~ img {
+  border-color: #4f46e5;
+}
+
+/*
   Components: c-player_checkbox
 */
 .c-form__register {
@@ -1143,6 +1168,10 @@ input::placeholder {
   border: 4px solid #868e96;
   cursor: pointer;
   transition: border-color 0.3s, transform 0.2s;
+}
+.c-form__player img.c-img--small {
+  width: 65px;
+  height: 65px;
 }
 .c-form__player img.c-scientist__red {
   background-color: #ffd3c2;
