@@ -2,8 +2,6 @@ const websiteurl = `${window.location.hostname}`;
 const SessionId = new URLSearchParams(window.location.search).get("SessionId");
 const lanIP = `${window.location.hostname}:5000`;
 const socketio = io(lanIP);
-const urlParams = new URLSearchParams(window.location.search);
-const gameID = urlParams.get("SessionId");
 const popupOverlay = document.querySelector(".js-popup-overlay");
 const popup = document.querySelector(".js-popup");
 const backButton = document.querySelector(".js-back-button");
@@ -27,12 +25,14 @@ let fase = 0;
 let dataget = false;
 let difficulty = 0;
 let show = false;
-let roundpoints = 0;
 let wrong = false;
+let Startgametime;
+let punten = 0;
+let roundpoints = 0;
+
 const Instellingen = (data) => {
   window.location.href = `instellingen.html?SessionId=${data.SessionId}`;
 };
-
 const ListenTo = () => {
   const Confirm = document.querySelector(".js-btn");
   const GroepsnaamElement = document.querySelector(".js-groepsnaam");
@@ -200,7 +200,7 @@ const ListenToStart = () => {
         const devicesession = `http://${lanIP}/api/v1/devices`;
         for (const player of players) {
           const creategamedevice = JSON.stringify({
-            sessionID: gameID,
+            sessionID: SessionId,
             deviceID: player
           });
           handleData(
@@ -221,7 +221,7 @@ const ListenToStart = () => {
 
 
         socketio.on("BF2_Devices_Connected", (data) => {
-          window.location.href = `game.html?SessionId=${gameID}`;
+          window.location.href = `game.html?SessionId=${SessionId}`;
         });
 
       }
@@ -255,6 +255,7 @@ const ListenToHeart = (devices) => {
   const spelerchoose = document.querySelector(".js-radio__players");
   spelerchoose.innerHTML = spelerdeviceschoose;
   speler.innerHTML = spelerdevices;
+
   socketio.on("BF2_HeartRate", (data) => {
     const bpm = document.querySelector(`[data-hartslag="${data.Device}"]`);
     hartslag[data.Device] = data.Heart_rate;
@@ -274,45 +275,6 @@ const showHint = () => {
 const closePopup = () => {
   popupOverlay.style.display = "none";
   popup.style.display = "none";
-};
-
-// Show hint when the hint button is clicked
-if (hintButton) {
-  hintButton.addEventListener("click", () => {
-    showHint();
-  });
-}
-
-// Close popup without showing a hint when the back button is clicked
-if (backButton) {
-  backButton.addEventListener("click", () => {
-    closePopup();
-  });
-}
-
-// Show the hint content and close the popup after showing it
-if (confirmButton) {
-  confirmButton.addEventListener("click", () => {
-    const popupContent = popup.querySelector(".c-popup__content");
-    popupContent.innerHTML = `
-      <h2>Hier is je hint!</h2>
-       <p>${hint}</p>
-      <button class="c-btn__hint--pop-up js-close-popup">Sluiten</button>
-    `;
-
-    // Close the popup when the "Sluiten" button is clicked
-    const closePopupButton = popup.querySelector(".js-close-popup");
-    closePopupButton.addEventListener("click", () => {
-      closePopup();
-    });
-  });
-}
-
-// Close popup when the overlay is clicked
-if (popupOverlay) {
-  popupOverlay.addEventListener("click", () => {
-    closePopup();
-  });
 };
 
 // Add the hint functionality to the js-games section
@@ -336,7 +298,7 @@ const addHint = () => {
     if (confirmButton) {
       confirmButton.addEventListener("click", () => {
         const popupContent = popup.querySelector(".c-popup__content");
-        const hint = gameHints[gameID];
+        const hint = gameHints[SessionId];
         popupContent.innerHTML = `
           <h2>Hier is je hint!</h2>
           <p>${hint}</p>
@@ -399,7 +361,7 @@ if (popupOverlay) {
 };
 
 const GetDevicesGame = () => {
-  const url = `http://${lanIP}/api/v1/devicesgame/${gameID}`;
+  const url = `http://${lanIP}/api/v1/devicesgame/${SessionId}`;
   handleData(url, ListenToHeart, (error) => {
     console.error("Error fetching devices:", error);
   });
@@ -427,15 +389,38 @@ const MorseCode = (data) => {
   dataget = true;
 }
 
+const ShowPoints = (data) => {
+  const points = document.querySelector(".js-points");
+  if (data.score) {
+    punten += data.score;
+  }
+  else {
+    punten += data;
+  }
+  points.innerHTML = punten;
+}
+
+const CreatePoints = (GameID, Maxpunten, Endgametime) => {
+  const url = `http://${lanIP}/api/v1/calculate_score`;
+  const points = JSON.stringify({ starttijd: Startgametime, eindtijd: Endgametime, sessionID: SessionId, gameID: GameID, maxpunten: Maxpunten });
+  handleData(url, ShowPoints, (error) => {
+    console.error("Error making points:", error)
+  }, "POST", points);
+}
+
 const SelectGame = () => {
   if (gamedone == true) {
-      let currentGameElement;
-    if(game == 4 || game == 5){
+    let currentGameElement;
+    if (game == 4 || game == 5) {
       currentGameElement = document.querySelector(`[data-game="${game}b"]`);
     }
-    else{
+    else if (game == 1) {
+      currentGameElement = document.querySelector(`[data-game="1"]`);
+    }
+    else {
       currentGameElement = document.querySelector(`[data-game="${game}"]`);
     }
+    console.log(currentGameElement);
     if (currentGameElement) {
       currentGameElement.classList.remove('fadeInFlex');
       currentGameElement.classList.add('fadeOutFlex');
@@ -443,9 +428,7 @@ const SelectGame = () => {
         currentGameElement.classList.add('u-game__hidden');
       }, 1000); // Match the duration of the fadeOutFlex animation
     }
-
     game += 1;
-
     const nextGameElement = document.querySelector(`[data-game="${game}"]`);
     if (nextGameElement) {
       nextGameElement.classList.remove('u-game__hidden', 'fadeOutFlex');
@@ -460,10 +443,18 @@ const SelectGame = () => {
   }
   switch (game) {
     case 1:
-      Game0();
+      if (dataget == false) {
+        Startgametime = new Date().toISOString();
+        dataget = true;
+      }
+      else {
+        Game0();
+      }
+
       break;
     case 2:
       if (dataget == false) {
+        Startgametime = new Date().toISOString();
         const url = `http://${lanIP}/api/v1/morse`;
         handleData(url, MorseCode, (error) => {
           console.error("Error fetching morse:", error), 'GET';
@@ -475,59 +466,94 @@ const SelectGame = () => {
       }
       break;
     case 3:
-      Game2();
+      if (dataget == false) {
+        Startgametime = new Date().toISOString();
+        dataget = true;
+      }
+      else {
+        Game2();
+      }
       break;
     case 4:
       if (dataget == false) {
+        Startgametime = new Date().toISOString();
         fetchMaze();
       }
-      else{
+      else {
         Game3();
       }
       break;
     case 5:
-      if(dataget == false){
-        MemoryGame();   
+      if (dataget == false) {
+        MemoryGame();
+        roundpoints = 0;
       }
-      else{
-        if(show == true){
+      else {
+        if (show == true) {
           showNumber();
         }
-        else{
-          if(wrong == false){
+        else {
+          if (wrong == false) {
             Game4();
           }
-        } 
+        }
       }
-      
+
       break;
     case 6:
-      if(dataget == false){
-        showDevicesChoose();
+      if (dataget == false) {
+        Startgametime = new Date().toISOString();
+        dataget = true;
       }
-      else{
+      else {
         Game5();
       }
       break;
     case 7:
-      Game6();
+      if (dataget == false) {
+        Startgametime = new Date().toISOString();
+        antwoord = { R: 22, B: 13, G: 8, Y: 11 }
+        dataget = true;
+      }
+      else {
+        Game6();
+      }
       break;
     case 8:
-      Game7();
+      if (dataget == false) {
+        roundpoints = 0;
+        antwoord = "A419J98Y525";
+        dataget = true;
+      }
+      else {
+        Game7();
+      }
       break;
     case 9:
-      Game8();
+      if (dataget == false) {
+        Startgametime = new Date().toISOString();
+        dataget = true;
+      }
+      else {
+        Game8();
+      }
       break;
     case 10:
-      Game9();
+      if (dataget == false) {
+        Startgametime = new Date().toISOString();
+        dataget = true;
+      }
+      else {
+        Game9();
+      }
       break;
   }
 }
 
 const showNumber = () => {
   const memoryElement = document.querySelector(`[data-game="${game}b"]`);
-  const inputElement = memoryElement.querySelector('input'); 
-  inputElement.value = "";  
+  const inputElement = memoryElement.querySelector('input');
+  inputElement.value = "";
   const numberElement = document.querySelector(`.js-number`);
   memoryElement.classList.remove('fadeInFlex');
   memoryElement.classList.add('fadeOutFlex');
@@ -535,18 +561,18 @@ const showNumber = () => {
     numberElement.classList.add('u-game__hidden');
   }, 1000);
   numberElement.innerHTML = fases[fase];
-    numberElement.classList.remove('u-game__hidden', 'fadeOutFlex');
-    numberElement.classList.add('fadeInFlex');
+  numberElement.classList.remove('u-game__hidden', 'fadeOutFlex');
+  numberElement.classList.add('fadeInFlex');
+  setTimeout(() => {
+    numberElement.classList.remove('fadeInFlex');
+    numberElement.classList.add('fadeOutFlex');
     setTimeout(() => {
-      numberElement.classList.remove('fadeInFlex');
-      numberElement.classList.add('fadeOutFlex');
-      setTimeout(() => {
-        numberElement.classList.add('u-game__hidden');
-      }, 1000);
-      memoryElement.classList.remove('u-game__hidden', 'fadeOutFlex');
-      memoryElement.classList.add('fadeInFlex');
-    }, 3000);
-    show = false;
+      numberElement.classList.add('u-game__hidden');
+    }, 1000);
+    memoryElement.classList.remove('u-game__hidden', 'fadeOutFlex');
+    memoryElement.classList.add('fadeInFlex');
+  }, 3000);
+  show = false;
 };
 
 const Game0 = () => {
@@ -577,16 +603,21 @@ const Game0 = () => {
         element.classList.remove('c-heartrate--red');
       }
     }
+    dataget = false;
+    CreatePoints(1, 100, new Date().toISOString());
     SelectGame();
   }
 }
 
 const Game1 = () => {
-  checkHartslag();
+  checkHartslag(120, 130);
+  console.log(antwoordSpeler);
+  console.log(antwoord);
   if (antwoordSpeler == antwoord) {
     gamedone = true;
     dataget = false;
     antwoordSpeler = "";
+    CreatePoints(2, 250, new Date().toISOString());
     SelectGame();
   }
 }
@@ -619,6 +650,8 @@ const Game2 = () => {
         element.classList.remove('c-heartrate--red');
       }
     }
+    dataget = false;
+    CreatePoints(3, 100, new Date().toISOString());
     SelectGame();
   }
 }
@@ -677,127 +710,361 @@ function renderMaze(maze) {
 }
 
 const Game3 = () => {
+  checkHartslag(120, 130);
+  console.log(antwoordSpeler);
+  console.log(antwoord);
   if (antwoordSpeler == antwoord) {
     gamedone = true;
-    console.log("Maze done");
     antwoordSpeler = "";
     dataget = false;
+    CreatePoints(4, 100, new Date().toISOString());
     SelectGame();
   }
 }
 
-async function MemoryGame(){
+async function MemoryGame() {
   const url = `http://${lanIP}/api/v1/get_number/${difficulty}`;
   const response = await fetch(url);
   const data = await response.json();
   fases = data.number;
   console.log(fases);
   dataget = true;
-  setTimeout(()=>{  const infomemory = document.querySelector(`[data-game="${game}"]`);  
-  if (infomemory) {
-    infomemory.classList.remove('fadeInFlex');
-    infomemory.classList.add('fadeOutFlex');
-    setTimeout(() => {
-      infomemory.classList.add('u-game__hidden');
-    }, 1000); // Match the duration of the fadeOutFlex animation
-  }
-console.log(fases);
-showNumber();},5000);
+  setTimeout(() => {
+    const infomemory = document.querySelector(`[data-game="${game}"]`);
+    if (infomemory) {
+      infomemory.classList.remove('fadeInFlex');
+      infomemory.classList.add('fadeOutFlex');
+      setTimeout(() => {
+        infomemory.classList.add('u-game__hidden');
+      }, 1000); // Match the duration of the fadeOutFlex animation
+    }
+    console.log(fases);
+    showNumber();
+  }, 5000);
 
 }
 
 const Game4 = () => {
-  console.log("Game4");
-  console.log(fase);
-if(fases[fase] == antwoordSpeler){
-  fase += 1;
-  if(fase < 5){
-    antwoordSpeler = "";
-    show = true;
-    roundpoints += 10;
-    SelectGame();
+  checkHartslag(110, 120);
+  if (fases[fase] == antwoordSpeler) {
+    fase += 1;
+    ShowPoints(25);
+    roundpoints += 25;
+    console.log("Correct");
+    if (fase < 5) {
+      antwoordSpeler = "";
+      show = true;
+      SelectGame();
+    }
+    else {
+      handleData
+      console.log("Game done");
+      gamedone = true;
+      dataget = false;
+      const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 5, score: roundpoints });
+      handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, "POST", jsondata);
+    }
   }
-  else{
-    console.log("Game done");
-    gamedone = true;
-    dataget = false;
-  }
-}
-else if (antwoordSpeler !== "" && fases[fase] !== antwoordSpeler) {
-  wrong = true;
-  const error = document.querySelector(".js-fail__memory");
-  const errortime = document.querySelector(".js-fail__memory--time");
-  error.classList.remove('u-game__hidden', 'fadeOutFlex');
-  error.classList.add('fadeInFlex');
-  for (let i = 0; i < 6; i++) {
-    let time = 5 - i;
-    console.log(time);
+  else if (antwoordSpeler !== "" && fases[fase] !== antwoordSpeler) {
+    wrong = true;
+    const error = document.querySelector(".js-fail__memory");
+    const errortime = document.querySelector(".js-fail__memory--time");
+    error.classList.remove('u-game__hidden', 'fadeOutFlex');
+    error.classList.add('fadeInFlex');
+    for (let i = 0; i < 6; i++) {
+      let time = 5 - i;
+      console.log(time);
+      setTimeout(() => {
+        errortime.innerHTML = time;
+      }, i * 1000);
+    }
     setTimeout(() => {
-      errortime.innerHTML = time;
-    }, i * 1000);
-  }
-  setTimeout(() => {
-  fase += 1;
-  console.log(antwoordSpeler)
-  console.log("Wrong");
-  show = true;
-  antwoordSpeler = "";
-  wrong = false;
-  error.classList.remove('fadeInFlex');
-  error.classList.add('u-game__hidden', 'fadeOutFlex');
-  if(fase < 5){
-    SelectGame();
-  }
-  else{
-    console.log("Game done");
-    gamedone = true;
-    dataget = false;
-    SelectGame();
-  }
-  }, 6000);
-}
-}
-
-const showDevicesChoose = () => {
-  for(const device of Object.keys(hartslag)){
-    console.log(device);
+      fase += 1;
+      console.log(antwoordSpeler)
+      console.log("Wrong");
+      show = true;
+      antwoordSpeler = "";
+      wrong = false;
+      error.classList.remove('fadeInFlex');
+      error.classList.add('u-game__hidden', 'fadeOutFlex');
+      if (fase < 5) {
+        SelectGame();
+      }
+      else {
+        console.log("Game done");
+        gamedone = true;
+        dataget = false;
+        const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 5, score: roundpoints });
+        handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, "POST", jsondata);
+        SelectGame();
+      }
+    }, 6000);
   }
 }
 
+let timeleft = 0;
+let currentPlayertime;
 const Game5 = () => {
+  const currentPlayer = document.querySelector('input[name="player"]:checked');
+  const timerbpm = document.querySelector(".js-timer__bpm");
+  if (currentPlayer) {
+    const currentPlayerID = parseInt(currentPlayer.value, 10);
+    if (hartslag[currentPlayerID] < 80) {
+      timeleft = null;
+      timerbpm.innerHTML = `00:30`;
+    }
+    else if (currentPlayerID !== currentPlayertime) {
+      timeleft = null;
+      timerbpm.innerHTML = `00:30`;
+      currentPlayertime = currentPlayerID;
+    }
+    else {
+      console.log(hartslag[currentPlayerID]);
+
+      if (!timeleft) {
+        currentPlayertime = currentPlayerID;
+        timeleft = 31;
+        const countdown = setInterval(() => {
+          if (timeleft > 0) {
+            timeleft -= 1;
+            timerbpm.innerHTML = `00:${timeleft}`;
+            console.log(timeleft);
+          } else {
+            clearInterval(countdown);
+            timeleft = null;
+            gamedone = true;
+            dataget = false;
+            CreatePoints(4, 110, new Date().toISOString());
+            SelectGame();
+          }
+        }, 1000);
+      }
+    }
+  }
 }
 
 const Game6 = () => {
+  if (antwoordSpeler != "") {
+    const dict = {};
+    antwoordSpeler.split(", ").forEach(item => {
+      const [key, value] = item.split(":");
+      dict[key] = parseInt(value, 10);
+    });
+    console.log(dict);
+    const differences = {};
+
+    // Check for keys in `antwoord` that are not in `dict` or have different values
+    for (const key in antwoord) {
+      if (!(key in dict)) {
+        differences[key] = [antwoord[key], null];
+      } else if (antwoord[key] !== dict[key]) {
+        differences[key] = [antwoord[key], dict[key]];
+      }
+    }
+
+    // Check for keys in `dict` that are not in `antwoord`
+    for (const key in dict) {
+      if (!(key in antwoord)) {
+        differences[key] = [null, dict[key]];
+      }
+    }
+
+    if (Object.keys(differences).length > 0) {
+      console.log("Differences found:");
+      for (const key in differences) {
+        const value = document.querySelector(`[data-color="${key}"]`);
+        if (value) {
+          value.style.backgroundColor = 'rgba(255, 0, 0, 0.5)';
+        }
+      }
+      antwoordSpeler = "";
+    }
+    else {
+      console.log("Game 7 done");
+      gamedone = true;
+      antwoordSpeler = "";
+      dataget = false;
+      CreatePoints(4, 150, new Date().toISOString());
+      SelectGame();
+    }
+  }
+  const notGoodbpms = [];
+  Object.keys(hartslag).forEach((key) => {
+    if (hartslag[key] < 110) {
+      notGoodbpms.push(hartslag[key]);
+    }
+  });
+  console.log(notGoodbpms);
+  if (notGoodbpms.length > 0) {
+    const inputFields = document.querySelectorAll('.js-antwoord');
+    inputFields.forEach(function (inputField) {
+      inputField.setAttribute('readonly', true);
+    });
+  }
+  else {
+    const inputFields = document.querySelectorAll('.js-antwoord');
+    inputFields.forEach(function (inputField) {
+      inputField.removeAttribute('readonly');
+    }
+    );
+  }
 }
+let countdownActive = false;
 
 const Game7 = () => {
+  if (antwoordSpeler == antwoord) {
+    gamedone = true;
+    antwoordSpeler = "";
+    dataget = false;
+    countdownActive = false;
+    const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 8, score: roundpoints });
+    handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, "POST", jsondata);
+    SelectGame();
+  }
+  else {
+    let count = 0;
+    const lengthdic = Math.round(Object.keys(hartslag).length / 2);
+    for (let key in hartslag) {
+      if (hartslag[key] < 120) {
+        count++;
+      }
+    }
+    if (count >= lengthdic) {
+      if (!countdownActive) {
+        startCountdown(10);
+      }
+    }
+    else {
+      countdownActive = false
+    }
+  }
 }
-
 const Game8 = () => {
+  const gem = document.querySelector(".js-hartslag__gem");
+  const values = Object.values(hartslag);
+  const sum = values.reduce((acc, rate) => acc + rate, 0);
+  const average = Math.round(sum / values.length);
+  gem.innerHTML = average;
+  if (average >= 130 && !countdownActive) {
+    console.log("Start countdown 5 seconds");
+    startCountdown(5);
+  }
+  else if (average < 130 && countdownActive) {
+    console.log("Stop countdown");
+    countdownActive = false;
+    document.querySelector(".js-loadbar").value = 0;
+    document.querySelector(".js-loadbar").innerHTML = 0;
+    document.querySelector(".js-loadbar--procent").innerHTML = `0`;
+  }
+}
+const startCountdown = (seconds) => {
+  countdownActive = true;
+  let counter = seconds;
+  let timeprocent = 0;
+  const interval = setInterval(() => {
+    if (countdownActive == true) {
+      counter--;
+      if (game == 9) {
+        timeprocent += 20;
+        document.querySelector(".js-loadbar").value = timeprocent;
+        document.querySelector(".js-loadbar").innerHTML = timeprocent;
+        document.querySelector(".js-loadbar--procent").innerHTML = `${timeprocent}`;
+        if (counter < 0) {
+          clearInterval(interval);
+          countdownActive = false;
+          gamedone = true;
+          dataget = false;
+          CreatePoints(9, 100, new Date().toISOString());
+          SelectGame();
+        }
+      }
+      if (game == 8) {
+        let points = 0; // Initialize points to 0
+        points += -10;  // Subtract 10 from points
+        if (counter < 0) {
+          ShowPoints(-10)
+          roundpoints -= 10;
+          console.log(roundpoints);
+          clearInterval(interval);
+          countdownActive = false;
+        }
+      }
+    }
+    else {
+      clearInterval(interval);
+    }
+  }, 1000);
 }
 
 const Game9 = () => {
+  const outOfRange = [];
+
+  for (const [id, value] of Object.entries(hartslag)) {
+    const element = document.querySelector(`[data-hartslagID="${id}"]`);
+    if (value > 90) {
+      outOfRange.push({ id, value });
+      if (element) {
+        element.classList.remove('c-heartrate--green');
+        element.classList.add('c-heartrate--red');
+      }
+    } else {
+      if (element) {
+        element.classList.remove('c-heartrate--red');
+        element.classList.add('c-heartrate--green');
+      }
+    }
+  }
+
+  if (outOfRange.length === 0) {
+    gamedone = true;
+    for (const [id, value] of Object.entries(hartslag)) {
+      const element = document.querySelector(`[data-hartslagID="${id}"]`);
+      if (element) {
+        element.classList.remove('c-heartrate--green');
+        element.classList.remove('c-heartrate--red');
+      }
+    }
+    CreatePoints(10, 100, new Date().toISOString());
+    GameEnd();
+  }
 }
 
-function checkHartslag() {
+function checkHartslag(min, max) {
   let values = Object.values(hartslag);
   let avgBPM = values.reduce((a, b) => a + b) / values.length;
-
   let newOpacity;
-  if (avgBPM <= 110) {
+  let newBlur;
+
+  if (avgBPM <= min) {
     newOpacity = 0;
-  } else if (avgBPM >= 130) {
+    newBlur = 3;
+  } else if (avgBPM >= max) {
     newOpacity = 1;
+    newBlur = 0;
   } else {
-    newOpacity = (avgBPM - 110) / 20; // Linear interpolation between 120 and 140
+    newOpacity = (avgBPM - min) / 20; // Linear interpolation between 120 and 140
+    newBlur = 3 - (avgBPM - min) / (max - min) * 3; // Linear interpolation between 3 and 0
   }
 
   document.querySelector(".c-morsecode__game").style.opacity = newOpacity.toString();
+  document.querySelectorAll('#maze div div p').forEach(element => {
+    element.style.opacity = newOpacity.toString();
+  });
+  document.querySelector('.js-number').style.filter = `blur(${newBlur}px)`;
 }
 
-
+const GameEnd = () => {
+  socketio.emit("BF2_Connect_Stop");
+  window.location.href = `scorebord.html?SessionId=${SessionId}`;
+}
 
 const ListenToButton = () => {
+  document.querySelectorAll('.js-antwoord').forEach(input => {
+    input.addEventListener('input', function () {
+      this.style.backgroundColor = '';
+    });
+  });
+
   const nextbutton = document.querySelector(".js-next");
   nextbutton.addEventListener("click", function () {
     dataget = true;
@@ -824,10 +1091,21 @@ const ListenToButton = () => {
       console.log("clicked");
       const allElements = document.querySelectorAll('.js-antwoord');
       const visibleElements = Array.from(allElements).filter(el => el.offsetParent !== null);
+      console.log(visibleElements.length);
+      antwoordSpeler = "";
       for (const element of visibleElements) {
-        console.log(element.value);
-        antwoordSpeler = element.value;
+        if (visibleElements.length > 1) {
+          console.log(element.dataset.color);
+          antwoordSpeler += `${element.dataset.color}:${element.value}`;
+          if (element !== visibleElements[visibleElements.length - 1]) {
+            antwoordSpeler += ", ";
+          }
+        }
+        else {
+          antwoordSpeler = element.value;
+        }
       }
+      console.log(antwoordSpeler);
       SelectGame();
     });
   }
@@ -855,6 +1133,9 @@ const init = () => {
       dataget = false;
       SelectGame();
     });
+  }
+  if (document.querySelector(".js-scorebord")) {
+    GetSession();
   }
 };
 

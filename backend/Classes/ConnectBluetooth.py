@@ -67,7 +67,7 @@ class ConnectBluetooth:
         try: asyncio.run(self.Connect(devices))
         except Exception as e: print(f"Error in Bluetooth task: {e}")
 
-    def Read_Devices(self):
+    async def Read_Devices(self):
         @self.socketio.on('BF2_Playing_Devices') 
         def handle_playing_devices(devices): 
             print(devices)

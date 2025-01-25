@@ -12,6 +12,7 @@ from Classes.Memorygame import MemoryGame
 import random
 from Classes.Morsecode import MorseCodeTranslator
 import threading
+from Classes.ScoreCalculation import ScoreCalculation
 
 app = Flask(__name__)
 app.config['SECRET_KEY'] = 'HELLOTHISISSCERET'
@@ -115,9 +116,11 @@ async def bluetooth_task():
     scanner.setup_socketio_handlers()
 
 def connect_task():
+    print(type(connect.Read_Devices))
+
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)  # Set it as the current event loop
-    loop.run_until_complete(connect.Read_Devices())  # Ensure it runs and awaits properly
+    loop.run_until_complete(connect.Read_Devices())  # Pass coroutine, don't call directly
 
 @app.route(f"{endpoint}/maze", methods=["GET"])
 def get_maze():
@@ -163,15 +166,54 @@ def get_number(level):
         'number': numbers
     })
 
-@app.route(f"{endpoint}/check_answer", methods=['POST'])
-def check_answer():
-    user_input = request.json.get('user_input')
-    correct = game.check_input(user_input)
+@app.route(f"{endpoint}/calculate_score", methods=["POST"])
+def calculate_score():
+    try:
+        # Parse de JSON-payload van de request
+        data = request.get_json()
+        starttijd = data.get("starttijd")
+        eindtijd = data.get("eindtijd")
+        sessionID = data.get("sessionID")
+        gameID = data.get("gameID")
+        maxpunten = data.get("maxpunten")
+        starttijd_dt = datetime.fromisoformat(starttijd.replace('Z', '+00:00'))
+        eindtijd_dt = datetime.fromisoformat(eindtijd.replace('Z', '+00:00'))
 
-    if correct:
-        return jsonify({'correct': True, 'game_over': False, 'won': game.level > 10})
-    else:
-        return jsonify({'correct': False, 'game_over': True, 'won': False})
+        starttijd_python = starttijd_dt.strftime('%Y-%m-%d %H:%M:%S')
+        eindtijd_python = eindtijd_dt.strftime('%Y-%m-%d %H:%M:%S')
+
+        # Bereken de score en voer deze in de database in
+        score = ScoreCalculation.calculateScoreHeartrate(starttijd_python, eindtijd_python, maxpunten)
+        id = DataRepository.insert_scores(sessionID, gameID, score)
+        return jsonify({
+            "gamePerSessionID": id,
+            "score": score
+        }), 200
+
+    except Exception as ex:
+        print(f"Fout bij het verwerken van het verzoek: {ex}")
+        return jsonify({
+            "status": "error",
+            "message": "Er is een interne fout opgetreden."
+        }), 500
+
+@app.route(f"{endpoint}/gamescore", methods=["POST"])
+def post_score():
+    data = request.get_json()
+    sessionID = data.get("sessionID")
+    gameID = data.get("gameID")
+    score = data.get("score")
+    try:
+        id = DataRepository.insert_scores(sessionID, gameID, score)
+        return jsonify({
+            "gamePerSessionID": id
+        }), 200
+    except Exception as ex:
+        print(f"Fout bij het verwerken van het verzoek: {ex}")
+        return jsonify({
+            "status": "error",
+            "message": "Er is een interne fout opgetreden."
+        }), 500
 
 @socketio.on('B2F_Scanning_start')
 def start_scanning_event():

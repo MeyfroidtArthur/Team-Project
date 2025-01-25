@@ -45,13 +45,6 @@ img {
   max-width: 100%;
 }
 
-body {
-  user-select: none;          /* Standard syntax */
-  -webkit-user-select: none;  /* Chrome, Safari, Opera */
-  -moz-user-select: none;     /* Firefox */
-  -ms-user-select: none;      /* Internet Explorer/Edge */
-}
-
 /*---------------------------------------/*
  # ELEMENTS
 /*---------------------------------------*/
@@ -1156,9 +1149,39 @@ input::placeholder {
   Components: Loadbar
 */
 .c-loadbar__bar {
-  padding: 0.5rem 16rem;
-  border: 2px solid #4f46e5;
-  border-radius: 2.2857142857rem;
+  -webkit-appearance: none;
+     -moz-appearance: none;
+          appearance: none; /* Remove default styles */
+  width: 50vw; /* Full width */
+  border: 2px solid #eef2ff; /* Border color */
+  border-radius: 8px; /* Optional rounded corners */
+  background-color: #FFFFFF; /* White background */
+  overflow: hidden; /* Prevent content overflow */
+}
+
+/* Style the progress value for WebKit browsers (Chrome, Safari, etc.) */
+.c-loadbar__bar::-webkit-progress-value {
+  background-color: #4f46e5; /* Set progress color */
+  border-radius: 8px; /* Match container radius */
+  -webkit-transition: width 0.5s ease;
+  transition: width 0.5s ease; /* Smooth animation */
+}
+
+/* Style the remaining part of the progress bar for WebKit browsers */
+.c-loadbar__bar::-webkit-progress-bar {
+  background-color: #eef2ff; /* White background */
+}
+
+/* Style the progress value for Firefox */
+.c-loadbar__bar::-moz-progress-bar {
+  background-color: #4f46e5; /* Set progress color */
+  -moz-transition: width 0.5s ease;
+  transition: width 0.5s ease; /* For Firefox */
+}
+
+/* Style for legacy Edge/IE */
+.c-loadbar__bar::-ms-fill {
+  background-color: #4f46e5; /* Set progress color */
 }
 
 /*
@@ -1176,6 +1199,7 @@ input::placeholder {
   border: 2px solid #4f46e5;
   position: relative;
   transition: background-color 0.3s ease; /* Smooth background transition */
+  gap: 0.25rem;
 }
 @media (max-width: 36.0625em) {
   .c-points {
@@ -1261,6 +1285,7 @@ input::placeholder {
 #maze div div p {
   margin: 0;
   font-size: 16px;
+  opacity: 0;
 }
 @media (max-width: 62.0625em) {
   #maze div div p {
@@ -2270,7 +2295,6 @@ input::placeholder {
     opacity: 0;
   }
 }
-
 .fadeOutFlex {
   display: none;
   animation: fadeOutFlex 1s backwards;
@@ -2333,4 +2357,4 @@ input::placeholder {
 
 .c-morsecode__game {
   opacity: 0%;
-}/*# sourceMappingURL=screen.css.map */
+} /*# sourceMappingURL=screen.css.map */
