@@ -56,12 +56,19 @@ def get_session_by_id(id):
         else:
             return jsonify({'Session': False}), 404
     if request.method == "PUT":
-        payload = DataRepository.json_or_formdata(request)
-        sessionID = id
-        moeilijkheid = payload.get('moeilijkheid')
-        new_start_time = datetime.now()
         try:
-            data = DataRepository.update_session(sessionID, moeilijkheid, new_start_time)
+            payload = DataRepository.json_or_formdata(request)
+            fase = payload.get('fase')
+            if fase == 'start':
+                sessionID = id
+                moeilijkheid = payload.get('moeilijkheid')
+                new_start_time = datetime.now()
+                data = DataRepository.update_session(sessionID, moeilijkheid, new_start_time)
+            if fase == 'einde':
+                sessionID = id
+                new_end_time = datetime.now()
+                data = DataRepository.update_end_time(sessionID, new_end_time)
+                
             if data is not None:
                 return jsonify({'SessionId': data}), 201
         except Exception as e:
@@ -110,17 +117,6 @@ def get_morse():
     random_message = random.choice(ai_messages)
     random_message_morse = MorseCodeTranslator.text_to_morse(random_message)
     return jsonify({'morse': random_message_morse, 'antwoord': random_message})
-
-async def bluetooth_task():
-    print("Bluetooth task started.")
-    scanner.setup_socketio_handlers()
-
-def connect_task():
-    print(type(connect.Read_Devices))
-
-    loop = asyncio.new_event_loop()
-    asyncio.set_event_loop(loop)  # Set it as the current event loop
-    loop.run_until_complete(connect.Read_Devices())  # Pass coroutine, don't call directly
 
 @app.route(f"{endpoint}/maze", methods=["GET"])
 def get_maze():
@@ -215,6 +211,22 @@ def post_score():
             "message": "Er is een interne fout opgetreden."
         }), 500
 
+@app.route(f"{endpoint}/scoreboard", methods=["GET"])
+def get_scoreboard():
+    def convert_seconds_to_min_sec(seconds):
+        minutes = seconds // 60
+        remaining_seconds = seconds % 60
+        return f"{minutes}:{remaining_seconds:02}"
+
+    # Assuming data is a list of dictionaries or objects
+    data = DataRepository.get_scores()
+    for item in data:
+        item['sessionDurationInMinSec'] = convert_seconds_to_min_sec(item['sessionDurationInSeconds'])
+    if data is not None:
+        return jsonify(data), 200
+    else:
+        return jsonify({'Scoreboard': False}), 404
+
 @socketio.on('B2F_Scanning_start')
 def start_scanning_event():
     print("Start scanning via SocketIO")
@@ -225,6 +237,16 @@ def start_scanning_event():
 
     # Await the scanning task properly
     loop.run_until_complete(scanner.start_scanning())  # Ensure it runs and awaits properly
+
+async def bluetooth_task():
+    print("Bluetooth task started.")
+    scanner.setup_socketio_handlers()
+
+def connect_task():
+    loop = asyncio.new_event_loop()
+    asyncio.set_event_loop(loop)  # Set it as the current event loop
+    loop.run_until_complete(connect.Read_Devices())  # Pass coroutine, don't call directly
+
 
 if __name__ == '__main__':
     thread = threading.Thread(target=connect_task)

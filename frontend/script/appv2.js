@@ -100,17 +100,20 @@ const CreateUser = (data) => {
 };
 
 const GetSession = () => {
+  console.log(SessionId)
   const url = `http://${lanIP}/api/v1/session/${SessionId}`;
   handleData(url, ShowSession, (error) => {
     console.error("Error fetching session:", error);
-  });
+  }, 'GET');
 };
 
 const ShowSession = (data) => {
   const GroepsnaamElement = document.querySelector(".js-groepsnaam");
   const Groepsnaam = data.groepName;
   difficulty = data.moeilijkheid;
+  if (document.querySelector('.js-games') && document.querySelector('.js-instellingen')) {
   GroepsnaamElement.innerHTML = Groepsnaam;
+  }
 };
 
 const BluetoothDevices = () => {
@@ -186,7 +189,8 @@ const ListenToStart = () => {
         socketio.emit("B2F_Scanning_Stop");
         const urlsession = `http://${lanIP}/api/v1/session/${SessionId}`;
         const startsession = JSON.stringify({
-          moeilijkheid: selectedRadio.value
+          moeilijkheid: selectedRadio.value,
+          fase: "start"
         });
         handleData(
           urlsession,
@@ -391,15 +395,13 @@ const MorseCode = (data) => {
 
 const ShowPoints = (data) => {
   const points = document.querySelector(".js-points");
-  if (data.score) {
+  if (data.score !== undefined) {
     punten += data.score;
-  }
-  else {
+  } else if (typeof data === 'number') {
     punten += data;
   }
   points.innerHTML = punten;
 }
-
 const CreatePoints = (GameID, Maxpunten, Endgametime) => {
   const url = `http://${lanIP}/api/v1/calculate_score`;
   const points = JSON.stringify({ starttijd: Startgametime, eindtijd: Endgametime, sessionID: SessionId, gameID: GameID, maxpunten: Maxpunten });
@@ -834,7 +836,7 @@ const Game5 = () => {
             timeleft = null;
             gamedone = true;
             dataget = false;
-            CreatePoints(4, 110, new Date().toISOString());
+            CreatePoints(6, 110, new Date().toISOString());
             SelectGame();
           }
         }, 1000);
@@ -884,7 +886,7 @@ const Game6 = () => {
       gamedone = true;
       antwoordSpeler = "";
       dataget = false;
-      CreatePoints(4, 150, new Date().toISOString());
+      CreatePoints(7, 150, new Date().toISOString());
       SelectGame();
     }
   }
@@ -1054,7 +1056,7 @@ function checkHartslag(min, max) {
 }
 
 const GameEnd = () => {
-  socketio.emit("BF2_Connect_Stop");
+  handleData(`http://${lanIP}/api/v1/session/${SessionId}`, HandleDataPlace, (error) => {}, "PUT", JSON.stringify({ fase: "einde" }));
   window.location.href = `scorebord.html?SessionId=${SessionId}`;
 }
 
@@ -1111,6 +1113,25 @@ const ListenToButton = () => {
   }
 }
 
+const GetScores = () => {
+  const url = `http://${lanIP}/api/v1/scoreboard`;
+  handleData(url, ShowScores, (error) => {
+    console.error("Error fetching scores:", error);
+  });
+}
+
+const ShowScores = (data) => {
+  console.log(data);
+  const scoreboard = document.querySelector(".js-scoreboard");
+  let scoreresults = "";
+  for (const score of data) {
+    scoreresults += `<tr class="table__row" data-score="${score.sessionID}"><td class="table__cell">${score.groepName}</td><td class="table__cell">${score.sessionDurationInMinSec}</td><td class="table__cell">${score.score}</td></tr>`
+  }
+  scoreboard.innerHTML = scoreresults;
+  const currentGame = document.querySelector(`[data-score="${SessionId}"]`);
+  console.log(currentGame);
+  currentGame.classList.add('table__row--checked');
+}
 const init = () => {
   console.log("JavaScript loaded");
   if (document.querySelector(".js-start")) {
@@ -1136,6 +1157,7 @@ const init = () => {
   }
   if (document.querySelector(".js-scorebord")) {
     GetSession();
+    GetScores();
   }
 };
 

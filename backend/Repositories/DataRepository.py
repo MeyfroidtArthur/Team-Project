@@ -59,7 +59,7 @@ class DataRepository:
     
     @staticmethod
     def update_end_time(sessionID, new_end_time):
-        sql = "UPDATE sessions SET eindtijd = %s WHERE  = %s"
+        sql = "UPDATE sessions SET eindtijd = %s WHERE sessionID = %s"
         params = [new_end_time, sessionID]
         try:
             Database.execute_sql(sql, params)
@@ -71,7 +71,7 @@ class DataRepository:
     #scoreboard
     @staticmethod
     def get_scores():
-        sql = "SELECT gps.gameID, s.groepName, TIMESTAMPDIFF(SECOND, s.starttijd, s.eindtijd) AS sessionDurationInSeconds, gps.score FROM teamprojectdb.GamesPerSession gps JOIN teamprojectdb.Sessions s ON gps.sessionID = s.sessionID;"
+        sql = "SELECT s.sessionID, s.groepName, TIMESTAMPDIFF(SECOND, s.starttijd, s.eindtijd) AS sessionDurationInSeconds, sum(gps.score) as score FROM GamesPerSession gps JOIN Sessions s ON gps.sessionID = s.sessionID where eindtijd is not null group by sessionID order by score desc;"
         try:
             return Database.get_rows(sql)
         except Exception as e:

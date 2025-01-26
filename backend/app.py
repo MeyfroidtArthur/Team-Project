@@ -215,7 +215,6 @@ def check_answer():
 @app.route("/scoreboard", methods=['GET'])
 def get_scoreboard():
     if request.method == "GET":
-        print(DataRepository.calmeer_heartrate(6,17))
         data = DataRepository.get_scores()
         if data is None:
             return jsonify({'Scores': False}), 404
