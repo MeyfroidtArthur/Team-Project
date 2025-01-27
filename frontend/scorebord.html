@@ -6,13 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scorebord</title>
     <link rel="stylesheet" type="text/css" media="screen" href="style/screen.css" />
-    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"
-        integrity="sha384-2huaZvOR9iDzHqslqwpR87isEmrfxqyWOF7hr7BY6KG0+hVKLoEXMPUJw3ynWuhO"
-        crossorigin="anonymous"></script>
-    <script src="script/app.js"></script>
-    <script src="script/datahandler.js"></script>
-    <script src="script/instellingen.js"></script>
-    <script src = "script/scoreboard.js"></script>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 
@@ -25,7 +18,7 @@
 
         <p class="o-button-reset c-bold--small">Het scorebord reset binnen: 00:00:00</p>
     </header>
-    <div class="c-container__main--nofooter">
+    <div class="c-container__main--nofooter js-scorebord">
         <div class="c-main">
             <img class="c-orion" src="images/ai.png">
             <h6>Jullie hebben mij verslagen... deze keer. Maar herinner dit moment. Ik zal sterker terugkeren.</h6>
@@ -37,7 +30,7 @@
                     <th class="table__cell table__cell--header">Score</th>
                 </tr>
             </thead>
-            <tbody class="table__body">
+            <tbody class="table__body js-scoreboard">
                 <tr class="table__row">
                     <td class="table__cell">De Codekrakers</td>
                     <td class="table__cell">15:35</td>
@@ -66,11 +59,16 @@
             </tbody>
         </table>
         <div class="c-buttons__score">
-            <button class="o-button-reset c-btn__score">Stoppen</button>
+            <a class="o-button-reset c-btn__score" href="index.html">Stoppen</a>
             <button class="o-button-reset c-btn__score c-btn__score--white">Herstarten</button>
         </div>
         </div>
     </div>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"
+    integrity="sha384-2huaZvOR9iDzHqslqwpR87isEmrfxqyWOF7hr7BY6KG0+hVKLoEXMPUJw3ynWuhO"
+    crossorigin="anonymous"></script>
+    <script src="script/appv2.js"></script>
+    <script src="script/datahandler.js"></script>
 </body>
 
 </html>

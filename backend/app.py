@@ -246,7 +246,8 @@ async def bluetooth_task():
 def connect_task():
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)  # Set it as the current event loop
-    loop.run_until_complete(connect.Read_Devices())  # Pass coroutine, don't call directly
+    loop.run_until_complete(connect.read_devices())
+  # Pass coroutine, don't call directly
 
 
 if __name__ == '__main__':

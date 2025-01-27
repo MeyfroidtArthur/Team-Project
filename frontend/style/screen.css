@@ -913,7 +913,9 @@ input::placeholder {
   z-index: 10;
 }
 .c-popup-overlay--connection {
-  display: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
   position: fixed;
   top: 0;
   left: 0;
@@ -921,6 +923,7 @@ input::placeholder {
   height: 100%;
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 10;
+  animation: fadeInFlex 1s forwards;
 }
 
 .c-popup {
@@ -933,7 +936,7 @@ input::placeholder {
   text-align: center;
 }
 .c-popup--connection {
-  display: none;
+  display: flex;
   position: fixed;
   background-color: white;
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
@@ -1493,7 +1496,7 @@ input::placeholder {
   overflow: hidden; /* Prevent content overflow */
 }
 
-.c-loadbarbar::-webkit-progress-value {
+.c-loadbar__bar::-webkit-progress-value {
   background-color: #4f46e5;
   border-radius: 8px;
 }
@@ -2684,6 +2687,14 @@ input::placeholder {
   align-items: center;
   text-align: center;
   gap: 1.5rem;
+  animation: fadeOutFlex 1s forwards;
+}
+
+.fadeOutFlex--overlay {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
   animation: fadeOutFlex 1s forwards;
 }
 

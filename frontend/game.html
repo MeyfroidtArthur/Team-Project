@@ -220,21 +220,21 @@
                 Als je het fout hebt, blijft de deur gesloten… voor altijd.
             </h6>
             <div class="input-container">
-                <div class="c-number__error input-wrapper red">
-                    <input class="o-button-reset" type="number" min="0" max="99" placeholder="0" />
+                <div class="input-wrapper red">
+                    <input data-color="R" class="o-button-reset js-antwoord" type="number" min="0" max="99" placeholder="0" />
                 </div>
-                <div class="c-number__error input-wrapper blue">
-                    <input class="o-button-reset" type="number" min="0" max="99" placeholder="0" />
+                <div class="input-wrapper blue">
+                    <input data-color="B" class="o-button-reset js-antwoord" type="number" min="0" max="99" placeholder="0" />
                 </div>
-                <div class=" c-number__error input-wrapper green">
-                    <input class="o-button-reset" type="number" min="0" max="99" placeholder="0" />
+                <div class="input-wrapper green">
+                    <input data-color="G" class="o-button-reset js-antwoord" type="number" min="0" max="99" placeholder="0" />
                 </div>
                 <div class="input-wrapper yellow">
-                    <input class="o-button-reset" type="number" min="0" max="99" placeholder="0" />
+                    <input data-color="Y" class="o-button-reset js-antwoord" type="number" min="0" max="99" placeholder="0" />
                 </div>
             </div>
             <p class="c-error" id="errordivID"></p>
-            <div><button class="c-btn">Indienen</button></div>
+            <div><button class="c-btn js-antwoord__button">Indienen</button></div>
         </div>
 
         <!-- Game 8 -->
@@ -247,9 +247,9 @@
                 wat jullie kunnen
             </h6>
             <div class="c-form__register">
-                <input type="text" class="c-input js-puzzle" required>
+                <input type="text" class="c-input js-puzzle js-antwoord" required>
             </div>
-            <div><button class="c-btn">Indienen</button></div>
+            <div><button class="c-btn js-antwoord__button">Indienen</button></div>
         </div>
 
         <!-- game 9 -->
@@ -269,13 +269,13 @@
                             stroke-linejoin="round" />
                     </svg>
                     <div class="c-footer__player__content__text">
-                        <h2 class="c-bpm_text c-bpm_text--average">104</h2>
+                        <h2 class="c-bpm_text c-bpm_text--average js-hartslag__gem">104</h2>
                         <p>BPM</p>
                     </div>
                 </div>
                 <div class="c-loadbar">
-                    <progress class="c-loadbar__bar" id="file" max="100" value="10">10</progress>
-                    <p class="c-loadbar__text"><span>0</span>%</p>
+                    <progress class="c-loadbar__bar js-loadbar" id="file" max="100" value="0">0</progress>
+                    <p class="c-loadbar__text"><span class="js-loadbar--procent" >0</span>%</p>
                 </div>
         </div>
 
@@ -290,7 +290,7 @@
         </div>
         </div>
         <!--popup Opniew verbinden   --->
-        <div class="c-popup-overlay--connection"></div>
+        <div class="u-game__hidden js-reconnect">
         <div class="c-popup--connection">
             <div class="c-popup__content">
                 <img class="c-popup__image" src="images/Professor.png">
@@ -301,13 +301,12 @@
                             fill="#4F46E5" />
                     </svg>
 
-                    <p>Connectie verbroken met <span class="c-bold">Groen</span></p>
-                    <div class="c-popup__buttons">
-                        <button class="c-btn--white js-back-button">Opnieuw Verbinden</button>
-                    </div>
+                    <p>Connectie verbroken met <span class="c-bold js-reconnect__text">Groen</span></p>
+                    <p>Verbinding wordt automatisch hersteld<br>(herstart het apparaat als dit te lang duurt)</p>
                 </div>
             </div>
         </div>
+    </div>
     </main>
     <footer class="c-footer">
         <div class="c-footer__player">
