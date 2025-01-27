@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="nl">
 
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Escapegame</title>
-    <link rel="stylesheet" type="text/css" media="screen" href="style/screen.css" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="stylesheet" type="text/css" media="screen" href="style/screen.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
 </head>
 
 <body>
     <header class="c-header">
         <div class="c-logo">
-            <img src="svg/Icon.svg" class="c-logo__icon">
+           <img src="svg/Icon.svg" class="c-logo__ico" alt="logo" >
+        
             <p class="c-logo__title">Escapegame</p>
         </div>
         <div class="c-timer">
@@ -62,9 +63,9 @@
             <div class="u-game__hidden js-popup__hint">
                 <div class="c-popup--hint">
                     <div class="c-popup__content">
-                        <img class="c-popup__image" src="images/Professor.png">
+                        <img class="c-popup__image" src="images/Professor.png" alt="Professor">
                         <div class="js-get__hint c-popup__items">
-                            <h3>Pas op!</h2>
+                            <h3>Pas op!</h3>
                                 <p>Een hint kost <span class="c-bold--small">100 punten</span>. Ben je zeker dat je wilt
                                     doorgaan?</p>
                                 <div class="c-popup__buttons">
@@ -93,7 +94,7 @@
         </div>
         <!-- Game 1 -->
         <div data-game="1" class="c-main">
-            <img class="c-orion" src="images/ai.png" />
+            <img class="c-orion" src="images/ai.png" alt="ai robot">
             <h6>
                 Welkom, wetenschappers. Laat zien dat jullie sterk genoeg zijn om
                 mijn uitdaging aan te gaan. Verhoog je hartslag naar <span class="js-game__difficulty--1">110</span> bpm
@@ -104,7 +105,7 @@
         </div>
         <!-- Game 2 -->
         <div data-game="2" class="u-game__hidden">
-            <img class="c-orion" src="images/ai.png">
+            <img class="c-orion" src="images/ai.png" alt="ai robot" >
             <h6>Sterk genoeg? Dat is pas het begin. Jullie brein moet net zo scherp zijn als
                 jullie lichaam. Eén van jullie moet zijn
                 hartslag naar <span class="js-game__difficulty--2">110</span> bpm brengen om mijn boodschap te
@@ -114,7 +115,7 @@
             <p class="c-bold--important js-morscode c-morsecode__game">--- .-. .---- --- -. ....- .-.. .. ..-. .</p>
             <div class="c-form__morsecode" id="morsecode-form">
                 <div>
-                    <input type="text" class="c-input js-antwoord" name="morsecode" required />
+                    <input type="text" class="c-input js-antwoord" name="morsecode" required>
                 </div>
                 <button class="js-antwoord__button o-button-reset c-btn">
                     Indienen
@@ -124,7 +125,7 @@
         </div>
         <!-- Game 3 -->
         <div data-game="3" class="c-main u-game__hidden">
-            <img class="c-orion" src="images/ai.png" />
+            <img class="c-orion" src="images/ai.png" alt="ai robot">
             <h6>
                 Wat is een team zonder samenwerking? Synchroniseer je hartslag of
                 blijf voor altijd opgesloten (<span class="js-game__difficulty--3">110</span> bpm)
@@ -134,7 +135,7 @@
 
         <!-- A -->
         <div data-game="4" class="u-game__hidden">
-            <img class="c-orion" src="images/ai.png" />
+            <img class="c-orion" src="images/ai.png" alt="ai robot">
             <h6>
                 Wat een zoektocht! Maar hier is de twist. De codefragmenten die
                 jullie nodig hebben om te ontsnappen, verschijnen pas als één van
@@ -168,7 +169,7 @@
         <!-- Memory Game -->
 
         <div data-game="5" class="u-game__hidden">
-            <img class="c-orion" src="images/ai.png">
+            <img class="c-orion" src="images/ai.png" alt="ai robot" >
             <h6 id="instructions">Je geheugen is je zwakste schakel. Probeer deze reeks getallen niet te vergeten… als
                 je dat kunt. Maar let op: zorg ervoor dat je hartslag boven de <span
                     class="js-game__difficulty--5">110</span> bpm ligt, anders zul je het niet kunnen zien.
@@ -177,7 +178,7 @@
         <h2 class="js-number u-game__hidden">1234</h2>
         <div data-game="5b" class="u-game__hidden">
             <h5>Level: <span class="js-level">1</span></h5>
-            <input type="text" class="c-input c-input__memory js-antwoord" name="morsecode" required />
+            <input type="text" class="c-input c-input__memory js-antwoord" name="morsecode" required>
             <button id="submit-button" class="c-btn__maze js-antwoord__button">Indienen</button>
             <p class="js-fail__memory c-error u-game__hidden">Fout antwoord doorgaan naar volgend level binnen <span
                     class="js-fail__memory--time"></span></p>
@@ -213,7 +214,7 @@
                 </label>
             </div>
 
-            <img class="c-orion" src="images/ai.png">
+            <img class="c-orion" src="images/ai.png" alt="ai robot" >
             <h6>Kies één van jullie om de druk te doorstaan. Deze speler moet 30 seconden hun
                 hartslag boven de <span class="js-game__difficulty--6">110</span> bpm houden om het
                 slot te openen. Maar pas op: als de hartslag zakt, reset de timer. Lukt het jullie, of falen jullie
@@ -226,7 +227,7 @@
         <!-- Game 7 -->
 
         <div data-game="7" class="c-main u-game__hidden">
-            <img class="c-orion" src="images/ai.png">
+            <img class="c-orion" src="images/ai.png" alt="ai robot" >
             <h6>Wat denken jullie? Denken jullie dat ik het simpel maak? Ik heb de cijfers
                 verstopt in de kamer, Zoek goed. Elk vakje
                 vereist een getal. Maar jullie kunnen de cijfers pas invoeren als jullie allemaal hun hartslag boven de
@@ -236,29 +237,28 @@
             <div class="input-container">
                 <div class="input-wrapper red">
                     <input data-color="R" class="o-button-reset js-antwoord" type="number" min="0" max="99"
-                        placeholder="0" />
+                        placeholder="0">
                 </div>
                 <div class="input-wrapper blue">
                     <input data-color="B" class="o-button-reset js-antwoord" type="number" min="0" max="99"
-                        placeholder="0" />
+                        placeholder="0">
                 </div>
                 <div class="input-wrapper green">
                     <input data-color="G" class="o-button-reset js-antwoord" type="number" min="0" max="99"
-                        placeholder="0" />
+                        placeholder="0">
                 </div>
                 <div class="input-wrapper yellow">
                     <input data-color="Y" class="o-button-reset js-antwoord" type="number" min="0" max="99"
-                        placeholder="0" />
+                        placeholder="0">
                 </div>
             </div>
-            <p class="c-error" id="errordivID"></p>
             <div><button class="c-btn js-antwoord__button">Indienen</button></div>
             <p class="c-error js-error--colorpuzzel"></p>
         </div>
 
         <!-- Game 8 -->
         <div data-game="8" class="c-main u-game__hidden">
-            <img class="c-orion" src="images/ai.png">
+            <img class="c-orion" src="images/ai.png" alt="ai robot" >
             <h6>Hier scheiden we de sterken van de zwakken. Kunnen jullie de puzzel kraken? Je
                 zult de code pas kunnen invoeren als
                 jullie allemaal een hartslag van minstens <span class="js-game__difficulty--8">110</span> bpm hebben
@@ -276,12 +276,12 @@
         <!-- game 9 -->
 
         <div data-game="9" class="c-main u-game__hidden">
-            <img class="c-orion" src="images/ai.png">
+            <img class="c-orion" src="images/ai.png" alt="ai robot" >
             <h6>Een team werkt als een machine. Eén fout, en alles stort in. Jullie moeten als
                 groep samen gemiddeld <span class="js-game__difficulty--9">110</span> bpm voor 5
                 seconden behalen. Beweeg, adem, en werk samen… anders wordt het einde van jullie avontuur.
             </h6>
-            <h4>Gemiddelde</h5>
+            <h4>Gemiddelde</h4>
                 <div class="c-footer__player__content c-footer__player__content--average">
                     <svg width="175" height="153" viewBox="0 0 149 130" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path
@@ -303,18 +303,18 @@
         <!-- Game 10 -->
 
         <div data-game="10" class="c-main u-game__hidden">
-            <img class="c-orion" src="images/ai.png">
+            <img class="c-orion" src="images/ai.png" alt="ai robot" >
             <h6>De ultieme test: kalmeer je geest, stabiliseer je hart. Alleen dan ben je vrij.
                 Als je hartslag <span class="js-game__difficulty--10">110</span> bpm bereikt en
                 vasthoudt voor 5 seconden, zijn jullie vrij.
             </h6>
         </div>
-        </div>
-        <!--popup Opniew verbinden   --->
+
+        <!-- Poppup opnieuw verbinden  -->
         <div class="u-game__hidden js-reconnect">
             <div class="c-popup--connection">
                 <div class="c-popup__content">
-                    <img class="c-popup__image" src="images/Professor.png">
+                    <img class="c-popup__image" src="images/Professor.png" alt="Professor">
                     <div class="c-popup__items">
                         <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <path fill-rule="evenodd" clip-rule="evenodd"
