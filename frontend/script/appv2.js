@@ -20,7 +20,7 @@ let gamegoing = false;
 let hartslag = {}
 let gamedone = false;
 let game = 1;
-let games = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+let games = [2, 3, 4, 5, 6, 7, 8, 9,];
 let antwoord = "";
 let antwoordSpeler = "";
 let dataget = false;
@@ -186,16 +186,9 @@ const ListenToStart = () => {
         console.error("Error during session creation:", error);
       }
     } else {
-      if (!groepsnaam) {
-        errors += "Vul een groepsnaam in<br>";
-      }
-      if (!moeilijkheid) {
-        errors += "Selecteer een moeilijkheid<br>";
-      }
-      if (devices.length < 2) {
-        errors += "Selecteer minstens 2 spelers";
-      }
-      document.querySelector(".js-error").innerHTML = errors;
+      if (!groepsnaam || !moeilijkheid || devices.length < 2) {
+       document.querySelector(".js-error").innerHTML = "Selecteer en vul alle velden in<br>";
+    }
     }
   });
 };
@@ -302,7 +295,15 @@ const SelectGame = () => {
         getHint.classList.add('c-popup__items');
         currentGameElement.classList.add('u-game__hidden');
         currentGameElement.classList.remove('fadeOutFlex');
-        game += 1;
+        if(games.length >0){
+        let randomIndex = Math.floor(Math.random() * games.length);
+        let randomGame = games[randomIndex];
+        games.splice(randomIndex, 1);
+        game = randomGame;
+        }
+        else{
+          game = 10;
+        }
         if (game in gameHints) {
           console.log("Show hint");
           showHint.classList.remove("u-game__hidden");
