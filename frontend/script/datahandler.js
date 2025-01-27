@@ -1,6 +1,6 @@
 'use strict';
 
-const handleData = function (url, callbackFunctionName, callbackErrorFunctionName = null, method = 'GET', body = null) {
+const handleData = function (url, callbackFunctionName = null, callbackErrorFunctionName = null, method = 'GET', body = null, extraParam = null) {
     fetch(url, {
         method: method,
         body: body,
@@ -14,8 +14,6 @@ const handleData = function (url, callbackFunctionName, callbackErrorFunctionNam
                 if (callbackErrorFunctionName) {
                     console.warn(`>> Callback errorfunctie ${callbackErrorFunctionName.name}(response) wordt opgeroepen`);
                     callbackErrorFunctionName(response);
-                } else {
-                    console.warn('>> Er is geen callback errorfunctie meegegeven als parameter');
                 }
             } else {
                 console.info('>> Er is een response teruggekomen van de server');
@@ -25,8 +23,10 @@ const handleData = function (url, callbackFunctionName, callbackErrorFunctionNam
         .then(function (jsonObject) {
             if (jsonObject) {
                 console.info('>> JSONobject is aangemaakt');
-                console.info(`>> Callbackfunctie ${callbackFunctionName.name}(response) wordt opgeroepen`);
-                callbackFunctionName(jsonObject);
+                if (callbackFunctionName) {
+                    console.info(`>> Callbackfunctie ${callbackFunctionName.name ? callbackFunctionName.name : 'anonymous'}(response, extraParam) wordt opgeroepen`);
+                    callbackFunctionName(jsonObject, extraParam);
+                }
             }
         })
         .catch(function (error) {

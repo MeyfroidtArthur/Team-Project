@@ -3,7 +3,6 @@ const SessionId = new URLSearchParams(window.location.search).get("SessionId");
 const lanIP = `${window.location.hostname}:5000`;
 const socketio = io(lanIP);
 const urlParams = new URLSearchParams(window.location.search);
-const gameID = urlParams.get("SessionId") | 1;
 const popupOverlay = document.querySelector(".js-popup-overlay");
 const popup = document.querySelector(".js-popup");
 const backButton = document.querySelector(".js-back-button");
@@ -15,86 +14,25 @@ const gameHints = {
   3: "Zoek naar verborgen cijfers in de kamer en combineer ze.",
   // Voeg hier meer hints toe voor andere games
 };
-
 let gamegoing = false;
 let hartslag = {}
-let gamedone = true;
-let game = 0;
-let games = [0,1,2,3,4,5,6,7,8,9];
+let gamedone = false;
+let game = 1;
+let games = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
 let antwoord = "";
 let antwoordSpeler = "";
 let dataget = false;
-
+let Startgametime = "";
+let punten = 0;
+let difficulty = 0;
+let show = false;
+let wrong = false;
+let fases = [];
+let fase = 0;
+let isSelectingGame = false;
 
 const Instellingen = (data) => {
   window.location.href = `instellingen.html?SessionId=${data.SessionId}`;
-};
-
-const ListenTo = () => {
-  const Confirm = document.querySelector(".js-btn");
-  const GroepsnaamElement = document.querySelector(".js-groepsnaam");
-  let ErrorDiv = document.querySelector(".js-errorDivID");
-  GroepsnaamElement.addEventListener("input", function () {
-    ErrorDiv = document.querySelector(".js-errorDivID");
-    if (GroepsnaamElement.value && ErrorDiv) {
-      ErrorDiv.remove();
-    }
-  });
-  Confirm.addEventListener("click", function () {
-    console.log("clicked");
-    ErrorDiv = document.querySelector(".js-errorDivID");
-    if (GroepsnaamElement) {
-      const Groepsnaam = GroepsnaamElement.value;
-      if (!Groepsnaam) {
-        if (!ErrorDiv) {
-          const pElement = document.querySelector(".js-groepsnaam");
-          const divElement = document.createElement("p");
-          divElement.className = "js-errorDivID c-errordivID";
-          pElement.parentNode.insertBefore(divElement, pElement.nextSibling);
-          ErrorDiv = document.querySelector(".js-errorDivID");
-        }
-        ErrorDiv.innerHTML = `Dit veld mag niet leeg zijn`;
-      } else {
-        const url = `http://${lanIP}/api/v1/session`;
-        handleData(url, CreateUser, null, "GET");
-      }
-    } else {
-      console.error("Element with class .js-groepsnaam not found!");
-    }
-  });
-};
-
-const CreateUser = (data) => {
-  const GroepsnaamElement = document.querySelector(".js-groepsnaam");
-  let ErrorDiv = document.querySelector(".js-errorDivID");
-  const Groepsnaam = GroepsnaamElement.value;
-  let NameExist = false;
-  for (const session of data.Sessions) {
-    if (session.groepName == Groepsnaam) {
-      if (!ErrorDiv) {
-        const pElement = document.querySelector(".js-groepsnaam");
-        const divElement = document.createElement("p");
-        divElement.className = "js-errorDivID c-errordivID";
-        pElement.parentNode.insertBefore(divElement, pElement.nextSibling);
-        ErrorDiv = document.querySelector(".js-errorDivID");
-      }
-      ErrorDiv.innerHTML = `<p class="error-message">Deze groepsnaam bestaat al</p>`;
-      NameExist = true;
-    }
-  }
-  if (!NameExist == true) {
-    const url = `http://${lanIP}/api/v1/session`;
-    const newSession = JSON.stringify({ groepsnaam: Groepsnaam });
-    handleData(
-      url,
-      Instellingen,
-      (error) => {
-        console.error("Error making session:", error);
-      },
-      "POST",
-      newSession
-    );
-  }
 };
 
 const GetSession = () => {
@@ -107,14 +45,17 @@ const GetSession = () => {
 const ShowSession = (data) => {
   const GroepsnaamElement = document.querySelector(".js-groepsnaam");
   const Groepsnaam = data.groepName;
-  console.log(Groepsnaam);
-  GroepsnaamElement.innerHTML = Groepsnaam;
+  difficulty = data.moeilijkheid;
+  if (document.querySelector('.js-games')) {
+    GroepsnaamElement.innerHTML = Groepsnaam;
+  }
+  const payload = JSON.stringify({ fase: 'start' });
+  handleData(`http://${lanIP}/api/v1/session/${SessionId}`, GetDevicesGame, (error) => { }, "PUT", payload, null);
 };
 
 const BluetoothDevices = () => {
   let devicesContainer = document.querySelector(".js-form__player");
   socketio.on("B2F_Found_Devices", (data) => {
-    // Collect existing devices
     let existingdevcies = [];
     if (devicesContainer) {
       const devicesnow = devicesContainer.querySelectorAll(".js-device");
@@ -127,13 +68,9 @@ const BluetoothDevices = () => {
     let devicesfound = [];
 
     for (const device of data) {
-      const parsedDevice = JSON.parse(device);
-      devicesfound.push(parsedDevice.deviceID);
-      if (!existingdevcies.includes(parsedDevice.deviceID)) {
-        devices += `<label class="js-device c-form__player--container" for="${parsedDevice.deviceID}" data-deviceID="${parsedDevice.deviceID}">
-                      <input class="c-form__player--checkbox" id="${parsedDevice.deviceID}" type="checkbox" name="players" value="${parsedDevice.name}">
-                      <p class="c-form__player--circle">${parsedDevice.name}</p>
-                    </label>`;
+      devicesfound.push(device.deviceID);
+      if (!existingdevcies.includes(device.deviceID)) {
+        devices += `<label class="c-player__option js-device" for="${device.deviceID}" data-deviceID="${device.deviceID}"><input id="${device.deviceID}" type="checkbox" name="scientist" value="${device.name}"><img class="c-scientist__${device.name.toLowerCase()}" src="${device.img}" alt="${device.name} Scientist"></label>`;
       }
     }
 
@@ -162,247 +99,136 @@ const BluetoothDevices = () => {
   });
 };
 
+const CreateUser = (data, sessiondata) => {
+  const created = false;
+  for (const session of data.Sessions) {
+    if (session.groepName == sessiondata.groepsnaam) {
+      document.querySelector(".js-error").innerHTML = "Groepsnaam bestaat al";
+      created = true;
+    }
+  }
+  if (created == false) {
+    console.log(sessiondata);
+    const creategame = JSON.stringify({
+      groepsnaam: sessiondata.groepsnaam,
+      moeilijkheidsgraad: sessiondata.moeilijkheidsgraad
+    });
+    const url = `http://${lanIP}/api/v1/session`;
+    handleData(url, CreateUserDevices, (error) => {
+      console.error("Error during device creation:", error);
+    }, "POST", creategame, sessiondata.devices);
+  }
+}
+
+const CreateUserDevices = (session, devices) => {
+  let ConnectDevices = [];
+  for (const device of devices) {
+    const creategamedevice = JSON.stringify({
+      sessionID: session.SessionId,
+      deviceID: device.id
+    });
+    const devicesession = `http://${lanIP}/api/v1/devices`;
+    console.log(creategamedevice);
+    handleData(devicesession, null, (error) => { console.error("Something went wrong", error); }, "POST", creategamedevice);
+    ConnectDevices.push(parseInt(device.id));
+  }
+  socketio.emit("BF2_Playing_Devices", { ConnectDevices: ConnectDevices });
+  const loading = document.querySelector(".js-loading--devices");
+  loading.classList.remove("hidden");
+  socketio.on("BF2_Devices_Connected", (data) => {
+    window.location.href = `game.html?SessionId=${session.SessionId}`;
+  });
+}
+
 const ListenToStart = () => {
   const startgame = document.querySelector(".js-start__game");
-  startgame.addEventListener("click", function () {
-    const devicesContainer = document.querySelector(".js-form__player");
-    const device = document.querySelector(".js-device");
+  startgame.addEventListener("click", async function () {
+    const groepsnaam = document.querySelector(".js-antwoord").value;
+    const moeilijkheid = document.querySelector('input[name="difficulty"]:checked');
+    const devices = document.querySelectorAll("input[name='scientist']:checked");
+    let errors = "";
 
-    if (device) {
-      const devices = devicesContainer.querySelectorAll(".js-device");
-      let players = [];
-      for (const device of devices) {
-        const checkbox = device.querySelector("input[type='checkbox']");
-        if (checkbox.checked) {
-          players.push(parseInt(device.dataset.deviceid));
-        }
-      }
-      const selectedRadio = document.querySelector(
-        'input[name="difficulty"]:checked'
-      );
-      console.log(`Selected difficulty: ${selectedRadio.value}`);
-      console.log(players);
-      if (players.length < 2) {
-        alert("Selecteer minstens 2 spelers");
-      } else {
-        socketio.emit("B2F_Scanning_Stop");
-        const urlsession = `http://${lanIP}/api/v1/session/${SessionId}`;
-        const startsession = JSON.stringify({
-          moeilijkheid: selectedRadio.value
-        });
-        handleData(
-          urlsession,
-          HandleDataPlace,
-          (error) => {
-            console.error("Error starting game:", error);
-          },
-          "PUT",
-          startsession
-        );
-        const devicesession = `http://${lanIP}/api/v1/devices`;
-        for (const player of players) {
-          const creategamedevice = JSON.stringify({
-            sessionID: gameID,
-            deviceID: player
-          });
-          handleData(
-            devicesession,
-            HandleDataPlace,
-            (error) => {
-              console.error("Error creating game device:", error);
-            },
-            "POST",
-            creategamedevice
-          );
-        }
-        players = [...new Set(players)];
-        console.log(players);
-        socketio.emit("BF2_Playing_Devices", { players: players });
-        socketio.emit("BF2_Playing_Devices", { players: players });
-        const loadingDiv = document.querySelector(".c-loading__back");
-        loadingDiv.classList.remove('hidden');
-        loadingDiv.classList.add('show-flex');
+    if (groepsnaam && moeilijkheid && devices.length >= 2) {
+      document.querySelector(".js-error").innerHTML = "";
+      socketio.emit("B2F_Scanning_Stop");
 
+      const urlsession = `http://${lanIP}/api/v1/session`;
 
-        socketio.on("BF2_Devices_Connected", (data) => {
-          window.location.href = `game.html?SessionId=${gameID}`;
-        });
+      const startsession = { moeilijkheidsgraad: moeilijkheid.value, groepsnaam: groepsnaam, devices: devices };
 
+      try {
+        const url = `http://${lanIP}/api/v1/session`;
+        handleData(url, CreateUser, null, "GET", null, startsession);
+      } catch (error) {
+        console.error("Error during session creation:", error);
       }
     } else {
-      alert("Selecteer minstens 2 spelers");
+      if (!groepsnaam) {
+        errors += "Vul een groepsnaam in<br>";
+      }
+      if (!moeilijkheid) {
+        errors += "Selecteer een moeilijkheid<br>";
+      }
+      if (devices.length < 2) {
+        errors += "Selecteer minstens 2 spelers";
+      }
+      document.querySelector(".js-error").innerHTML = errors;
     }
   });
 };
 
-const HandleDataPlace = (data) => {};
+const HandleDataPlace = (data) => { };
 
 const ListenToHeart = (devices) => {
   let spelerdevices = "";
+  let choosespelers = "";
   for (const device of devices.Devices) {
-    spelerdevices += `<div class="c-footer__player">
-            <p class="c-bold--player">${device.name}</p>
-            <div data-hartslagID ="${device.deviceID}" class="c-heartrate">
-                <p data-hartslag="${device.deviceID}" class="c-heartrate__bpm">0 bpm</p>
-                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path
-                        d="M10 17.5C10 17.5 1.875 13.125 1.875 7.96875C1.875 6.84987 2.31947 5.77681 3.11064 4.98564C3.90181 4.19447 4.97487 3.75 6.09375 3.75C7.85859 3.75 9.37031 4.71172 10 6.25C10.6297 4.71172 12.1414 3.75 13.9062 3.75C15.0251 3.75 16.0982 4.19447 16.8894 4.98564C17.6805 5.77681 18.125 6.84987 18.125 7.96875C18.125 13.125 10 17.5 10 17.5Z"
-                        stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+    spelerdevices += `
+        <div class="c-footer__player">
+            <div class="c-footer__player__content">
+                <svg width="175" height="153" viewBox="0 0 149 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path class="c-stroke--${device.name.toLowerCase()}"
+                        d="M74.5 128C74.5 128 2 87.9091 2 40.6591C2 30.4061 5.96608 20.573 13.0257 13.323C20.0854 6.073 29.6604 2 39.6442 2C55.3921 2 68.8812 10.8128 74.5 24.9091C80.1187 10.8128 93.6079 2 109.356 2C119.34 2 128.915 6.073 135.974 13.323C143.034 20.573 147 30.4061 147 40.6591C147 87.9091 74.5 128 74.5 128Z"
+                        fill="white" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
+                <div class="c-footer__player__content__text">
+                    <h2 data-hartslagID="${device.deviceID}"  data-hartslag="${device.deviceID}" class="c-bpm_text">0</h2>
+                    <p data-hartslagID="${device.deviceID}" class="">BPM</p>
+                </div>
             </div>
-        </div>`;
+        </div>
+        `;
+    choosespelers += `<label class="c-player__option">
+                    <input type="radio" name="scientist" value="${device.deviceID}">
+                    <img class="c-img--small c-scientist__${device.name.toLowerCase()}" src="images/Scientist_${device.name.toLowerCase()}.png" alt="${device.name} Scientist">
+                    </label>`;
     hartslag[device.deviceID] = 0;
   }
-  console.log(spelerdevices);
+  const choosespeler = document.querySelector(".js-radio__player");
+  choosespeler.innerHTML = choosespelers;
   const speler = document.querySelector(".c-footer");
   speler.innerHTML = spelerdevices;
+
   socketio.on("BF2_HeartRate", (data) => {
     const bpm = document.querySelector(`[data-hartslag="${data.Device}"]`);
     hartslag[data.Device] = data.Heart_rate;
-    bpm.innerHTML = `${data.Heart_rate} bpm`;
-    SelectGame();
+    bpm.innerHTML = `${data.Heart_rate}`;
+    if (!isSelectingGame) {
+      SelectGame();
+    }
   });
+
   document.querySelector(".js-stop").addEventListener("click", function () {
-    socketio.emit("BF2_Stop");
+    socketio.emit("BF2_Connect_Stop");
   });
+
 };
 
-const showHint = () => {
-  popupOverlay.style.display = "block";
-  popup.style.display = "block";
-};
-
-const closePopup = () => {
-  popupOverlay.style.display = "none";
-  popup.style.display = "none";
-};
-
-// Show hint when the hint button is clicked
-if (hintButton) {
-  hintButton.addEventListener("click", () => {
-    showHint();
-  });
-}
-
-// Close popup without showing a hint when the back button is clicked
-if (backButton) {
-  backButton.addEventListener("click", () => {
-    closePopup();
-  });
-}
-
-// // Show the hint content and close the popup after showing it
-// if (confirmButton) {
-//   confirmButton.addEventListener("click", () => {
-//     const popupContent = popup.querySelector(".c-popup__items");
-//     popupContent.innerHTML = `
-//       <h3>Hifer is je hint!</h3>
-//        <p>${hint}</p>
-//       <button class="c-btn__hint--pop-up js-close-popup">Sluiten</button>
-//     `;
-
-//     // Close the popup when the "Sluiten" button is clicked
-//     const closePopupButton = popup.querySelector(".js-close-popup");
-//     closePopupButton.addEventListener("click", () => {
-//       closePopup();
-//     });
-//   });
-// }
-
-// Close popup when the overlay is clicked
-if (popupOverlay) {
-  popupOverlay.addEventListener("click", () => {
-    closePopup();
-  });
-};
-
-// Add the hint functionality to the js-games section
-const addHint = () => {
-  console.log("adding hint function");
-
-  // Initialize the popup for hint functionality if in the games section
-  if (document.querySelector(".js-games")) {
-    if (hintButton) {
-      hintButton.addEventListener("click", () => {
-        showHint();
-      });
-    }
-
-    if (backButton) {
-      backButton.addEventListener("click", () => {
-        closePopup();
-      });
-    }
-
-    if (confirmButton) {
-      confirmButton.addEventListener("click", () => {
-        const popupContent = popup.querySelector(".c-popup__items");
-        const hint = gameHints[gameID];
-        popupContent.innerHTML = `
-          <h2 class="c-popup__title">Hier is je hint!</h2>
-          <p>${hint}</p>
-          <button class="c-btn__hint--pop-up js-close-popup">Sluiten</button>
-        `;
-
-        // Close the popup when the "Sluiten" button is clicked
-        const closePopupButton = popup.querySelector(".js-close-popup");
-        closePopupButton.addEventListener("click", () => {
-          closePopup();
-        });
-      });
-    }
-
-    if (popupOverlay) {
-      popupOverlay.addEventListener("click", () => {
-        closePopup();
-      });
-    }
-  }
-};
-
-// Show hint when the hint button is clicked
-if (hintButton) {
-  hintButton.addEventListener("click", () => {
-    showHint();
-  });
-}
-
-// Close popup without showing a hint when the back button is clicked
-if (backButton) {
-  backButton.addEventListener("click", () => {
-    closePopup();
-  });
-}
-
-// Show the hint content and close the popup after showing it
-if (confirmButton) {
-  confirmButton.addEventListener("click", () => {
-    const popupContent = popup.querySelector(".c-popup__content");
-    popupContent.innerHTML = `
-      <h2>Hier is je hint!</h2>
-       <p>${hint}</p>
-      <button class="c-btn__hint--pop-up js-close-popup">Sluiten</button>
-    `;
-
-    // Close the popup when the "Sluiten" button is clicked
-    const closePopupButton = popup.querySelector(".js-close-popup");
-    closePopupButton.addEventListener("click", () => {
-      closePopup();
-    });
-  });
-}
-
-// Close popup when the overlay is clicked
-if (popupOverlay) {
-  popupOverlay.addEventListener("click", () => {
-    closePopup();
-  });
-};
-
-const GetDevicesGame = () => {
-  const url = `http://${lanIP}/api/v1/devicesgame/${gameID}`;
+const GetDevicesGame = (data) => {
+  StartTimer();
+  const url = `http://${lanIP}/api/v1/devicesgame/${SessionId}`;
   handleData(url, ListenToHeart, (error) => {
-    console.error("Error fetching devices:", error);
+    console.error("Error fetching devices:", error), "GET", null, null;
   });
 };
 
@@ -425,102 +251,156 @@ const MorseCode = (data) => {
   console.log(antwoord);
   const morse = document.querySelector(".js-morscode");
   morse.innerHTML = data.morse;
+  console.log("Morse code is fetched");
   dataget = true;
 }
 
 const SelectGame = () => {
-  if(gamedone == true){
-  const currentGameElement = document.querySelector(`[data-game="${game}"]`);
-
-  if (currentGameElement) {
-    currentGameElement.classList.remove('fadeInFlex');
-    currentGameElement.classList.add('fadeOutFlex');
-    setTimeout(() => {
-      currentGameElement.classList.add('u-game__hidden');
-    }, 1000); // Match the duration of the fadeOutFlex animation
-  }
-
-  game += 1;
-
-  const nextGameElement = document.querySelector(`[data-game="${game}"]`);
-  if (nextGameElement) {
-    nextGameElement.classList.remove('u-game__hidden', 'fadeOutFlex');
-    nextGameElement.classList.add('fadeInFlex');
-  }
-
-  const progressBar = document.querySelector(`.c-progressbar__bar[data-GameDone="${game}"]`);
-  if (progressBar) {
-    progressBar.classList.add('c-progressbar__bar--checked');
-  }
-  gamedone = false;
+  if (gamedone == true) {
+    isSelectingGame = true;
+    let currentGameElement;
+    if (game == 4 || game == 5) {
+      currentGameElement = document.querySelector(`[data-game="${game}b"]`);
+    } else {
+      currentGameElement = document.querySelector(`[data-game="${game}"]`);
+    }
+    if (currentGameElement) {
+      currentGameElement.classList.add('fadeOutFlex');
+      currentGameElement.classList.remove('c-main');
+      setTimeout(() => {
+        currentGameElement.classList.add('u-game__hidden');
+        currentGameElement.classList.remove('fadeOutFlex');
+        game += 1;
+        const nextGameElement = document.querySelector(`[data-game="${game}"]`);
+        if (nextGameElement) {
+          nextGameElement.classList.remove('u-game__hidden', 'fadeOutFlex');
+          nextGameElement.classList.add('c-main');
+          const progressBar = document.querySelector(`.c-progressbar__bar[data-GameDone="${game}"]`);
+          if (progressBar) {
+            progressBar.classList.add('c-progressbar__bar--checked');
+          }
+          dataget = false;
+          gamedone = false;
+          isSelectingGame = false; // Reset the flag
+          SelectGame();
+        }
+      }, 1000); // Match the duration of the fadeOutFlex animation
+    }
   }
   switch (game) {
     case 1:
-      Game0();
+      if (dataget == false) {
+        Startgametime = new Date().toISOString();
+        dataget = true;
+      } else {
+        Game0();
+      }
       break;
     case 2:
-      if(dataget == false){
+      if (dataget == false) {
         const url = `http://${lanIP}/api/v1/morse`;
         handleData(url, MorseCode, (error) => {
           console.error("Error fetching morse:", error), 'GET';
-        })
+        });
+        Startgametime = new Date().toISOString();
       }
-      if(dataget == true){
+      if (dataget == true) {
         Game1();
       }
       break;
     case 3:
-      Game2();
+      if (dataget == false) {
+        Startgametime = new Date().toISOString();
+        dataget = true;
+      } else {
+        Game2();
+      }
       break;
     case 4:
-      
-      if(dataget == true){     
+      if (dataget == false) {
+        Startgametime = new Date().toISOString();
+        fetchMaze();
+      } else {
         Game3();
       }
       break;
     case 5:
-      Game4();
+      if (dataget == false) {
+        MemoryGame();
+        roundpoints = 0;
+      } else {
+        if (show == true) {
+          console.log("show number");
+          checkHartslag(110, 120);
+          showNumber();
+        } else {
+          if (wrong == false) {
+            Game4();
+          }
+        }
+      }
       break;
     case 6:
-      Game5();
+      if (dataget == false) {
+        Startgametime = new Date().toISOString();
+      } else {
+        Game5();
+      }
       break;
     case 7:
-      Game6();
+      if (dataget == false) {
+        Startgametime = new Date().toISOString();
+        antwoord = { R: 22, B: 13, G: 8, Y: 11 };
+      } else {
+        Game6();
+      }
       break;
     case 8:
-      Game7();
+      if (dataget == false) {
+        roundpoints = 0;
+        antwoord = "A419J98Y525";
+      } else {
+        Game7();
+      }
       break;
     case 9:
-      Game8();
+      if (dataget == false) {
+        Startgametime = new Date().toISOString();
+      } else {
+        Game8();
+      }
       break;
     case 10:
-      Game9();
+      if (dataget == false) {
+        Startgametime = new Date().toISOString();
+      } else {
+        Game9();
+      }
       break;
   }
 }
 
+
+
 const Game0 = () => {
   const outOfRange = [];
-
+  console.log(hartslag);
   for (const [id, value] of Object.entries(hartslag)) {
-    const element = document.querySelector(`[data-hartslagID="${id}"]`);
+    const elements = document.querySelectorAll(`[data-hartslagid="${id}"]`);
     if (value < 110) {
       outOfRange.push({ id, value });
-      if (element) {
-        element.classList.remove('c-heartrate--green');
+      elements.forEach(element => {
         element.classList.add('c-heartrate--red');
-      }
+      });
     } else {
-      if (element) {
+      elements.forEach(element => {
         element.classList.remove('c-heartrate--red');
-        element.classList.add('c-heartrate--green');
-      }
+      });
     }
   }
 
   if (outOfRange.length === 0) {
-    console.log("hello");
-    gamedone = true;
+
     for (const [id, value] of Object.entries(hartslag)) {
       const element = document.querySelector(`[data-hartslagID="${id}"]`);
       if (element) {
@@ -528,57 +408,288 @@ const Game0 = () => {
         element.classList.remove('c-heartrate--red');
       }
     }
+    dataget = false;
+    CreatePoints(1, 100, new Date().toISOString());
+    gamedone = true;
+    SelectGame();
   }
 }
 
 const Game1 = () => {
-  checkHartslag();
+  checkHartslag(120, 130);
   if (antwoordSpeler == antwoord) {
+    console.log("Game 2 done");
+    dataget = false;
+    antwoordSpeler = "";
+    CreatePoints(2, 250, new Date().toISOString());
     gamedone = true;
+    SelectGame();
   }
 }
 
+
 const Game2 = () => {
   const outOfRange = [];
-
   for (const [id, value] of Object.entries(hartslag)) {
-    const element = document.querySelector(`[data-hartslagID="${id}"]`);
+    const elements = document.querySelectorAll(`[data-hartslagID="${id}"]`);
     if (value < 95 || value > 105) {
       outOfRange.push({ id, value });
-      if (element) {
-        element.classList.remove('c-heartrate--green');
-        element.classList.add('c-heartrate--red');
-      }
+      elements.forEach(element => {
+        if (element) {
+          element.classList.add('c-heartrate--red');
+        }
+      });
     } else {
-      if (element) {
-        element.classList.remove('c-heartrate--red');
-        element.classList.add('c-heartrate--green');
-      }
+      elements.forEach(element => {
+        if (element) {
+          element.classList.remove('c-heartrate--red');
+        }
+      });
     }
   }
 
   if (outOfRange.length === 0) {
-    console.log("hello");
-    gamedone = true;
+
     for (const [id, value] of Object.entries(hartslag)) {
-      const element = document.querySelector(`[data-hartslagID="${id}"]`);
-      if (element) {
-        element.classList.remove('c-heartrate--green');
-        element.classList.remove('c-heartrate--red');
+      const elements = document.querySelectorAll(`[data-hartslagID="${id}"]`);
+      elements.forEach(element => {
+        if (element) {
+          element.classList.remove('c-heartrate--green');
+          element.classList.remove('c-heartrate--red');
+        }
+      });
+    }
+    console.log("Game 3 done");
+    CreatePoints(3, 100, new Date().toISOString());
+    gamedone = true;
+    dataget = false;
+    SelectGame();
+  }
+}
+
+async function fetchMaze() {
+  try {
+    const url = `http://${lanIP}/api/v1/maze`;
+    const response = await fetch(url);
+    console.log(response);
+    const data = await response.json();
+    mazeData = data.maze;
+    antwoord = data.correct_path_code.join('');
+    console.log(antwoord);
+    currentSeed = data.seed; // Save the seed for later validation
+    renderMaze(mazeData);
+  } catch (error) {
+    console.error("Error fetching maze:", error);
+    responseElement.textContent = "Failed to load maze. Please try again.";
+    responseElement.style.color = "red";
+  }
+}
+
+function renderMaze(maze) {
+  const mazeRows = maze.split("\n");
+  const mazeElement = document.getElementById("maze");
+  mazeElement.innerHTML = ""; // Clear the maze element before rendering
+
+  mazeRows.forEach((row) => {
+    const rowDiv = document.createElement("div");
+    rowDiv.classList.add("maze-row"); // Optional: Add a class for styling rows
+
+    row.split("").forEach((cell) => {
+      const cellDiv = document.createElement("div");
+      cellDiv.classList.add("maze-cell"); // Add a general cell class for styling
+      const p = document.createElement("p");
+
+      if (cell === "E") {
+        cellDiv.classList.add("entry");
+        p.textContent = "E"; // Entry
+      } else if (cell === "X") {
+        cellDiv.classList.add("exit");
+        p.textContent = "X"; // Exit
+      } else if (cell === "█") {
+        cellDiv.classList.add("wall");
+        p.textContent = ""; // Wall
+      } else {
+        cellDiv.classList.add("path");
+        p.textContent = cell; // Number on the path
+      }
+
+      cellDiv.appendChild(p);
+      rowDiv.appendChild(cellDiv);
+    });
+    mazeElement.appendChild(rowDiv);
+  });
+}
+
+const Game3 = () => {
+  checkHartslag(120, 130);
+  if (antwoordSpeler == antwoord) {
+    antwoordSpeler = "";
+    gamedone = true;
+    CreatePoints(4, 100, new Date().toISOString());
+    SelectGame();
+  }
+}
+
+const showNumber = () => {
+  const memoryElement = document.querySelector(`[data-game="${game}b"]`);
+  const memoryStartElement = document.querySelector(`[data-game="${game}"]`);
+  const inputElement = memoryElement.querySelector('input');
+  const level = document.querySelector('.js-level');
+  inputElement.value = "";
+  const numberElement = document.querySelector(`.js-number`);
+  if (fase == 0) {
+    memoryStartElement.classList.add('fadeOutFlex');
+    memoryStartElement.classList.remove('c-main');
+    setTimeout(() => {
+      memoryStartElement.classList.add('u-game__hidden');
+      memoryStartElement.classList.remove('fadeOutFlex');
+      numberElement.innerHTML = fases[fase];
+      numberElement.classList.remove('u-game__hidden', 'fadeOutFlex');
+      numberElement.classList.add('fadeInFlex');
+      setTimeout(() => {
+          level.innerHTML = `${fase + 1}`;
+        numberElement.classList.add('fadeOutFlex')
+        numberElement.classList.remove('c-main');
+        setTimeout(() => {
+          numberElement.classList.add('u-game__hidden');
+          numberElement.classList.remove('fadeOutFlex');
+          memoryElement.classList.remove('u-game__hidden', 'fadeOutFlex');
+          memoryElement.classList.add('c-main');
+        }, 1000);
+      }, 4000);
+    }, 1000);}
+  
+  else {
+    memoryElement.classList.add('fadeOutFlex');
+    memoryElement.classList.remove('c-main');
+    setTimeout(() => {
+      memoryElement.classList.add('u-game__hidden');
+      memoryElement.classList.remove('fadeOutFlex');
+      numberElement.innerHTML = fases[fase];
+      numberElement.classList.remove('u-game__hidden', 'fadeOutFlex');
+      numberElement.classList.add('fadeInFlex');
+      setTimeout(() => {
+          level.innerHTML = `${fase + 1}`;
+        numberElement.classList.add('fadeOutFlex')
+        numberElement.classList.remove('c-main');
+        setTimeout(() => {
+          numberElement.classList.add('u-game__hidden');
+          numberElement.classList.remove('fadeOutFlex');
+          memoryElement.classList.remove('u-game__hidden', 'fadeOutFlex');
+          memoryElement.classList.add('c-main');
+        }, 1000);
+      }, 4000);
+    }, 1000);
+  }
+  show = false;
+};
+
+async function MemoryGame() {
+  const url = `http://${lanIP}/api/v1/get_number/${difficulty}`;
+  const response = await fetch(url);
+  const data = await response.json();
+  fases = data.number;
+  console.log(fases);
+  dataget = true;
+  setTimeout(() => {
+    show = true;
+  }, 5000);
+}
+
+const Game4 = () => {
+  if (fases[fase] == antwoordSpeler) {
+    fase += 1;
+    ShowPoints(25);
+    roundpoints += 25;
+    if (fase < 5) {
+      antwoordSpeler = "";
+      show = true;
+      SelectGame();
+    }
+    else {
+      dataget = false;
+      const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 5, score: roundpoints });
+      handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, "POST", jsondata);
+      gamedone = true;
+      SelectGame();
+    }
+  }
+  else if (antwoordSpeler !== "" && fases[fase] !== antwoordSpeler) {
+    wrong = true;
+    const failmemory = document.querySelector(".js-fail__memory");
+    const errortime = document.querySelector(".js-fail__memory--time");
+    failmemory.classList.remove("u-game__hidden");
+    failmemory.classList.add("fadeInFlex");
+    for (let i = 0; i < 6; i++) {
+      let time = 5 - i;
+      console.log(time);
+      setTimeout(() => {
+        errortime.innerHTML = time;
+      }, i * 1000);
+    }
+    setTimeout(() => {
+      fase += 1;
+      if (fase < 5) {
+        show = true;
+        antwoordSpeler = "";
+        wrong = false;
+        failmemory.classList.add("u-game__hidden");
+        failmemory.classList.remove("fadeInFlex");
+        SelectGame();
+      }
+      else {
+        wrong = false;
+        dataget = false;
+        const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 5, score: roundpoints });
+        handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, "POST", jsondata);
+        gamedone = true;
+        SelectGame();
+      }
+    }, 6000);
+  }
+}
+
+let timeleft = 0;
+let currentPlayertime;
+const Game5 = () => {
+  const currentPlayer = document.querySelector('input[name="scientist"]:checked');
+  const timerbpm = document.querySelector(".js-timer__bpm");
+  if (currentPlayer) {
+    console.log(currentPlayer.value);
+    const currentPlayerID = parseInt(currentPlayer.value, 10);
+    if (hartslag[currentPlayerID] < 80) {
+      timeleft = null;
+      timerbpm.innerHTML = `00:30`;
+    }
+    else if (currentPlayerID !== currentPlayertime) {
+      console.log("Start timer");
+      timeleft = null;
+      timerbpm.innerHTML = `00:30`;
+      currentPlayertime = currentPlayerID;
+    }
+    else {
+      console.log(hartslag[currentPlayerID]);
+      if (!timeleft) {
+        currentPlayertime = currentPlayerID;
+        timeleft = 31;
+        const countdown = setInterval(() => {
+          if (timeleft > 0) {
+            timeleft -= 1;
+            timerbpm.innerHTML = `00:${timeleft}`;
+            console.log(timeleft);
+          } else {
+            clearInterval(countdown);
+            timeleft = null;
+            gamedone = true;
+            dataget = false;
+            CreatePoints(6, 110, new Date().toISOString());
+            SelectGame();
+          }
+        }, 1000);
       }
     }
   }
 }
-const Game3 = () => {
-}
-
-const Game4 = () => {
-}
-
-const Game5 = () => {
-  
-};
-
 
 const Game6 = () => {
 }
@@ -592,39 +703,121 @@ const Game8 = () => {
 const Game9 = () => {
 }
 
-function checkHartslag() {
-    let values = Object.values(hartslag);
-    let avgBPM = values.reduce((a, b) => a + b) / values.length;
-    
-    let newOpacity;
-    if (avgBPM <= 110) {
-        newOpacity = 0;
-    } else if (avgBPM >= 130) {
-        newOpacity = 1;
-    } else {
-        newOpacity = (avgBPM - 110) / 20; // Linear interpolation between 120 and 140
-    }
-    
+const ShowPoints = (data) => {
+  const points = document.querySelector(".js-points");
+  if (data.score !== undefined) {
+    punten += data.score;
+  } else if (typeof data === 'number') {
+    punten += data;
+  }
+  points.innerHTML = punten;
+}
+const CreatePoints = (GameID, Maxpunten, Endgametime) => {
+  const url = `http://${lanIP}/api/v1/calculate_score`;
+  const points = JSON.stringify({ starttijd: Startgametime, eindtijd: Endgametime, sessionID: SessionId, gameID: GameID, maxpunten: Maxpunten });
+  handleData(url, ShowPoints, (error) => {
+    console.error("Error making points:", error)
+  }, "POST", points);
+}
+
+function checkHartslag(min, max) {
+  let values = Object.values(hartslag);
+  let avgBPM = values.reduce((a, b) => a + b) / values.length;
+  let newOpacity;
+  let newBlur;
+
+  if (avgBPM <= min) {
+    newOpacity = 0;
+    newBlur = 5;
+  } else if (avgBPM >= max) {
+    newOpacity = 1;
+    newBlur = 0;
+  } else {
+    newOpacity = (avgBPM - min) / 20; // Linear interpolation between 120 and 140
+    newBlur = 5 - (avgBPM - min) / (max - min) * 5; // Linear interpolation between 3 and 0
+  }
+  if (game == 2) {
     document.querySelector(".c-morsecode__game").style.opacity = newOpacity.toString();
+  }
+  if (game == 4) {
+    document.querySelectorAll('#maze div div p').forEach(element => {
+      element.style.opacity = newOpacity.toString();
+    });
+  }
+  if (game == 5) {
+    document.querySelector('.js-number').style.filter = `blur(${newBlur}px)`;
+  }
 }
 
 
 
 const ListenToButton = () => {
-    const nextbutton = document.querySelector(".js-next");
-    nextbutton.addEventListener("click", function () {
+  document.querySelectorAll('.js-antwoord').forEach(input => {
+    input.addEventListener('input', function () {
+      this.style.backgroundColor = '';
+    });
+  });
+  document.querySelectorAll('.js-back').forEach(button => {
+    button.addEventListener('click', function () {
+      const currentGameElement = document.querySelector(`[data-game="${game}b"]`);
+      if (currentGameElement) {
+        currentGameElement.classList.remove('c-main');
+        currentGameElement.classList.add('fadeOutFlex');
+        setTimeout(() => {
+          currentGameElement.classList.add('u-game__hidden');
+          currentGameElement.classList.remove('fadeOutFlex');
+          const nextGameElement = document.querySelector(`[data-game="${game}"]`);
+          if (nextGameElement) {
+            nextGameElement.classList.remove('u-game__hidden', 'fadeOutFlex');
+            nextGameElement.classList.add('c-main');
+          }
+        }, 1000); // Match the duration of the fadeOutFlex animation
+      }
+    });
+  });
+  const nextbutton = document.querySelector(".js-next");
+  nextbutton.addEventListener("click", function () {
     dataget = true;
+    const currentGameElement = document.querySelector(`[data-game="${game}"]`);
+
+    if (currentGameElement) {
+      currentGameElement.classList.remove('c-main');
+      currentGameElement.classList.add('fadeOutFlex');
+      setTimeout(() => {
+        currentGameElement.classList.add('u-game__hidden');
+        currentGameElement.classList.remove('fadeOutFlex');
+        const nextGameElement = document.querySelector(`[data-game="${game}b"]`);
+        if (nextGameElement) {
+          nextGameElement.classList.remove('u-game__hidden', 'fadeOutFlex');
+          nextGameElement.classList.add('c-main');
+        }
+      }, 1000); // Match the duration of the fadeOutFlex animation
+    }
+
+
   });
 
   const antwoordButton = document.querySelectorAll(".js-antwoord__button");
   for (const button of antwoordButton) {
     button.addEventListener("click", function () {
       console.log("clicked");
-      const allElements = document.querySelectorAll('.js-antwoord'); 
-      const visibleElements = Array.from(allElements).filter(el => window.getComputedStyle(el).display !== 'none');
+      const allElements = document.querySelectorAll('.js-antwoord');
+      const visibleElements = Array.from(allElements).filter(el => el.offsetParent !== null);
+      console.log(visibleElements.length);
+      antwoordSpeler = "";
       for (const element of visibleElements) {
-        antwoordSpeler = element.value;
+        if (visibleElements.length > 1) {
+          console.log(element.dataset.color);
+          antwoordSpeler += `${element.dataset.color}:${element.value}`;
+          if (element !== visibleElements[visibleElements.length - 1]) {
+            antwoordSpeler += ", ";
+          }
+        }
+        else {
+          antwoordSpeler = element.value;
+        }
       }
+      console.log(antwoordSpeler);
       SelectGame();
     });
   }
@@ -632,21 +825,18 @@ const ListenToButton = () => {
 
 const init = () => {
   console.log("JavaScript loaded");
-  if (document.querySelector(".js-start")) {
-    ListenTo();
-  }
   if (document.querySelector(".js-instellingen")) {
     socketio.emit("B2F_Scanning_start");
-    GetSession();
     BluetoothDevices();
     ListenToStart();
   }
   if (document.querySelector(".js-games")) {
     GetSession();
-    GetDevicesGame();
-    StartTimer();
+    document.querySelector('.js-nextgame').addEventListener('click', () => {
+      gamedone = true;
+      SelectGame();
+    });
     ListenToButton();
-    addHint();
   }
 };
 

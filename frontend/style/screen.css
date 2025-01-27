@@ -96,37 +96,37 @@ strong {
 
 h1 {
   font-size: 2.986rem;
-  line-height: 2.2857142857rem;
+  line-height: 3.4285714286rem;
   margin: 0;
 }
 
 h2 {
   font-size: 2.488rem;
-  line-height: 1.7142857143rem;
+  line-height: 2.5714285714rem;
   margin-bottom: 0;
 }
 
 h3 {
   font-size: 2.074rem;
-  line-height: 1.7142857143rem;
+  line-height: 2.5714285714rem;
   margin-bottom: 0;
 }
 
 h4 {
   font-size: 1.728rem;
-  line-height: 1.7142857143rem;
+  line-height: 2.5714285714rem;
   margin-bottom: 0;
 }
 
 h5 {
   font-size: 1.44rem;
-  line-height: 1.7142857143rem;
+  line-height: 2.5714285714rem;
   margin-bottom: 0;
 }
 
 h6 {
   font-size: 1.2rem;
-  line-height: 1.7142857143rem;
+  line-height: 2.5714285714rem;
   margin-bottom: 0;
   width: 50%;
 }
@@ -147,7 +147,7 @@ figure {
 
 ul,
 ol {
-  margin-left: 1.7142857143rem;
+  margin-left: 2.5714285714rem;
 }
 
 li ul,
@@ -158,20 +158,21 @@ li ol {
 blockquote {
   font-style: italic;
   font-size: 1.4285714286rem;
-  line-height: 2.2857142857rem;
-  margin-bottom: 1.7142857143rem;
+  line-height: 3.4285714286rem;
+  margin-bottom: 2.5714285714rem;
 }
 
 hr {
   border: 0;
   height: 1px;
   background: #dee2e6;
-  margin-bottom: 1.7142857143rem;
+  margin-bottom: 2.5714285714rem;
 }
 
 a {
   color: #4f46e5;
   transition: all 0.1s ease-in-out;
+  text-decoration: none;
 }
 
 a:hover {
@@ -238,7 +239,7 @@ input::placeholder {
     Creates a horizontal row with padding
 */
 .o-row {
-  padding: 1.7142857143rem 1.7142857143rem 0;
+  padding: 2.5714285714rem 2.5714285714rem 0;
   display: flow-root;
 }
 
@@ -252,22 +253,22 @@ input::placeholder {
 }
 
 .o-row--xs {
-  padding-top: 0.8571428571rem;
-  padding-bottom: 0.8571428571rem;
+  padding-top: 1.2857142857rem;
+  padding-bottom: 1.2857142857rem;
   background-color: white;
 }
 
 .o-row--xl {
-  padding: 4.5714285714rem;
+  padding: 6.8571428571rem;
 }
 @media (max-width: 36.0625em) {
   .o-row--xl {
-    padding: 2.2857142857rem;
+    padding: 3.4285714286rem;
   }
 }
 
 .o-row--l {
-  padding: 3.4285714286rem 1.7142857143rem;
+  padding: 5.1428571429rem 2.5714285714rem;
   background-color: #edf2f5;
 }
 
@@ -297,7 +298,7 @@ input::placeholder {
     Sections that follow each other get a margin-top
 */
 .o-section + .o-section {
-  margin-top: 1.7142857143rem;
+  margin-top: 2.5714285714rem;
 }
 
 /*
@@ -318,33 +319,33 @@ input::placeholder {
 
 /* gutter modifiers, these affect o-layout__item too */
 .o-layout--gutter {
+  margin-left: -1.2857142857rem;
+  margin-right: -1.2857142857rem;
+}
+
+.o-layout--gutter > .o-layout__item {
+  padding-left: 1.2857142857rem;
+  padding-right: 1.2857142857rem;
+}
+
+.o-layout--gutter-s {
   margin-left: -0.8571428571rem;
   margin-right: -0.8571428571rem;
 }
 
-.o-layout--gutter > .o-layout__item {
+.o-layout--gutter-s > .o-layout__item {
   padding-left: 0.8571428571rem;
   padding-right: 0.8571428571rem;
 }
 
-.o-layout--gutter-s {
-  margin-left: -0.5714285714rem;
-  margin-right: -0.5714285714rem;
-}
-
-.o-layout--gutter-s > .o-layout__item {
-  padding-left: 0.5714285714rem;
-  padding-right: 0.5714285714rem;
-}
-
 .o-layout--gutter-l {
-  margin-left: -1.1428571429rem;
-  margin-right: -1.1428571429rem;
+  margin-left: -1.7142857143rem;
+  margin-right: -1.7142857143rem;
 }
 
 .o-layout--gutter-l > .o-layout__item {
-  padding-left: 1.1428571429rem;
-  padding-right: 1.1428571429rem;
+  padding-left: 1.7142857143rem;
+  padding-right: 1.7142857143rem;
 }
 
 /* reverse horizontal row modifier */
@@ -461,7 +462,7 @@ input::placeholder {
 
 .c-logo__link {
   display: block;
-  height: 2.2857142857rem;
+  height: 3.4285714286rem;
 }
 
 .c-logo__symbol {
@@ -496,15 +497,15 @@ input::placeholder {
 .c-timer__bpm {
   border: 2px solid #4f46e5;
   color: #4f46e5;
-  border-radius: 0.5714285714rem;
-  padding: 0.2857142857rem 4.5714285714rem;
+  border-radius: 0.8571428571rem;
+  padding: 0.4285714286rem 6.8571428571rem;
 }
 
 .c-timer__bpm--small {
   border: 2px solid #4f46e5;
   color: #4f46e5;
-  border-radius: 0.5714285714rem;
-  padding: 0.1rem 0.8571428571rem;
+  border-radius: 0.8571428571rem;
+  padding: 0.1rem 1.2857142857rem;
 }
 
 @media (max-width: 950px) {
@@ -550,7 +551,7 @@ input::placeholder {
 .c-bold--player {
   font-size: medium;
   font-weight: 500;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
   margin: 0;
 }
 .c-bold--important {
@@ -573,8 +574,8 @@ input::placeholder {
   align-items: center;
   justify-content: space-between;
   position: relative;
-  padding: 0 1rem;
-  height: 6rem;
+  padding: 0 1.5rem;
+  height: 7rem;
 }
 @media (max-width: 36.0625em) {
   .c-header {
@@ -587,7 +588,7 @@ input::placeholder {
 }
 
 .c-header__user {
-  height: 2.2857142857rem;
+  height: 3.4285714286rem;
   border-radius: 100%;
 }
 @media (min-width: 36.0625em) {
@@ -607,11 +608,11 @@ input::placeholder {
 
 .c-header__logo {
   display: flex;
-  gap: 1.1428571429rem;
+  gap: 1.7142857143rem;
   align-items: center;
-  padding: 0.8571428571rem;
+  padding: 1.2857142857rem;
   background-color: #4f46e5;
-  border-radius: 2.2857142857rem;
+  border-radius: 3.4285714286rem;
 }
 
 .c-header__name {
@@ -663,14 +664,14 @@ input::placeholder {
 */
 .c-acc__list {
   display: flex;
-  gap: 2.2857142857rem;
+  gap: 3.4285714286rem;
   margin: 0;
 }
 
 .c-acc__item {
   border: 2px solid #4f46e5;
-  border-radius: 2.2857142857rem;
-  padding: 0.8571428571rem 1.7142857143rem;
+  border-radius: 3.4285714286rem;
+  padding: 1.2857142857rem 2.5714285714rem;
   display: flex;
   align-items: center;
   font-weight: 700;
@@ -715,7 +716,7 @@ input::placeholder {
 .c-amount {
   display: flex;
   flex-direction: column;
-  gap: 0.8571428571rem;
+  gap: 1.2857142857rem;
 }
 
 /*
@@ -739,14 +740,14 @@ input::placeholder {
   border-radius: 2px;
   margin-left: -4px;
   border: 2px solid #4f46e5;
-  padding: 0.2857142857rem 2.2857142857rem;
+  padding: 0.4285714286rem 3.4285714286rem;
   background-color: #eef2ff;
   z-index: 0;
   transition: background-color 0.3s, transform 0.3s ease;
 }
 @media (max-width: 700px) {
   .c-progressbar .c-progressbar__bar {
-    padding: 0.2857142857rem 1.7142857143rem;
+    padding: 0.4285714286rem 2.5714285714rem;
   }
 }
 .c-progressbar .c-progressbar__bar--checked {
@@ -775,7 +776,7 @@ input::placeholder {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
   background-color: white;
   padding: 20px;
   border-radius: 12px; /* Mooie afgeronde hoeken */
@@ -828,10 +829,10 @@ input::placeholder {
   align-items: center;
 }
 .c-heartrate--green {
-  border: 2px solid #37b24d;
+  color: #37b24d;
 }
 .c-heartrate--red {
-  border: 2px solid #f03e3e;
+  color: #f03e3e;
 }
 
 .c-heartrate__bpm {
@@ -846,7 +847,7 @@ input::placeholder {
   bottom: 0;
   left: 0;
   right: 0;
-  padding: 1rem;
+  padding: 1.5rem;
   display: flex;
   justify-content: space-around;
   align-items: center;
@@ -856,7 +857,7 @@ input::placeholder {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .c-footer__player__content {
@@ -893,12 +894,6 @@ input::placeholder {
   flex-direction: column;
   gap: 0.5rem;
 }
-.c-footer__player__content__text h2 {
-  color: #343a40;
-}
-.c-footer__player__content__text p {
-  color: #343a40;
-}
 
 .c-bpm--low {
   color: #e03131 !important;
@@ -933,7 +928,7 @@ input::placeholder {
   position: fixed;
   background-color: white;
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
-  border-radius: 2.2857142857rem;
+  border-radius: 3.4285714286rem;
   z-index: 11;
   text-align: center;
 }
@@ -942,13 +937,13 @@ input::placeholder {
   position: fixed;
   background-color: white;
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
-  border-radius: 2.2857142857rem;
+  border-radius: 3.4285714286rem;
   z-index: 11;
   text-align: center;
 }
 
 .c-popup__content {
-  padding: 2.2857142857rem;
+  padding: 3.4285714286rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -970,7 +965,7 @@ input::placeholder {
 .c-popup__buttons {
   display: flex;
   justify-content: center;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .c-popup__items {
@@ -979,7 +974,7 @@ input::placeholder {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .c-popup__image {
@@ -1008,9 +1003,9 @@ input::placeholder {
 }
 
 .c-btn__hint--pop-up {
-  padding: 0.8571428571rem 3.4285714286rem;
+  padding: 1.2857142857rem 5.1428571429rem;
   border: none;
-  border-radius: 2.2857142857rem;
+  border-radius: 3.4285714286rem;
   cursor: pointer;
   background-color: #4f46e5;
   color: white;
@@ -1055,13 +1050,14 @@ input::placeholder {
 .c-form__morsecode {
   display: flex;
   flex-direction: column;
+  gap: 1.5rem;
   width: 385px;
 }
 
 .c-form__maze {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .c-form__player--container {
@@ -1086,7 +1082,7 @@ input::placeholder {
 
 .c-form__player--checkbox {
   position: absolute;
-  bottom: 1rem;
+  bottom: 1.5rem;
   left: 9.5rem;
   cursor: pointer;
 }
@@ -1126,7 +1122,7 @@ input::placeholder {
 
 .c-radio__players {
   display: flex; /* Zet de items in een rij */
-  gap: 1rem; /* Ruimte tussen de radio buttons */
+  gap: 1.5rem; /* Ruimte tussen de radio buttons */
   width: 100%;
   justify-content: space-around;
 }
@@ -1183,14 +1179,14 @@ input::placeholder {
   flex-direction: column;
   align-items: center;
   text-align: center;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .c-form__player {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 .c-form__player img {
   width: 130px;
@@ -1234,14 +1230,14 @@ input::placeholder {
 */
 .c-difficulty__container {
   display: flex;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .c-difficulty__stars {
   display: flex;
   background-color: #eef2ff;
-  border-radius: 2.2857142857rem;
-  padding: 0.2857142857rem 0.5714285714rem;
+  border-radius: 3.4285714286rem;
+  padding: 0.4285714286rem 0.8571428571rem;
 }
 
 .c-difficulty__option {
@@ -1284,8 +1280,8 @@ input::placeholder {
   display: flex;
   align-items: center;
   justify-content: center; /* Center the content (text and arrow) initially */
-  padding: 0.8571428571rem 3.4285714286rem;
-  border-radius: 2.2857142857rem;
+  padding: 1.2857142857rem 5.1428571429rem;
+  border-radius: 3.4285714286rem;
   background-color: #4f46e5;
   color: white;
   border: 2px solid;
@@ -1307,8 +1303,8 @@ input::placeholder {
   display: flex;
   align-items: center;
   justify-content: center; /* Center the content (text and arrow) initially */
-  padding: 0.8571428571rem 3.4285714286rem;
-  border-radius: 2.2857142857rem;
+  padding: 1.2857142857rem 5.1428571429rem;
+  border-radius: 3.4285714286rem;
   background-color: white;
   color: #4f46e5;
   border: 2px solid #4f46e5;
@@ -1317,7 +1313,7 @@ input::placeholder {
   max-width: 20rem;
   position: relative;
   transition: background-color 0.3s ease; /* Smooth background transition */
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
 }
 .c-btn:hover {
   cursor: pointer;
@@ -1341,7 +1337,7 @@ input::placeholder {
   cursor: pointer;
 }
 .c-btn--settings {
-  padding: 1.1428571429rem 8rem;
+  padding: 1.7142857143rem 8rem;
   font-size: 1.2rem;
 }
 
@@ -1349,9 +1345,9 @@ input::placeholder {
   display: flex;
   align-items: center;
   justify-content: center; /* Center the content (text and arrow) initially */
-  padding: 0.5714285714rem 2.2857142857rem;
+  padding: 0.8571428571rem 3.4285714286rem;
   background-color: #4f46e5;
-  border-radius: 2.2857142857rem;
+  border-radius: 3.4285714286rem;
   color: white;
   border: 2px solid #4f46e5;
   position: relative;
@@ -1401,8 +1397,8 @@ input::placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.8571428571rem 6.8571428571rem;
-  border-radius: 2.2857142857rem;
+  padding: 1.2857142857rem 10.2857142857rem;
+  border-radius: 3.4285714286rem;
   color: white;
   background-color: #4f46e5;
   border: 2px solid #4f46e5;
@@ -1427,7 +1423,7 @@ input::placeholder {
 
 .c-btn__hint {
   gap: 0.5rem;
-  padding: 0.5714285714rem 3.4285714286rem;
+  padding: 0.8571428571rem 5.1428571429rem;
   position: absolute;
   right: 3rem;
   top: 50%;
@@ -1443,8 +1439,8 @@ input::placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0.8571428571rem 6.8571428571rem;
-  border-radius: 2.2857142857rem;
+  padding: 1.2857142857rem 10.2857142857rem;
+  border-radius: 3.4285714286rem;
   color: white;
   background-color: #4f46e5;
   border: 2px solid #4f46e5;
@@ -1469,18 +1465,18 @@ input::placeholder {
 
 .c-buttons {
   display: flex;
-  gap: 1rem;
+  gap: 1.5rem;
   align-items: center;
 }
 
 .c-buttons__score {
   display: flex;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 .c-buttons__maze {
   display: flex;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 
 /*
@@ -1520,11 +1516,12 @@ input::placeholder {
 .c-points {
   margin: 0;
   display: flex;
+  gap: 0.25rem;
   align-items: center;
   justify-content: center; /* Center the content (text and arrow) initially */
-  padding: 0.5714285714rem 0.8571428571rem;
+  padding: 0.8571428571rem 1.2857142857rem;
   background-color: #eef2ff;
-  border-radius: 2.2857142857rem;
+  border-radius: 3.4285714286rem;
   color: #4f46e5;
   border: 2px solid #4f46e5;
   position: relative;
@@ -1546,7 +1543,7 @@ input::placeholder {
   max-width: 800px;
   border-collapse: collapse;
   text-align: left;
-  border-radius: 0.5714285714rem;
+  border-radius: 0.8571428571rem;
   overflow: hidden;
   box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.1);
   color: #495057;
@@ -1612,6 +1609,7 @@ input::placeholder {
 }
 
 #maze div div p {
+  opacity: 0;
   margin: 0;
   font-size: 16px;
 }
@@ -1652,7 +1650,7 @@ input::placeholder {
   The main component is used to display the center of the site
 */
 .c-container__main {
-  height: calc(100vh - 84px - 182px);
+  height: calc(100vh - 98px - 195px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1670,7 +1668,7 @@ input::placeholder {
 }
 
 .c-container__main--nofooter {
-  height: calc(100vh - 84px);
+  height: calc(100vh - 98px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1681,7 +1679,7 @@ input::placeholder {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: calc(100vh - 84px);
+  height: calc(100vh - 98px);
 }
 
 .c-index__image {
@@ -1705,16 +1703,15 @@ input::placeholder {
   text-align: center;
   width: 100%;
   gap: 1.5rem;
-  margin-left: auto;
-  margin-right: auto;
+  animation: fadeInFlex 1s forwards;
 }
 @media (max-height: 850px) {
   .c-main {
-    gap: 0.5rem;
+    gap: 1.5rem;
   }
 }
 .c-main--settings {
-  gap: 4rem;
+  gap: 3rem;
 }
 @media (max-height: 900px) {
   .c-main--settings {
@@ -1725,6 +1722,13 @@ input::placeholder {
   .c-main--settings {
     gap: 2rem;
   }
+}
+
+.c-form__settings {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
 }
 
 /*
@@ -1771,10 +1775,14 @@ input::placeholder {
   }
 }
 
+.c-input__memory {
+  width: 25%;
+}
+
 .input-container {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 1.5rem;
 }
 .input-container .input-wrapper {
   display: inline-flex;
@@ -1840,9 +1848,9 @@ input::placeholder {
 .c-nav__header {
   display: flex;
   align-items: center;
-  gap: 1.7142857143rem;
+  gap: 2.5714285714rem;
   justify-content: space-between;
-  margin-bottom: 1.7142857143rem;
+  margin-bottom: 2.5714285714rem;
 }
 
 .c-nav__list {
@@ -1850,12 +1858,12 @@ input::placeholder {
 }
 .c-nav--header .c-nav__list {
   display: flex;
-  gap: 2.2857142857rem;
+  gap: 3.4285714286rem;
   align-items: center;
 }
 .c-nav--logo .c-nav__list {
   display: flex;
-  gap: 0.8571428571rem;
+  gap: 1.2857142857rem;
   background-color: #4f46e5;
   color: white;
   border-radius: 4rem;
@@ -1879,10 +1887,10 @@ input::placeholder {
   border-radius: 6px;
 }
 .c-nav--mobile .c-nav__link:-moz-any-link {
-  padding: 0.5714285714rem 1.1428571429rem;
+  padding: 0.8571428571rem 1.7142857143rem;
 }
 .c-nav--mobile .c-nav__link:any-link {
-  padding: 0.5714285714rem 1.1428571429rem;
+  padding: 0.8571428571rem 1.7142857143rem;
 }
 
 .c-nav__link:hover {
@@ -1905,12 +1913,12 @@ input::placeholder {
 .c-author {
   display: flex;
   align-items: center;
-  gap: 1.1428571429rem;
-  margin-bottom: 1.7142857143rem;
+  gap: 1.7142857143rem;
+  margin-bottom: 2.5714285714rem;
 }
 
 .c-author__image {
-  width: 4.5714285714rem;
+  width: 6.8571428571rem;
   aspect-ratio: 1/1;
   border-radius: 100%;
 }
@@ -1926,7 +1934,7 @@ input::placeholder {
 */
 .c-button:-moz-any-link {
   display: inline-block;
-  padding: 0.5714285714rem 1.1428571429rem;
+  padding: 0.8571428571rem 1.7142857143rem;
   border-radius: 6px;
   font-weight: 600;
   text-decoration: none;
@@ -1939,7 +1947,7 @@ input::placeholder {
 .c-button,
 .c-button:any-link {
   display: inline-block;
-  padding: 0.5714285714rem 1.1428571429rem;
+  padding: 0.8571428571rem 1.7142857143rem;
   border-radius: 6px;
   font-weight: 600;
   text-decoration: none;
@@ -1996,7 +2004,7 @@ input::placeholder {
 */
 .c-button-group {
   display: flex;
-  gap: 1.1428571429rem;
+  gap: 1.7142857143rem;
 }
 
 /*
@@ -2007,11 +2015,11 @@ input::placeholder {
 .c-card {
   border-radius: 8px;
   background-color: white;
-  margin-bottom: 1.7142857143rem;
+  margin-bottom: 2.5714285714rem;
 }
 
 .c-card__body {
-  padding: 1.7142857143rem 1.7142857143rem 0;
+  padding: 2.5714285714rem 2.5714285714rem 0;
   display: flow-root;
 }
 .c-card__body + .c-card__body {
@@ -2031,10 +2039,10 @@ input::placeholder {
 .c-attachments__item {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.8571428571rem;
+  gap: 1.2857142857rem;
   align-items: center;
   justify-content: space-between;
-  padding: 0.8571428571rem 1.1428571429rem;
+  padding: 1.2857142857rem 1.7142857143rem;
 }
 .c-attachments__item + .c-attachments__item {
   border-top: 1px solid #e9ecef;
@@ -2049,7 +2057,7 @@ input::placeholder {
 .c-attachments__file {
   display: flex;
   align-items: center;
-  gap: 0.5714285714rem;
+  gap: 0.8571428571rem;
 }
 
 .c-attachments__file-name {
@@ -2064,7 +2072,7 @@ input::placeholder {
 .c-timeline {
   display: flex;
   flex-direction: column;
-  gap: 1.7142857143rem;
+  gap: 2.5714285714rem;
   position: relative;
 }
 .c-timeline::before {
@@ -2073,19 +2081,19 @@ input::placeholder {
   width: 2px;
   position: absolute;
   top: 2px;
-  bottom: calc(1.7142857143rem + 2px);
-  left: calc(1.7142857143rem - 1px);
+  bottom: calc(2.5714285714rem + 2px);
+  left: calc(2.5714285714rem - 1px);
 }
 
 .c-timeline__item {
   display: flex;
-  gap: 0.8571428571rem;
+  gap: 1.2857142857rem;
   align-items: flex-start;
   position: relative;
 }
 
 .c-timeline__icon {
-  width: 3.4285714286rem;
+  width: 5.1428571429rem;
   aspect-ratio: 1/1;
   border-radius: 100%;
   background-color: #f1f3f5;
@@ -2128,7 +2136,7 @@ input::placeholder {
   bottom: 0;
   z-index: 100;
   overflow-y: auto;
-  padding-right: 1.7142857143rem;
+  padding-right: 2.5714285714rem;
 }
 
 .c-mobile-nav__overlay {
@@ -2146,7 +2154,7 @@ input::placeholder {
   position: relative;
   background-color: #1c7ed6;
   color: white;
-  padding: 1.7142857143rem;
+  padding: 2.5714285714rem;
   height: 100%;
   translate: -100% 0;
   transition: all 0.2s ease;
@@ -2184,7 +2192,12 @@ input::placeholder {
 }
 
 .u-game__hidden {
+  animation: fadeInFlex 1s forwards;
   display: none;
+}
+
+.fadeInFlex {
+  animation: fadeInFlex 1s forwards;
 }
 
 /*
@@ -2193,15 +2206,15 @@ input::placeholder {
     max-width utility classes
 */
 .u-max-width-s {
-  max-width: 37.5rem;
+  max-width: 56.25rem;
 }
 
 .u-max-width-m {
-  max-width: 60rem;
+  max-width: 90rem;
 }
 
 .u-max-width-l {
-  max-width: 87.5rem;
+  max-width: 131.25rem;
 }
 
 /*
@@ -2218,27 +2231,27 @@ input::placeholder {
 }
 
 .u-mb-xxs {
-  margin-bottom: 0.5714285714rem;
-}
-
-.u-mb-xs {
   margin-bottom: 0.8571428571rem;
 }
 
-.u-mb-s {
-  margin-bottom: 1.1428571429rem;
+.u-mb-xs {
+  margin-bottom: 1.2857142857rem;
 }
 
-.u-mb-m {
+.u-mb-s {
   margin-bottom: 1.7142857143rem;
 }
 
+.u-mb-m {
+  margin-bottom: 2.5714285714rem;
+}
+
 .u-mb-l {
-  margin-bottom: 2.2857142857rem;
+  margin-bottom: 3.4285714286rem;
 }
 
 .u-mb-xl {
-  margin-bottom: 3.4285714286rem;
+  margin-bottom: 5.1428571429rem;
 }
 
 /*
@@ -2657,15 +2670,27 @@ input::placeholder {
     opacity: 1;
   }
 }
-.fadeInFlex {
+@keyframes fadeOutFlex {
+  0% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.fadeOutFlex {
   display: flex;
   flex-direction: column;
   align-items: center;
-  animation: fadeInFlex 1s forwards;
+  text-align: center;
+  gap: 1.5rem;
+  animation: fadeOutFlex 1s forwards;
 }
 
 .c-loading__back.hidden {
-  display: none;
+  opacity: 0;
+  transition: opacity 0.5s ease-in-out;
+  pointer-events: none;
 }
 
 .c-loading__back.show-flex {
@@ -2691,6 +2716,9 @@ input::placeholder {
   }
 }
 .c-loading__back {
+  pointer-events: auto;
+  opacity: 100%;
+  transition: opacity 0.5s ease-in-out;
   background-color: rgba(0, 0, 0, 0.3137254902);
   position: absolute;
   top: 0;
@@ -2715,3 +2743,60 @@ input::placeholder {
 .c-morsecode__game {
   opacity: 0%;
 }
+
+.star-wrapper {
+  display: inline-block;
+  position: relative;
+  cursor: pointer;
+}
+
+.star {
+  transition: fill 0.3s ease;
+  fill: white;
+}
+
+/* Hide the radio button itself */
+.star-wrapper input[type=radio] {
+  display: none;
+}
+
+/* When the first radio button is checked, fill the first star with red */
+/* When the second radio button is checked, fill the first and second stars with red */
+/* Apply the fill to all previous stars including #star1 when #star2 is checked */
+/* When #star2 is checked, apply a style to itself and previous stars */
+.c-difficulty__container:has(#star1:checked) #star1 ~ .star {
+  fill: #4f46e5;
+}
+
+.c-difficulty__container:has(#star2:checked) #star1 ~ .star {
+  fill: #4f46e5;
+}
+.c-difficulty__container:has(#star2:checked) #star2 ~ .star {
+  fill: #4f46e5;
+}
+
+.c-difficulty__container:has(#star3:checked) #star1 ~ .star {
+  fill: #4f46e5;
+}
+.c-difficulty__container:has(#star3:checked) #star2 ~ .star {
+  fill: #4f46e5;
+}
+.c-difficulty__container:has(#star3:checked) #star3 ~ .star {
+  fill: #4f46e5;
+}
+
+.c-stroke--red {
+  stroke: #C13700;
+}
+.c-stroke--blue {
+  stroke: #00A9C1;
+}
+.c-stroke--green {
+  stroke: #6AC100;
+}
+.c-stroke--yellow {
+  stroke: #C1B700;
+}
+.c-stroke--purple {
+  stroke: #9700C1;
+}/*# sourceMappingURL=screen.css.map */

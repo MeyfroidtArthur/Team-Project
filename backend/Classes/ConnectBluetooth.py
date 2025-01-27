@@ -4,6 +4,9 @@ from flask_socketio import SocketIO
 from Repositories.DataRepository import DataRepository
 
 class ConnectBluetooth:
+    def __init__(self, socketio: SocketIO):
+        self.socketio = socketio  # Store the reference to SocketIO
+
     async def read_heart_rate(self, client, device, heart_rate_data):
         async def heart_rate_callback(sender, data):
             heart_rate = data[1]
@@ -43,7 +46,7 @@ class ConnectBluetooth:
     async def Connect(self, devices):
         try:
             DevicesKnown = {device['deviceID']: (device['macadres'], device['name']) for device in DataRepository.get_devices()}
-            DevicesPlayers = {device: DevicesKnown[device] for device in devices['players']}
+            DevicesPlayers = {device: DevicesKnown[device] for device in devices['ConnectDevices']}
             heart_rate_data = "00002a37-0000-1000-8000-00805f9b34fb"
             self.clients = {key: BleakClient(value[0]) for key, value in DevicesPlayers.items()}
             self.device_dict = {}
@@ -64,12 +67,12 @@ class ConnectBluetooth:
         try: asyncio.run(self.Connect(devices))
         except Exception as e: print(f"Error in Bluetooth task: {e}")
 
-    def Read_Devices(self, socketio):
-        self.socketio = socketio
-        @socketio.on('BF2_Playing_Devices') 
+    async def Read_Devices(self):
+        @self.socketio.on('BF2_Playing_Devices') 
         def handle_playing_devices(devices): 
+            print("Devices to connect: ")
             print(devices)
-            socketio.start_background_task(self.run_connect_task, devices)
+            self.socketio.start_background_task(self.run_connect_task, devices)
 
-        @socketio.on('BF2_Stop') 
+        @self.socketio.on('BF2_Connect_Stop') 
         def handle_stop(): self.Active = False

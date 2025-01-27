@@ -1,70 +1,68 @@
 import asyncio
 from bleak import BleakScanner
-from flask_socketio import SocketIO, emit
-from flask import Flask
-from flask_cors import CORS
-from threading import Thread
 import json
-import time
-
+from flask_socketio import SocketIO
 from Repositories.DataRepository import DataRepository
 
 class BluetoothScanner:
-    async def scan_knowndevices(self):
+    def __init__(self, socketio: SocketIO):
         self.scanner = BleakScanner()
-        DevicesKnown = {}
-        for devices in DataRepository.get_devices():
-            DevicesKnown[devices['deviceID']] = devices['macadres'], devices['name']
-        
+        self.search = False
+        self.socketio = socketio  # Store the reference to SocketIO
+
+        # Listen to the 'B2F_Scanning_Stop' event to stop scanning
+        self.socketio.on_event('B2F_Scanning_Stop', self.stop_scanning)
+
+    async def scan_knowndevices(self):
+        """Scans for known devices and returns a list of found devices."""
+        DevicesKnown = {
+            devices['deviceID']: (devices['macadres'], devices['name'], devices['img'])
+            for devices in DataRepository.get_devices()
+        }
+
         devices = await self.scanner.discover()
         FoundDevices = []
-        
+
         if devices:
             for device in devices:
-                # Controleer eerst of de naam bestaat voordat je zoekt naar "Polar"
                 if device.name and "Polar" in device.name:
                     for key, value in DevicesKnown.items():
                         if device.address == value[0]:
-                            json_data = json.dumps({'deviceID': key, 'name': value[1]})
+                            json_data = {
+                                'deviceID': key,
+                                'name': value[1],
+                                'img': value[2],
+                            }
                             FoundDevices.append(json_data)
-        
+
         return FoundDevices
 
-    def start_scanning(self, socketio):
-        @socketio.on('B2F_Scanning_start')
-        def start_scanning():
-            print("Start scanning")
-            loop = asyncio.new_event_loop()  # Maak een nieuwe eventloop
-            asyncio.set_event_loop(loop)    # Stel deze loop in voor de huidige thread
-            self.search = True
-            try:
-                olddevices = []
-                while self.search:
-                    newdevices = loop.run_until_complete(self.scan_knowndevices())
-                    newdevices.sort()
+    async def start_scanning(self):
+        """Starts scanning for devices and emits found devices to the client."""
+        self.search = True
+        olddevices = []
+
+        try:
+            while self.search:
+                # Ensure that the result of scan_knowndevices is valid before proceeding
+                newdevices = await self.scan_knowndevices()
+                if newdevices is None:
+                    print("No devices found or scanning error.")
+                    continue  # Skip iteration if no devices are found
+                else:
+                    newdevices.sort(key=lambda x: x['deviceID'])
+
                     if olddevices != newdevices:
-                        print(newdevices)
-                        socketio.emit('B2F_Found_Devices', newdevices)
                         olddevices = newdevices
-            finally:
-                loop.close()  # Sluit de eventloop als je klaar bent
+                        # Emit the found devices to the client
+                        self.socketio.emit('B2F_Found_Devices', newdevices)
 
-        @socketio.on('B2F_Scanning_Stop')
-        def stop_scanning():
-            print("Stop scanning")
-            self.search = False
+                await asyncio.sleep(5)  # Wait before scanning again
+        except Exception as e:
+            print(f"Error during scanning: {e}")
+        finally:
+            print("Scanning stopped")
 
-    async def scan_devices(self):
-        self.scanner = BleakScanner()
-        devices = await self.scanner.discover()
-        FoundDevices = []
-
-        if devices:
-            for device in devices:
-                # Controleer eerst of de naam bestaat voordat je zoekt naar "Polar"
-                if device.name and "Polar" in device.name:
-                    FoundDevices.append(device)
-
-        return FoundDevices
-
-
+    def stop_scanning(self):
+        """Stops the scanning process."""
+        self.search = False

@@ -1,5 +1,5 @@
 from Repositories.Database import Database
-from datetime import timedelta
+
 
 class DataRepository:
     @staticmethod
@@ -12,9 +12,9 @@ class DataRepository:
 
     #sessioncode
     @staticmethod
-    def create_session(groepName):
-        sql = "INSERT INTO sessions (groepName) VALUES (%s)"
-        params = [groepName]
+    def create_session(groepName, moeilijkheid):
+        sql = "INSERT INTO sessions (groepName,moeilijkheid) VALUES (%s,%s)"
+        params = [groepName, moeilijkheid]
         return Database.execute_sql(sql, params)
     
     @staticmethod
@@ -35,7 +35,7 @@ class DataRepository:
     @staticmethod
     def get_session_by_ID(id):
         try:
-            sql = "SELECT sessionID, groepName, starttijd FROM sessions WHERE sessionID = %s"
+            sql = "SELECT sessionID, groepName, starttijd, moeilijkheid FROM sessions WHERE sessionID = %s"
             params = [id]
             # Assuming Database.get_one_row returns a dictionary-like object or a tuple
             result = Database.get_one_row(sql, params)
@@ -59,7 +59,7 @@ class DataRepository:
     
     @staticmethod
     def update_end_time(sessionID, new_end_time):
-        sql = "UPDATE sessions SET eindtijd = %s WHERE  = %s"
+        sql = "UPDATE sessions SET eindtijd = %s WHERE sessionID = %s"
         params = [new_end_time, sessionID]
         try:
             Database.execute_sql(sql, params)
@@ -68,28 +68,12 @@ class DataRepository:
             print(f"Error updating end time: {e}")
             return False
         
-
+    #scoreboard
     @staticmethod
     def get_scores():
-        sql = """
-            SELECT 
-                gps.gameID, 
-                s.groepName, 
-                TIMESTAMPDIFF(SECOND, s.starttijd, s.eindtijd) AS sessionDurationInSeconds, 
-                gps.score 
-            FROM 
-                teamprojectdb.GamesPerSession gps 
-            JOIN 
-                teamprojectdb.Sessions s 
-            ON 
-                gps.sessionID = s.sessionID;
-        """
+        sql = "SELECT s.sessionID, s.groepName, TIMESTAMPDIFF(SECOND, s.starttijd, s.eindtijd) AS sessionDurationInSeconds, sum(gps.score) as score FROM GamesPerSession gps JOIN Sessions s ON gps.sessionID = s.sessionID where eindtijd is not null group by sessionID order by score desc;"
         try:
-            rows = Database.get_rows(sql)
-            # Ensure all values are JSON serializable
-            for row in rows:
-                row['sessionDurationInSeconds'] = int(row['sessionDurationInSeconds']) if row['sessionDurationInSeconds'] is not None else 0
-            return rows
+            return Database.get_rows(sql)
         except Exception as e:
             print(f"Error getting scores: {e}")
             return False
@@ -139,9 +123,9 @@ class DataRepository:
         return Database.execute_sql(sql,params)
 
     @staticmethod
-    def update_session(sessionID, moeilijkheid, starttijd):
-        sql = "UPDATE sessions SET starttijd = %s, moeilijkheid = %s WHERE sessionID = %s"
-        params = [starttijd, moeilijkheid,sessionID]
+    def update_session(sessionID, starttijd):
+        sql = "UPDATE sessions SET starttijd = %s WHERE sessionID = %s"
+        params = [starttijd,sessionID]
         return Database.execute_sql(sql, params)
 
     @staticmethod
@@ -192,4 +176,3 @@ class DataRepository:
             return Database.execute_sql(sql,params)
         except Exception as ex:
             print(f"Error inserting scores {ex}")
-
