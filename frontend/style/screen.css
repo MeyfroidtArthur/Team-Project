@@ -2718,6 +2718,12 @@ input::placeholder {
   align-items: center;
   text-align: center;
   gap: 1.5rem;
+  width: 100%;
+  animation: fadeOutFlex 1s forwards;
+}
+
+.fadeOutFlexInput {
+  width: 25%;
   animation: fadeOutFlex 1s forwards;
 }
 

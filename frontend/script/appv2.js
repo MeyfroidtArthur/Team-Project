@@ -303,11 +303,11 @@ const SelectGame = () => {
         currentGameElement.classList.add('u-game__hidden');
         currentGameElement.classList.remove('fadeOutFlex');
         game += 1;
-        if(game in gameHints){
+        if (game in gameHints) {
           console.log("Show hint");
           showHint.classList.remove("u-game__hidden");
         }
-        else{
+        else {
           showHint.classList.add("u-game__hidden");
         }
         const nextGameElement = document.querySelector(`[data-game="${game}"]`);
@@ -469,8 +469,10 @@ const Game1 = () => {
     gamedone = true;
     SelectGame();
   }
+  else if (antwoordSpeler !== "" && antwoordSpeler !== antwoord) {
+    document.querySelector(".js-error--morsecode").innerHTML = "Fout antwoord";
+  }
 }
-
 const Game2 = () => {
   const outOfRange = [];
   for (const [id, value] of Object.entries(hartslag)) {
@@ -571,6 +573,9 @@ const Game3 = () => {
     CreatePoints(4, 100, new Date().toISOString());
     SelectGame();
   }
+  else if (antwoordSpeler !== "" && antwoordSpeler !== antwoord) {
+    document.querySelector(".js-error--maze").innerHTML = "Fout antwoord";
+  }
 }
 
 const showNumber = () => {
@@ -591,11 +596,11 @@ const showNumber = () => {
       numberElement.classList.add('fadeInFlex');
       setTimeout(() => {
         level.innerHTML = `${fase + 1}`;
-        numberElement.classList.add('fadeOutFlex')
+        numberElement.classList.add('fadeOutFlexInput')
         numberElement.classList.remove('c-main');
         setTimeout(() => {
           numberElement.classList.add('u-game__hidden');
-          numberElement.classList.remove('fadeOutFlex');
+          numberElement.classList.remove('fadeOutFlexInput');
           memoryElement.classList.remove('u-game__hidden', 'fadeOutFlex');
           memoryElement.classList.add('c-main');
         }, 1000);
@@ -776,6 +781,7 @@ const Game6 = () => {
           value.style.backgroundColor = 'rgba(255, 0, 0, 0.5)';
         }
       }
+      document.querySelector(".js-error--colorpuzzel").innerHTML = "Fout antwoord";
       antwoordSpeler = "";
     }
     else {
@@ -821,6 +827,10 @@ const Game7 = () => {
     const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 8, score: roundpoints });
     handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, "POST", jsondata);
     SelectGame();
+  }
+  else if (antwoordSpeler !== "" && antwoordSpeler !== antwoord) {
+    document.querySelector(".js-error--puzzel").innerHTML = "Fout antwoord";
+    antwoordSpeler = "";
   }
   else {
     let count = 0;
