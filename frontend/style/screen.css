@@ -745,9 +745,14 @@ input::placeholder {
   z-index: 0;
   transition: background-color 0.3s, transform 0.3s ease;
 }
-@media (max-width: 700px) {
+@media (max-width: 1100px) {
   .c-progressbar .c-progressbar__bar {
     padding: 0.4285714286rem 2.5714285714rem;
+  }
+}
+@media (max-width: 800px) {
+  .c-progressbar .c-progressbar__bar {
+    padding: 0.4285714286rem 1.7142857143rem;
   }
 }
 .c-progressbar .c-progressbar__bar--checked {
@@ -1074,15 +1079,10 @@ input::placeholder {
 /*
   Components: c-player_checkbox
 */
-.c-form__register {
-  width: 385px;
-}
-
 .c-form__morsecode {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  width: 385px;
+  gap: 0.5rem;
 }
 
 .c-form__maze {
@@ -1311,7 +1311,7 @@ input::placeholder {
   display: flex;
   align-items: center;
   justify-content: center; /* Center the content (text and arrow) initially */
-  padding: 1.2857142857rem 5.1428571429rem;
+  padding: 0.8571428571rem 6.8571428571rem;
   border-radius: 3.4285714286rem;
   background-color: #4f46e5;
   color: white;
@@ -1368,8 +1368,7 @@ input::placeholder {
   cursor: pointer;
 }
 .c-btn--settings {
-  padding: 1.7142857143rem 8rem;
-  font-size: 1.2rem;
+  padding: 0.8571428571rem 6.8571428571rem;
 }
 
 .c-btn__small {
@@ -1428,7 +1427,7 @@ input::placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.2857142857rem 10.2857142857rem;
+  padding: 0.8571428571rem 6.8571428571rem;
   border-radius: 3.4285714286rem;
   color: white;
   background-color: #4f46e5;
@@ -1523,7 +1522,7 @@ input::placeholder {
   width: 50vw; /* Full width */
   border: 2px solid #eef2ff; /* Border color */
   border-radius: 8px; /* Optional rounded corners */
-  background-color: #FFFFFF; /* White background */
+  background-color: #ffffff; /* White background */
   overflow: hidden; /* Prevent content overflow */
 }
 
@@ -1553,7 +1552,7 @@ input::placeholder {
   gap: 0.25rem;
   align-items: center;
   justify-content: center; /* Center the content (text and arrow) initially */
-  padding: 0.8571428571rem 1.2857142857rem;
+  padding: 0.4285714286rem 1.2857142857rem;
   background-color: #eef2ff;
   border-radius: 3.4285714286rem;
   color: #4f46e5;
@@ -1797,7 +1796,7 @@ input::placeholder {
   /* Voeg een border-radius toe om de hoeken af te ronden */
   border: 2px solid #4f46e5;
   /* Voeg een rand toe voor visuele scheiding */
-  width: 100%;
+  width: 400px;
   height: 50px;
   /* Zorg ervoor dat het invoerveld de volledige breedte inneemt */
   box-sizing: border-box;
@@ -2858,17 +2857,17 @@ input::placeholder {
 }
 
 .c-stroke--red {
-  stroke: #C13700;
+  stroke: #c13700;
 }
 .c-stroke--blue {
-  stroke: #00A9C1;
+  stroke: #00a9c1;
 }
 .c-stroke--green {
-  stroke: #6AC100;
+  stroke: #6ac100;
 }
 .c-stroke--yellow {
-  stroke: #C1B700;
+  stroke: #c1b700;
 }
 .c-stroke--purple {
-  stroke: #9700C1;
-}/*# sourceMappingURL=screen.css.map */
+  stroke: #9700c1;
+}

@@ -656,9 +656,9 @@ input::placeholder {
   @media (max-width: 800px) {
     font-size: 1.728rem;
   }
-  &--average{
-     @media (max-height: 900px) {
-    font-size: 1.728rem;
+  &--average {
+    @media (max-height: 900px) {
+      font-size: 1.728rem;
     }
   }
 }
@@ -884,14 +884,17 @@ input::placeholder {
     z-index: 0;
     transition: background-color 0.3s, transform 0.3s ease;
 
-    @media (max-width: 700px) {
+    @media (max-width: 1100px) {
       padding: $space-xxxs $space-m;
+    }
+    @media (max-width: 800px) {
+      padding: $space-xxxs $space-s;
     }
 
     &--checked {
       background-color: $color-primary;
     }
-    &--end{
+    &--end {
       border-top-right-radius: 5rem;
       border-bottom-right-radius: 5rem;
     }
@@ -1025,9 +1028,9 @@ input::placeholder {
   &--average {
     svg {
       @media (max-height: 900px) {
-      width: 120px !important;
-      height: 105px !important;
-    }
+        width: 120px !important;
+        height: 105px !important;
+      }
     }
   }
 
@@ -1049,7 +1052,7 @@ input::placeholder {
 /*
   Components: pop-up
 */
-.c-popup--hint{
+.c-popup--hint {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1057,7 +1060,7 @@ input::placeholder {
   box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
   border-radius: $space-l;
   text-align: center;
-  &--back{
+  &--back {
     position: fixed;
     left: 0;
     top: 0;
@@ -1214,22 +1217,21 @@ input::placeholder {
   Components: c-player_checkbox
 */
 
-.c-form__register {
-  width: 385px;
-}
+// .c-form__register {
+//   width: 385px;
+// }
+
 .c-form__morsecode {
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
-  width: 385px;
+  gap: .5rem;
+  // width: 385px;
 }
 .c-form__maze {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
 }
-
-
 
 .c-form__player--container {
   position: relative;
@@ -1455,7 +1457,7 @@ input::placeholder {
   display: flex;
   align-items: center;
   justify-content: center; /* Center the content (text and arrow) initially */
-  padding: $space-xs $space-xl;
+  padding: $space-xxs $space-xxl;
   border-radius: $space-l;
   background-color: $color-primary;
   color: white;
@@ -1522,8 +1524,8 @@ input::placeholder {
     }
   }
   &--settings {
-    padding: $space-s 8rem;
-    font-size: 1.2rem;
+    padding: $space-xxs $space-xxl;
+    // font-size: 1.2rem;
   }
 }
 
@@ -1580,7 +1582,7 @@ input::placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: $space-xs $space-xxxl;
+  padding: $space-xxs $space-xxl;
   border-radius: $space-l;
   color: white;
   background-color: $color-primary;
@@ -1679,12 +1681,12 @@ input::placeholder {
 */
 .c-loadbar__bar {
   -webkit-appearance: none;
-     -moz-appearance: none;
-          appearance: none; /* Remove default styles */
+  -moz-appearance: none;
+  appearance: none; /* Remove default styles */
   width: 50vw; /* Full width */
   border: 2px solid #eef2ff; /* Border color */
   border-radius: 8px; /* Optional rounded corners */
-  background-color: #FFFFFF; /* White background */
+  background-color: #ffffff; /* White background */
   overflow: hidden; /* Prevent content overflow */
 }
 
@@ -1718,7 +1720,7 @@ input::placeholder {
   gap: 0.25rem;
   align-items: center;
   justify-content: center; /* Center the content (text and arrow) initially */
-  padding: $space-xxs $space-xs;
+  padding: $space-xxxs $space-xs;
   background-color: $color-primary-light;
   border-radius: $space-l;
   color: $color-primary;
@@ -1906,7 +1908,7 @@ input::placeholder {
   }
 }
 
-.c-form__settings{
+.c-form__settings {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1970,14 +1972,14 @@ input::placeholder {
   /* Voeg een border-radius toe om de hoeken af te ronden */
   border: 2px solid $color-primary;
   /* Voeg een rand toe voor visuele scheiding */
-  width: 100%;
+  width: 400px;
   height: 50px;
   /* Zorg ervoor dat het invoerveld de volledige breedte inneemt */
   box-sizing: border-box;
   /* Zorg ervoor dat de padding en de rand de breedte niet vergroten */
 }
 
-.c-input__memory{
+.c-input__memory {
   width: 25%;
 }
 
@@ -2404,9 +2406,7 @@ input::placeholder {
   display: none;
 }
 
-
-
-.fadeInFlex{
+.fadeInFlex {
   animation: fadeInFlex 1s forwards;
 }
 /*
@@ -2558,7 +2558,7 @@ input::placeholder {
   animation: fadeOutFlex 1s forwards;
 }
 
-.fadeOutFlexButHint{
+.fadeOutFlexButHint {
   width: 370px;
   display: flex;
   flex-direction: column;
@@ -2568,7 +2568,7 @@ input::placeholder {
   animation: fadeOutFlex 1s forwards;
 }
 
-.fadeOutFlex--overlay--hint{
+.fadeOutFlex--overlay--hint {
   position: fixed;
   left: 0;
   top: 0;
@@ -2660,20 +2660,20 @@ input::placeholder {
 }
 
 /* Hide the radio button itself */
-.star-wrapper input[type="radio"] {
-display: none;
+.star-wrapper input[type='radio'] {
+  display: none;
 }
 
 /* When the first radio button is checked, fill the first star with red */
 /* When the second radio button is checked, fill the first and second stars with red */
 /* Apply the fill to all previous stars including #star1 when #star2 is checked */
 /* When #star2 is checked, apply a style to itself and previous stars */
-.c-difficulty__container:has(#star1:checked){
+.c-difficulty__container:has(#star1:checked) {
   #star1 ~ .star {
     fill: $color-primary;
   }
 }
-.c-difficulty__container:has(#star2:checked){
+.c-difficulty__container:has(#star2:checked) {
   #star1 ~ .star {
     fill: $color-primary;
   }
@@ -2681,7 +2681,7 @@ display: none;
     fill: $color-primary;
   }
 }
-.c-difficulty__container:has(#star3:checked){
+.c-difficulty__container:has(#star3:checked) {
   #star1 ~ .star {
     fill: $color-primary;
   }
@@ -2692,22 +2692,20 @@ display: none;
     fill: $color-primary;
   }
 }
-.c-stroke--{
-  &red{
-    stroke: #C13700;
+.c-stroke-- {
+  &red {
+    stroke: #c13700;
   }
-  &blue{
-    stroke: #00A9C1;
+  &blue {
+    stroke: #00a9c1;
   }
-  &green{
-    stroke: #6AC100;
+  &green {
+    stroke: #6ac100;
   }
-  &yellow{
-    stroke: #C1B700;
+  &yellow {
+    stroke: #c1b700;
   }
-  &purple{
-    stroke: #9700C1;
+  &purple {
+    stroke: #9700c1;
   }
-
-
 }
