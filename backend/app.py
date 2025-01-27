@@ -173,15 +173,19 @@ def calculate_score():
         sessionID = data.get("sessionID")
         gameID = data.get("gameID")
         maxpunten = data.get("maxpunten")
+        replay = data.get("replay")
         starttijd_dt = datetime.fromisoformat(starttijd.replace('Z', '+00:00'))
         eindtijd_dt = datetime.fromisoformat(eindtijd.replace('Z', '+00:00'))
 
         starttijd_python = starttijd_dt.strftime('%Y-%m-%d %H:%M:%S')
         eindtijd_python = eindtijd_dt.strftime('%Y-%m-%d %H:%M:%S')
 
-        # Bereken de score en voer deze in de database in
         score = ScoreCalculation.calculateScoreHeartrate(starttijd_python, eindtijd_python, maxpunten)
-        id = DataRepository.insert_scores(sessionID, gameID, score)
+        # Bereken de score en voer deze in de database in
+        if(replay == False):
+            id = DataRepository.insert_scores(sessionID, gameID, score)
+        else:
+            id = DataRepository.update_scores(sessionID, gameID, score)
         return jsonify({
             "gamePerSessionID": id,
             "score": score

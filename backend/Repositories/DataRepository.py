@@ -102,6 +102,11 @@ class DataRepository:
         sql = "SET SQL_SAFE_UPDATES = 1"
         return Database.execute_sql(sql)
 
+    def update_scores(sessionID, gameID, score):
+        sql = "UPDATE gamespersession SET score = %s WHERE sessionID = %s and gameID = %S"
+        params = [score, sessionID, gameID]
+        return Database.execute_sql(sql, params)
+
     @staticmethod
     def get_devices():
         sql = "SELECT * from devices"

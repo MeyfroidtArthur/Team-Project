@@ -1903,11 +1903,10 @@ input::placeholder {
   @media (max-height: 900px) {
     gap: 1rem;
   }
-  @media (max-height: 850px) {
-    gap: 0.5rem;
+  &--scoreboard{
+  @media (max-height: 900px) {
+    gap: 1.5rem;
   }
-  @media (max-height: 800px) {
-    gap: 0;
   }
   &--settings {
     gap: 3rem;
@@ -2555,6 +2554,9 @@ input::placeholder {
   gap: 1.5rem;
   width: 100%;
   animation: fadeOutFlex 1s forwards;
+  @media (max-height: 900px) {
+    gap: 1rem;
+  }
 }
 
 .fadeOutFlexInput {
@@ -2578,6 +2580,9 @@ input::placeholder {
   justify-content: center;
   gap: 1.5rem;
   animation: fadeOutFlex 1s forwards;
+  @media (max-height: 900px) {
+    gap: 1rem;
+  }
 }
 
 .fadeOutFlex--overlay--hint {

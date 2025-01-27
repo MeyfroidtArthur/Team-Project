@@ -1,5 +1,6 @@
 const websiteurl = `${window.location.hostname}`;
 const SessionId = new URLSearchParams(window.location.search).get("SessionId");
+
 const lanIP = `${window.location.hostname}:5000`;
 const socketio = io(lanIP);
 const urlParams = new URLSearchParams(window.location.search);
@@ -34,6 +35,7 @@ let fases = [];
 let fase = 0;
 let isSelectingGame = false;
 let currentPlayertime;
+const replay = urlParams.has("replay") ? urlParams.get("replay") === 'true' : false;
 const game1moeilijkheid = [100, 110, 120]
 const game2moeilijkheid = [110, 120, 130]
 const game3moeilijkheid = [95, 105, 115]
@@ -961,7 +963,7 @@ const ShowPoints = (data) => {
 }
 const CreatePoints = (GameID, Maxpunten, Endgametime) => {
   const url = `http://${lanIP}/api/v1/calculate_score`;
-  const points = JSON.stringify({ starttijd: Startgametime, eindtijd: Endgametime, sessionID: SessionId, gameID: GameID, maxpunten: Maxpunten });
+  const points = JSON.stringify({ starttijd: Startgametime, eindtijd: Endgametime, sessionID: SessionId, gameID: GameID, maxpunten: Maxpunten, replay:replay });
   handleData(url, ShowPoints, (error) => {
     console.error("Error making points:", error)
   }, "POST", points);
@@ -1202,6 +1204,15 @@ function updateTimer() {
   }
 }
 
+const ListenToScoreButtons = () => {
+  document.querySelector(".js-stop__connection").addEventListener("click", () => {
+    socketio.emit("BF2_Connect_Stop");
+  });
+  document.querySelector(".js-restart").addEventListener("click", () => {
+    window.location.href = `game.html?SessionId=${data.SessionId}&Restart=true`;
+});
+}
+
 const init = () => {
   console.log("JavaScript loaded");
   if (document.querySelector(".js-instellingen")) {
@@ -1223,9 +1234,7 @@ const init = () => {
     GetSession();
     updateTimer();
     setInterval(updateTimer, 1000);
-    document.querySelector(".js-stop__connection").addEventListener("click", () => {
-      socketio.emit("BF2_Connect_Stop");
-    });
+    ListenToScoreButtons();
   }
 };
 
