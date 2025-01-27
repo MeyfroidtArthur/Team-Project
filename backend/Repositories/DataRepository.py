@@ -80,6 +80,29 @@ class DataRepository:
             return False
 
     @staticmethod
+    def delete_sessions():
+        sql = "DELETE FROM escapegame.sessions;"
+        return Database.execute_sql(sql)
+    @staticmethod
+    def delete_sessiongames():
+        sql = "DELETE FROM escapegame.gamespersession;"
+        return Database.execute_sql(sql)
+    @staticmethod
+    def delete_sessiondevices():
+        sql = "DELETE FROM escapegame.devicespersession;"
+        return Database.execute_sql(sql)
+    
+    @staticmethod
+    def turn_off_Save_mode():
+        sql = "SET SQL_SAFE_UPDATES = 0"
+        return Database.execute_sql(sql)
+
+    @staticmethod
+    def turn_on_Save_mode():
+        sql = "SET SQL_SAFE_UPDATES = 1"
+        return Database.execute_sql(sql)
+
+    @staticmethod
     def get_devices():
         sql = "SELECT * from devices"
         return Database.get_rows(sql)

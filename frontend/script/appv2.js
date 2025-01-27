@@ -8,11 +8,13 @@ const popup = document.querySelector(".js-popup");
 const backButton = document.querySelector(".js-back-button");
 const confirmButton = document.querySelector(".js-confirm-button");
 const hintButton = document.querySelector(".js-hint-button");
+const gethint = document.querySelector(".js-get__hint");
+
 const gameHints = {
   2: "De sleutel zit verstopt.",
-  5: "Het juiste pad leidt tot de juiste code.",
-  8: "Zoek de afbeelding die de kamer vult met kleur, tel de balonnen die je ziet.",
-  9: "Wat verborgen is aan de achterkant, komt pas tot leven als je het in elkaar zet.",
+  4: "Het juiste pad leidt tot de juiste code.",
+  7: "Zoek de afbeelding die de kamer vult met kleur, tel de balonnen die je ziet.",
+  8: "Wat verborgen is aan de achterkant, komt pas tot leven als je het in elkaar zet.",
 };
 let gamegoing = false;
 let hartslag = {}
@@ -30,6 +32,7 @@ let wrong = false;
 let fases = [];
 let fase = 0;
 let isSelectingGame = false;
+let currentPlayertime;
 const game1moeilijkheid = [100, 110, 120]
 const game2moeilijkheid = [110, 120, 130]
 const game3moeilijkheid = [95, 105, 115]
@@ -40,7 +43,6 @@ const game7moeilijkheid = [100, 110, 120]
 const game8moeilijkheid = [100, 110, 120]
 const game9moeilijkheid = [120, 130, 140]
 const game10moeilijkheid = [95, 90, 85]
-const popupContent = popup.querySelector(".c-popup__items");
 
 const Instellingen = (data) => {
   window.location.href = `instellingen.html?SessionId=${data.SessionId}`;
@@ -61,7 +63,8 @@ const ShowSession = (data) => {
     console.log("Scoreboard");
     const url = `http://${lanIP}/api/v1/scoreboard/${difficulty}`;
     handleData(url, ShowScores, (error) => {
-      console.error("Error fetching scores:", error);
+      const scoreboard = document.querySelector(".js-scoreboard");
+      scoreboard.innerHTML = "";
     });
   }
 
@@ -277,6 +280,9 @@ const MorseCode = (data) => {
 
 const SelectGame = () => {
   if (gamedone == true) {
+    const showHint = document.querySelector(".js-hint--show");
+    const hintElement = document.querySelector(".js-hint");
+    const getHint = document.querySelector(".js-get__hint");
     isSelectingGame = true;
     let currentGameElement;
     if (game == 4 || game == 5) {
@@ -285,12 +291,25 @@ const SelectGame = () => {
       currentGameElement = document.querySelector(`[data-game="${game}"]`);
     }
     if (currentGameElement) {
+      hintElement.classList.add('fadeOutFlex')
+      hintElement.classList.remove("c-popup__items");
       currentGameElement.classList.add('fadeOutFlex');
       currentGameElement.classList.remove('c-main');
       setTimeout(() => {
+        hintElement.classList.add('u-game__hidden');
+        hintElement.classList.remove('fadeOutFlex');
+        getHint.classList.remove('u-game__hidden');
+        getHint.classList.add('c-popup__items');
         currentGameElement.classList.add('u-game__hidden');
         currentGameElement.classList.remove('fadeOutFlex');
         game += 1;
+        if(game in gameHints){
+          console.log("Show hint");
+          showHint.classList.remove("u-game__hidden");
+        }
+        else{
+          showHint.classList.add("u-game__hidden");
+        }
         const nextGameElement = document.querySelector(`[data-game="${game}"]`);
         if (nextGameElement) {
           nextGameElement.classList.remove('u-game__hidden', 'fadeOutFlex');
@@ -1034,9 +1053,54 @@ const ListenToButton = () => {
       SelectGame();
     });
   }
+  const hintElement = document.querySelector(".js-popup__hint");
+  const hintBackButton = document.querySelector(".js-back-button");
+  const hintConfirmButton = document.querySelector(".js-confirm-button");
+  const hintGet = document.querySelector(".js-get__hint ");
+  const hint = document.querySelector(".js-hint");
+  const hintText = document.querySelector(".js-hint__text");
+  const hintCloseButton = document.querySelector(".js-close-popup");
+  hintBackButton.addEventListener("click", () => {
+    hintElement.classList.add('fadeOutFlex--overlay--hint');
+    hintElement.classList.remove("c-popup--hint--back");
+    setTimeout(() => {
+      hintElement.classList.add('u-game__hidden');
+      hintElement.classList.remove('fadeOutFlex--overlay--hint');
+    }, 1000);
+  });
+
+  hintConfirmButton.addEventListener("click", () => {
+    hintText.innerHTML = gameHints[game];
+    hintGet.classList.add('fadeOutFlexButHint');
+    hintGet.classList.remove("c-popup--hint--back");
+    setTimeout(() => {
+      hintGet.classList.add('u-game__hidden');
+      hintGet.classList.remove('fadeOutFlexButHint');
+      hint.classList.remove('u-game__hidden');
+      hint.classList.add('c-popup__items');
+    }, 1000);
+    ShowPoints(-100);
+    const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 11, score: -100 });
+    handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, "POST", jsondata);
+  });
+
+  hintCloseButton.addEventListener("click", () => {
+    hintElement.classList.add('fadeOutFlex');
+    hintElement.classList.remove("c-popup__items");
+    setTimeout(() => {
+      hintElement.classList.add('u-game__hidden');
+      hintElement.classList.remove('fadeOutFlex');
+    }, 1000);
+  });
+
+  hintButton.addEventListener("click", () => {
+    hintElement.classList.add("c-popup--hint--back");
+    hintElement.classList.remove("u-game__hidden");
+  });
 }
 
 const ShowScores = (data) => {
+  console.log(data);
   const scoreboard = document.querySelector(".js-scoreboard");
   let scoreresults = "";
   for (const score of data) {
@@ -1089,102 +1153,41 @@ const SetDifficulty = () => {
   }
 };
 
-const showHint = () => {
-  popupOverlay.style.display = "block";
-  popup.style.display = "block";
-};
-
-const closePopup = () => {
-  popupOverlay.style.display = "none";
-  popup.style.display = "none";
-};
-
-// Show hint when the hint button is clicked
-if (hintButton) {
-  hintButton.addEventListener("click", () => {
-    showHint();
-  });
+// Functie om de timer weer te geven in het format "00:00:00"
+function formatTime(ms) {
+  const hours = Math.floor(ms / (1000 * 60 * 60));
+  const minutes = Math.floor((ms % (1000 * 60 * 60)) / (1000 * 60));
+  const seconds = Math.floor((ms % (1000 * 60)) / 1000);
+  return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
 }
 
-// Close popup without showing a hint when the back button is clicked
-if (backButton) {
-  backButton.addEventListener("click", () => {
-    closePopup();
-  });
-}
+// Functie om de timer te updaten
+function updateTimer() {
+  const endTime = localStorage.getItem('scoreboardResetTime');
+  const now = new Date().getTime();
 
-// Close popup when the overlay is clicked
-if (popupOverlay) {
-  popupOverlay.addEventListener("click", () => {
-    closePopup();
-  });
-};
+  if (endTime) {
+    const remainingTime = endTime - now;
 
-// Add the hint functionality to the js-games section
-const addHint = () => {
-  console.log("adding hint function");
-
-  // Initialize the popup for hint functionality if in the games section
-  if (document.querySelector(".js-games")) {
-    if (hintButton) {
-      hintButton.addEventListener("click", () => {
-        showHint();
-      });
+    // Als de tijd om is, reset de timer
+    if (remainingTime <= 0) {
+      console.log("Resetting scoreboard");
+      handleData(`http://${lanIP}/api/v1/reset_scoreboard`, null, (error) => {
+        console.error("Error resetting scoreboard:", error);
+      }, "DELETE");
+      const scoreboard = document.querySelector(".js-scoreboard");
+      scoreboard.innerHTML = "";
+      localStorage.setItem('scoreboardResetTime', now + 2 * 24 * 60 * 60 * 1000); // Reset de timer naar 2 dagen later
+      document.querySelector(".o-button-reset").textContent = "Het scorebord reset binnen: 2 dagen"; // Herstart de timertekst
+    } else {
+      document.querySelector(".o-button-reset").textContent = `Het scorebord reset binnen: ${formatTime(remainingTime)}`;
     }
-
-    if (backButton) {
-      backButton.addEventListener("click", () => {
-        closePopup();
-      });
-    }
-
-    if (confirmButton) {
-      confirmButton.addEventListener("click", () => {
-        const hint = gameHints[game];
-        popupContent.innerHTML = `
-            <h2 class="c-popup__title">Hier is je hint!</h2>
-            <p>${hint}</p>
-            <button class="c-btn__hint--pop-up js-close-popup">Sluiten</button>
-          `;
-          ShowPoints(-100);
-        const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 11, score: -100 });
-        handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, "POST", jsondata);
-        // Close the popup when the "Sluiten" button is clicked
-        const closePopupButton = popup.querySelector(".js-close-popup");
-        closePopupButton.addEventListener("click", () => {
-          closePopup();
-        });
-      });
-    }
-
-    if (popupOverlay) {
-      popupOverlay.addEventListener("click", () => {
-        closePopup();
-      });
-    }
+  } else {
+    // Als er geen tijd is ingesteld, stel deze in naar 2 dagen vanaf nu
+    localStorage.setItem('scoreboardResetTime', now + 2 * 24 * 60 * 60 * 1000);
+    document.querySelector(".o-button-reset").textContent = "Het scorebord reset binnen: 2 dagen";
   }
-};
-
-// Show hint when the hint button is clicked
-if (hintButton) {
-  hintButton.addEventListener("click", () => {
-    showHint();
-  });
 }
-
-// Close popup without showing a hint when the back button is clicked
-if (backButton) {
-  backButton.addEventListener("click", () => {
-    closePopup();
-  });
-}
-
-// Close popup when the overlay is clicked
-if (popupOverlay) {
-  popupOverlay.addEventListener("click", () => {
-    closePopup();
-  });
-};
 
 const init = () => {
   console.log("JavaScript loaded");
@@ -1195,7 +1198,6 @@ const init = () => {
   }
   if (document.querySelector(".js-games")) {
     GetSession();
-    addHint();
     document.querySelector('.js-nextgame').addEventListener('click', () => {
       gamedone = true;
       SelectGame();
@@ -1206,6 +1208,11 @@ const init = () => {
   }
   if (document.querySelector(".js-scorebord")) {
     GetSession();
+    updateTimer();
+    setInterval(updateTimer, 1000);
+    document.querySelector(".js-stop__connection").addEventListener("click", () => {
+      socketio.emit("BF2_Connect_Stop");
+    });
   }
 };
 

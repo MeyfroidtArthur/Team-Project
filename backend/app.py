@@ -228,6 +228,19 @@ def get_scoreboard(moeilijkheid):
     else:
         return jsonify({'Scoreboard': False}), 404
 
+@app.route(f"{endpoint}/reset_scoreboard", methods=["DELETE"])
+def delete_scoreboard():
+        if request.method == 'DELETE':
+            try:
+                DataRepository.turn_off_Save_mode()
+                DataRepository.delete_sessiongames()
+                DataRepository.delete_sessiondevices()
+                DataRepository.delete_sessions()
+                DataRepository.turn_on_Save_mode()
+                return jsonify({'success': True}), 200
+            except Exception as e:
+                return jsonify({'success': False, 'message': str(e)}), 500
+
 @socketio.on('B2F_Scanning_start')
 def start_scanning_event():
     print("Start scanning via SocketIO")
@@ -248,6 +261,7 @@ def connect_task():
     asyncio.set_event_loop(loop)  # Set it as the current event loop
     loop.run_until_complete(connect.read_devices())
   # Pass coroutine, don't call directly
+
 
 
 if __name__ == '__main__':

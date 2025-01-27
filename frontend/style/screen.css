@@ -753,6 +753,10 @@ input::placeholder {
 .c-progressbar .c-progressbar__bar--checked {
   background-color: #4f46e5;
 }
+.c-progressbar .c-progressbar__bar--end {
+  border-top-right-radius: 5rem;
+  border-bottom-right-radius: 5rem;
+}
 
 /*
   Components: c-loader
@@ -902,6 +906,29 @@ input::placeholder {
 /*
   Components: pop-up
 */
+.c-popup--hint {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: white;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+  border-radius: 3.4285714286rem;
+  text-align: center;
+}
+.c-popup--hint--back {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 100vw;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.3137254902);
+  animation: fadeInFlex 1s forwards;
+}
+
 .c-popup-overlay {
   display: none;
   position: fixed;
@@ -978,6 +1005,7 @@ input::placeholder {
   align-items: center;
   justify-content: center;
   gap: 1.5rem;
+  animation: fadeInFlex 1s forwards;
 }
 
 .c-popup__image {
@@ -2698,6 +2726,30 @@ input::placeholder {
   justify-content: center;
   align-items: center;
   position: fixed;
+  animation: fadeOutFlex 1s forwards;
+}
+
+.fadeOutFlexButHint {
+  width: 370px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  animation: fadeOutFlex 1s forwards;
+}
+
+.fadeOutFlex--overlay--hint {
+  position: fixed;
+  left: 0;
+  top: 0;
+  height: 100vh;
+  width: 100vw;
+  z-index: 11;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.3137254902);
   animation: fadeOutFlex 1s forwards;
 }
 
