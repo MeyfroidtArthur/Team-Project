@@ -99,11 +99,11 @@ arthur = backend combinern game 1 en 2 = 2
 
 dag 3
 
-yoran = design gemaakt en frontend deels gemaakt
+yoran = design gemaakt en frontend deels gemaakt = 0
 
-jakub = memory game en maze
+jakub = memory game en maze gewerkt =0
 
-arthur = puzzel
+arthur = puzzel, game 5-10 = 5
 
 dag 4
 
@@ -119,6 +119,8 @@ dag 5
 
 yoran popup connection error, radio buttons en checkboxes implemented, responsivnes
 
-jakub
+jakub docker en documentatie
 
-arthur
+arthur games mergen
+
+=4
