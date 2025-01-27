@@ -651,14 +651,9 @@ input::placeholder {
   Components: orion
 */
 .c-orion {
-  width: 300px;
+  width: 250px;
 }
 @media (max-height: 1000px) {
-  .c-orion {
-    width: 200px;
-  }
-}
-@media (max-height: 900px) {
   .c-orion {
     width: 150px;
   }
@@ -1098,6 +1093,7 @@ input::placeholder {
 .c-form__maze {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 1.5rem;
 }
 
@@ -1748,7 +1744,7 @@ input::placeholder {
   gap: 1.5rem;
   animation: fadeInFlex 1s forwards;
 }
-@media (max-height: 900px) {
+@media (max-height: 950px) {
   .c-main {
     gap: 1rem;
   }
