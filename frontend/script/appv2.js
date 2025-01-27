@@ -9,10 +9,10 @@ const backButton = document.querySelector(".js-back-button");
 const confirmButton = document.querySelector(".js-confirm-button");
 const hintButton = document.querySelector(".js-hint-button");
 const gameHints = {
-  1: "Het antwoord zit in het woord ORION.",
-  2: "Gebruik je kennis van sterren om het juiste pad te vinden.",
-  3: "Zoek naar verborgen cijfers in de kamer en combineer ze.",
-  // Voeg hier meer hints toe voor andere games
+  2: "De sleutel zit verstopt.",
+  5: "Het juiste pad leidt tot de juiste code.",
+  8: "Zoek de afbeelding die de kamer vult met kleur, tel de balonnen die je ziet.",
+  9: "Wat verborgen is aan de achterkant, komt pas tot leven als je het in elkaar zet.",
 };
 let gamegoing = false;
 let hartslag = {}
@@ -30,16 +30,17 @@ let wrong = false;
 let fases = [];
 let fase = 0;
 let isSelectingGame = false;
-const game1moeilijkheid = [100,110,120]
-const game2moeilijkheid = [110,120,130]
-const game3moeilijkheid = [95,105,115]
-const game4moeilijkheid = [120,130,140]
-const game5moeilijkheid = [120,130,140]
-const game6moeilijkheid = [110,120,130]
-const game7moeilijkheid = [100,110,120]
-const game8moeilijkheid = [100,110,120]
-const game9moeilijkheid = [120,130,140]
-const game10moeilijkheid = [95,90,85]
+const game1moeilijkheid = [100, 110, 120]
+const game2moeilijkheid = [110, 120, 130]
+const game3moeilijkheid = [95, 105, 115]
+const game4moeilijkheid = [120, 130, 140]
+const game5moeilijkheid = [120, 130, 140]
+const game6moeilijkheid = [110, 120, 130]
+const game7moeilijkheid = [100, 110, 120]
+const game8moeilijkheid = [100, 110, 120]
+const game9moeilijkheid = [120, 130, 140]
+const game10moeilijkheid = [95, 90, 85]
+const popupContent = popup.querySelector(".c-popup__items");
 
 const Instellingen = (data) => {
   window.location.href = `instellingen.html?SessionId=${data.SessionId}`;
@@ -56,7 +57,7 @@ const ShowSession = (data) => {
   const GroepsnaamElement = document.querySelector(".js-groepsnaam");
   const Groepsnaam = data.groepName;
   difficulty = data.moeilijkheid;
-  if(document.querySelector('.js-scorebord')) {
+  if (document.querySelector('.js-scorebord')) {
     console.log("Scoreboard");
     const url = `http://${lanIP}/api/v1/scoreboard/${difficulty}`;
     handleData(url, ShowScores, (error) => {
@@ -350,7 +351,7 @@ const SelectGame = () => {
       } else {
         if (show == true) {
           console.log("show number");
-          checkHartslag(game5moeilijkheid[difficulty-1], game5moeilijkheid[difficulty-1]+10);
+          checkHartslag(game5moeilijkheid[difficulty - 1], game5moeilijkheid[difficulty - 1] + 10);
           showNumber();
         } else {
           if (wrong == false) {
@@ -406,14 +407,12 @@ const SelectGame = () => {
   }
 }
 
-
-
 const Game0 = () => {
   const outOfRange = [];
   console.log(hartslag);
   for (const [id, value] of Object.entries(hartslag)) {
     const elements = document.querySelectorAll(`[data-hartslagid="${id}"]`);
-    if (value < game1moeilijkheid[difficulty-1]) {
+    if (value < game1moeilijkheid[difficulty - 1]) {
       outOfRange.push({ id, value });
       elements.forEach(element => {
         element.classList.add('c-heartrate--red');
@@ -442,7 +441,7 @@ const Game0 = () => {
 }
 
 const Game1 = () => {
-  checkHartslag(game2moeilijkheid[difficulty-1], game2moeilijkheid[difficulty-1] + 10);
+  checkHartslag(game2moeilijkheid[difficulty - 1], game2moeilijkheid[difficulty - 1] + 10);
   if (antwoordSpeler == antwoord) {
     console.log("Game 2 done");
     dataget = false;
@@ -453,12 +452,11 @@ const Game1 = () => {
   }
 }
 
-
 const Game2 = () => {
   const outOfRange = [];
   for (const [id, value] of Object.entries(hartslag)) {
     const elements = document.querySelectorAll(`[data-hartslagID="${id}"]`);
-    if (value < game3moeilijkheid[difficulty-1] - 10 || value > game3moeilijkheid[difficulty-1]) {
+    if (value < game3moeilijkheid[difficulty - 1] - 10 || value > game3moeilijkheid[difficulty - 1]) {
       outOfRange.push({ id, value });
       elements.forEach(element => {
         if (element) {
@@ -547,7 +545,7 @@ function renderMaze(maze) {
 }
 
 const Game3 = () => {
-  checkHartslag(game4moeilijkheid[difficulty-1] , game4moeilijkheid[difficulty-1] + 10);
+  checkHartslag(game4moeilijkheid[difficulty - 1], game4moeilijkheid[difficulty - 1] + 10);
   if (antwoordSpeler == antwoord) {
     antwoordSpeler = "";
     gamedone = true;
@@ -677,8 +675,6 @@ const Game4 = () => {
   }
 }
 
-let timeleft = 0;
-let currentPlayertime;
 const Game5 = () => {
   console.log("Game 6");
   const currentPlayer = document.querySelector('input[name="scientist"]:checked');
@@ -686,7 +682,7 @@ const Game5 = () => {
   if (currentPlayer) {
     console.log(currentPlayer.value);
     const currentPlayerID = parseInt(currentPlayer.value, 10);
-    if (hartslag[currentPlayerID] < game6moeilijkheid[difficulty-1]) {
+    if (hartslag[currentPlayerID] < game6moeilijkheid[difficulty - 1]) {
       timeleft = null;
       timerbpm.innerHTML = `00:30`;
     }
@@ -704,10 +700,10 @@ const Game5 = () => {
         const countdown = setInterval(() => {
           if (timeleft > 0) {
             timeleft -= 1;
-            if(timeleft < 10) {
+            if (timeleft < 10) {
               timerbpm.innerHTML = `00:0${timeleft}`;
             }
-            else{
+            else {
               timerbpm.innerHTML = `00:${timeleft}`;
             }
             console.log(timeleft);
@@ -777,7 +773,7 @@ const Game6 = () => {
   if (dataget == true) {
     const notGoodbpms = [];
     Object.keys(hartslag).forEach((key) => {
-      if (hartslag[key] < game7moeilijkheid[difficulty-1]) {
+      if (hartslag[key] < game7moeilijkheid[difficulty - 1]) {
         notGoodbpms.push(hartslag[key]);
       }
     });
@@ -797,8 +793,6 @@ const Game6 = () => {
   }
 }
 
-let countdownActive = false;
-
 const Game7 = () => {
   if (antwoordSpeler == antwoord) {
     gamedone = true;
@@ -813,7 +807,7 @@ const Game7 = () => {
     let count = 0;
     const lengthdic = Math.round(Object.keys(hartslag).length / 2);
     for (let key in hartslag) {
-      if (hartslag[key] < game8moeilijkheid[difficulty-1]) {
+      if (hartslag[key] < game8moeilijkheid[difficulty - 1]) {
         count++;
       }
     }
@@ -827,17 +821,18 @@ const Game7 = () => {
     }
   }
 }
+
 const Game8 = () => {
   const gem = document.querySelector(".js-hartslag__gem");
   const values = Object.values(hartslag);
   const sum = values.reduce((acc, rate) => acc + rate, 0);
   const average = Math.round(sum / values.length);
   gem.innerHTML = average;
-  if (average >= game9moeilijkheid[difficulty-1] && !countdownActive) {
+  if (average >= game9moeilijkheid[difficulty - 1] && !countdownActive) {
     console.log("Start countdown 5 seconds");
     startCountdown(5);
   }
-  else if (average < game9moeilijkheid[difficulty-1] && countdownActive) {
+  else if (average < game9moeilijkheid[difficulty - 1] && countdownActive) {
     console.log("Stop countdown");
     countdownActive = false;
     document.querySelector(".js-loadbar").value = 0;
@@ -845,6 +840,7 @@ const Game8 = () => {
     document.querySelector(".js-loadbar--procent").innerHTML = `0`;
   }
 }
+
 const startCountdown = (seconds) => {
   countdownActive = true;
   let counter = seconds;
@@ -889,7 +885,7 @@ const Game9 = () => {
 
   for (const [id, value] of Object.entries(hartslag)) {
     const element = document.querySelector(`[data-hartslagID="${id}"]`);
-    if (value > game10moeilijkheid[difficulty-1]) {
+    if (value > game10moeilijkheid[difficulty - 1]) {
       outOfRange.push({ id, value });
       if (element) {
         element.classList.remove('c-heartrate--green');
@@ -918,7 +914,7 @@ const Game9 = () => {
 }
 
 const GameEnd = () => {
-  handleData(`http://${lanIP}/api/v1/session/${SessionId}`, HandleDataPlace, (error) => {}, "PUT", JSON.stringify({ fase: "einde" }));
+  handleData(`http://${lanIP}/api/v1/session/${SessionId}`, HandleDataPlace, (error) => { }, "PUT", JSON.stringify({ fase: "einde" }));
   window.location.href = `scorebord.html?SessionId=${SessionId}`;
 }
 
@@ -967,8 +963,6 @@ function checkHartslag(min, max) {
     document.querySelector('.js-number').style.filter = `blur(${newBlur}px)`;
   }
 }
-
-
 
 const ListenToButton = () => {
   document.querySelectorAll('.js-antwoord').forEach(input => {
@@ -1042,8 +1036,6 @@ const ListenToButton = () => {
   }
 }
 
-
-
 const ShowScores = (data) => {
   const scoreboard = document.querySelector(".js-scoreboard");
   let scoreresults = "";
@@ -1076,26 +1068,123 @@ const ShowReconnect = () => {
 }
 
 const SetDifficulty = () => {
-    const difficulties = [
-      game1moeilijkheid,
-      game2moeilijkheid,
-      game3moeilijkheid,
-      game4moeilijkheid,
-      game5moeilijkheid,
-      game6moeilijkheid,
-      game7moeilijkheid,
-      game8moeilijkheid,
-      game9moeilijkheid,
-      game10moeilijkheid
-    ];
-  
-    for (let i = 1; i <= 10; i++) {
-      console.log(difficulties[i-1][difficulty-1]);
-      console.log(difficulties[i-1][difficulty-1]);
-      const difficultyElement = document.querySelector(`.js-game__difficulty--${i}`);
-      difficultyElement.innerHTML = difficulties[i-1][difficulty-1];
+  const difficulties = [
+    game1moeilijkheid,
+    game2moeilijkheid,
+    game3moeilijkheid,
+    game4moeilijkheid,
+    game5moeilijkheid,
+    game6moeilijkheid,
+    game7moeilijkheid,
+    game8moeilijkheid,
+    game9moeilijkheid,
+    game10moeilijkheid
+  ];
+
+  for (let i = 1; i <= 10; i++) {
+    console.log(difficulties[i - 1][difficulty - 1]);
+    console.log(difficulties[i - 1][difficulty - 1]);
+    const difficultyElement = document.querySelector(`.js-game__difficulty--${i}`);
+    difficultyElement.innerHTML = difficulties[i - 1][difficulty - 1];
+  }
+};
+
+const showHint = () => {
+  popupOverlay.style.display = "block";
+  popup.style.display = "block";
+};
+
+const closePopup = () => {
+  popupOverlay.style.display = "none";
+  popup.style.display = "none";
+};
+
+// Show hint when the hint button is clicked
+if (hintButton) {
+  hintButton.addEventListener("click", () => {
+    showHint();
+  });
+}
+
+// Close popup without showing a hint when the back button is clicked
+if (backButton) {
+  backButton.addEventListener("click", () => {
+    closePopup();
+  });
+}
+
+// Close popup when the overlay is clicked
+if (popupOverlay) {
+  popupOverlay.addEventListener("click", () => {
+    closePopup();
+  });
+};
+
+// Add the hint functionality to the js-games section
+const addHint = () => {
+  console.log("adding hint function");
+
+  // Initialize the popup for hint functionality if in the games section
+  if (document.querySelector(".js-games")) {
+    if (hintButton) {
+      hintButton.addEventListener("click", () => {
+        showHint();
+      });
     }
-  };
+
+    if (backButton) {
+      backButton.addEventListener("click", () => {
+        closePopup();
+      });
+    }
+
+    if (confirmButton) {
+      confirmButton.addEventListener("click", () => {
+        const hint = gameHints[game];
+        popupContent.innerHTML = `
+            <h2 class="c-popup__title">Hier is je hint!</h2>
+            <p>${hint}</p>
+            <button class="c-btn__hint--pop-up js-close-popup">Sluiten</button>
+          `;
+          ShowPoints(-100);
+        const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 11, score: -100 });
+        handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, "POST", jsondata);
+        // Close the popup when the "Sluiten" button is clicked
+        const closePopupButton = popup.querySelector(".js-close-popup");
+        closePopupButton.addEventListener("click", () => {
+          closePopup();
+        });
+      });
+    }
+
+    if (popupOverlay) {
+      popupOverlay.addEventListener("click", () => {
+        closePopup();
+      });
+    }
+  }
+};
+
+// Show hint when the hint button is clicked
+if (hintButton) {
+  hintButton.addEventListener("click", () => {
+    showHint();
+  });
+}
+
+// Close popup without showing a hint when the back button is clicked
+if (backButton) {
+  backButton.addEventListener("click", () => {
+    closePopup();
+  });
+}
+
+// Close popup when the overlay is clicked
+if (popupOverlay) {
+  popupOverlay.addEventListener("click", () => {
+    closePopup();
+  });
+};
 
 const init = () => {
   console.log("JavaScript loaded");
@@ -1106,6 +1195,7 @@ const init = () => {
   }
   if (document.querySelector(".js-games")) {
     GetSession();
+    addHint();
     document.querySelector('.js-nextgame').addEventListener('click', () => {
       gamedone = true;
       SelectGame();
