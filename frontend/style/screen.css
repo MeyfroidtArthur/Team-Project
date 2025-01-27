@@ -1006,7 +1006,7 @@ input::placeholder {
 }
 
 .c-btn__hint--pop-up {
-  padding: 1.2857142857rem 5.1428571429rem;
+  padding: 1.2857142857rem 2.5714285714rem;
   border: none;
   border-radius: 3.4285714286rem;
   cursor: pointer;
@@ -1426,11 +1426,14 @@ input::placeholder {
 
 .c-btn__hint {
   gap: 0.5rem;
-  padding: 0.8571428571rem 5.1428571429rem;
+  padding: 0.8571428571rem 2.5714285714rem;
   position: absolute;
   right: 3rem;
   top: 50%;
-  transform: translateY(-50%);
+  z-index: 1;
+}
+.c-btn__hint--nodisplay {
+  display: none;
 }
 @media (max-width: 87.5625em) {
   .c-btn__hint {

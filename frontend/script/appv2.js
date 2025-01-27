@@ -56,7 +56,16 @@ const ShowSession = (data) => {
   const GroepsnaamElement = document.querySelector(".js-groepsnaam");
   const Groepsnaam = data.groepName;
   difficulty = data.moeilijkheid;
+  if(document.querySelector('.js-scorebord')) {
+    console.log("Scoreboard");
+    const url = `http://${lanIP}/api/v1/scoreboard/${difficulty}`;
+    handleData(url, ShowScores, (error) => {
+      console.error("Error fetching scores:", error);
+    });
+  }
+
   if (document.querySelector('.js-games')) {
+    SetDifficulty();
     GroepsnaamElement.innerHTML = Groepsnaam;
     const payload = JSON.stringify({ fase: 'start' });
     handleData(`http://${lanIP}/api/v1/session/${SessionId}`, GetDevicesGame, (error) => { }, "PUT", payload, null);
@@ -365,6 +374,7 @@ const SelectGame = () => {
         antwoordSpeler = "";
         dataget = true;
       } else {
+        console.log(antwoord)
         Game6();
       }
       break;
@@ -688,19 +698,24 @@ const Game5 = () => {
     }
     else {
       console.log(hartslag[currentPlayerID]);
-      if (!timeleft) {
+      if (timeleft === null) {
         currentPlayertime = currentPlayerID;
         timeleft = 31;
         const countdown = setInterval(() => {
           if (timeleft > 0) {
             timeleft -= 1;
-            timerbpm.innerHTML = `00:${timeleft}`;
+            if(timeleft < 10) {
+              timerbpm.innerHTML = `00:0${timeleft}`;
+            }
+            else{
+              timerbpm.innerHTML = `00:${timeleft}`;
+            }
             console.log(timeleft);
           } else {
             clearInterval(countdown);
-            timeleft = null;
             gamedone = true;
             dataget = false;
+            timeleft = null;
             CreatePoints(6, 110, new Date().toISOString());
             SelectGame();
           }
@@ -900,7 +915,6 @@ const Game9 = () => {
     CreatePoints(10, 100, new Date().toISOString());
     GameEnd();
   }
-  SelectGame();
 }
 
 const GameEnd = () => {
@@ -1028,12 +1042,7 @@ const ListenToButton = () => {
   }
 }
 
-const GetScores = () => {
-  const url = `http://${lanIP}/api/v1/scoreboard`;
-  handleData(url, ShowScores, (error) => {
-    console.error("Error fetching scores:", error);
-  });
-}
+
 
 const ShowScores = (data) => {
   const scoreboard = document.querySelector(".js-scoreboard");
@@ -1066,7 +1075,27 @@ const ShowReconnect = () => {
   }, 1000);
 }
 
-const SetDifficulty = () => {};
+const SetDifficulty = () => {
+    const difficulties = [
+      game1moeilijkheid,
+      game2moeilijkheid,
+      game3moeilijkheid,
+      game4moeilijkheid,
+      game5moeilijkheid,
+      game6moeilijkheid,
+      game7moeilijkheid,
+      game8moeilijkheid,
+      game9moeilijkheid,
+      game10moeilijkheid
+    ];
+  
+    for (let i = 1; i <= 10; i++) {
+      console.log(difficulties[i-1][difficulty-1]);
+      console.log(difficulties[i-1][difficulty-1]);
+      const difficultyElement = document.querySelector(`.js-game__difficulty--${i}`);
+      difficultyElement.innerHTML = difficulties[i-1][difficulty-1];
+    }
+  };
 
 const init = () => {
   console.log("JavaScript loaded");
@@ -1077,7 +1106,6 @@ const init = () => {
   }
   if (document.querySelector(".js-games")) {
     GetSession();
-    SetDifficulty();
     document.querySelector('.js-nextgame').addEventListener('click', () => {
       gamedone = true;
       SelectGame();
@@ -1088,7 +1116,6 @@ const init = () => {
   }
   if (document.querySelector(".js-scorebord")) {
     GetSession();
-    GetScores();
   }
 };
 

@@ -1139,7 +1139,7 @@ input::placeholder {
 }
 
 .c-btn__hint--pop-up {
-  padding: $space-xs $space-xl;
+  padding: $space-xs $space-m;
   border: none;
   border-radius: $space-l;
   cursor: pointer;
@@ -1583,12 +1583,14 @@ input::placeholder {
 
 .c-btn__hint {
   gap: 0.5rem;
-  padding: $space-xxs $space-xl;
+  padding: $space-xxs $space-m;
   position: absolute; // Absoluut positioneren in de container
   right: 3rem; // Zorgt ervoor dat de knop 3rem van de rechterkant staat
   top: 50%; // Plaatst de knop 50% vanaf de bovenkant van de container
-  transform: translateY(-50%); // Corrigeert de verticale positie naar het midden
-
+  z-index: 1; // Zorgt ervoor dat de knop boven de content staat
+  &--nodisplay {
+    display: none;
+  }
   @include mq(bp5, max) {
     top: 15%;
   }

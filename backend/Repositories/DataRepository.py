@@ -70,10 +70,11 @@ class DataRepository:
         
     #scoreboard
     @staticmethod
-    def get_scores():
-        sql = "SELECT s.sessionID, s.groepName, TIMESTAMPDIFF(SECOND, s.starttijd, s.eindtijd) AS sessionDurationInSeconds, sum(gps.score) as score FROM GamesPerSession gps JOIN Sessions s ON gps.sessionID = s.sessionID where eindtijd is not null group by sessionID order by score desc;"
+    def get_scores(moeilijkheid):
+        sql = "SELECT s.sessionID, s.groepName, TIMESTAMPDIFF(SECOND, s.starttijd, s.eindtijd) AS sessionDurationInSeconds, sum(gps.score) as score FROM GamesPerSession gps JOIN Sessions s ON gps.sessionID = s.sessionID where eindtijd is not null and moeilijkheid = %s group by sessionID order by score desc;"
+        params = [moeilijkheid]
         try:
-            return Database.get_rows(sql)
+            return Database.get_rows(sql, params)
         except Exception as e:
             print(f"Error getting scores: {e}")
             return False
