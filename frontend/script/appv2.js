@@ -30,7 +30,16 @@ let wrong = false;
 let fases = [];
 let fase = 0;
 let isSelectingGame = false;
-
+const game1moeilijkheid = [100,110,120]
+const game2moeilijkheid = [110,120,130]
+const game3moeilijkheid = [95,105,115]
+const game4moeilijkheid = [120,130,140]
+const game5moeilijkheid = [120,130,140]
+const game6moeilijkheid = [110,120,130]
+const game7moeilijkheid = [100,110,120]
+const game8moeilijkheid = [100,110,120]
+const game9moeilijkheid = [120,130,140]
+const game10moeilijkheid = [95,90,85]
 
 const Instellingen = (data) => {
   window.location.href = `instellingen.html?SessionId=${data.SessionId}`;
@@ -332,7 +341,7 @@ const SelectGame = () => {
       } else {
         if (show == true) {
           console.log("show number");
-          checkHartslag(110, 120);
+          checkHartslag(game5moeilijkheid[difficulty-1], game5moeilijkheid[difficulty-1]+10);
           showNumber();
         } else {
           if (wrong == false) {
@@ -394,7 +403,7 @@ const Game0 = () => {
   console.log(hartslag);
   for (const [id, value] of Object.entries(hartslag)) {
     const elements = document.querySelectorAll(`[data-hartslagid="${id}"]`);
-    if (value < 110) {
+    if (value < game1moeilijkheid[difficulty-1]) {
       outOfRange.push({ id, value });
       elements.forEach(element => {
         element.classList.add('c-heartrate--red');
@@ -423,7 +432,7 @@ const Game0 = () => {
 }
 
 const Game1 = () => {
-  checkHartslag(120, 130);
+  checkHartslag(game2moeilijkheid[difficulty-1], game2moeilijkheid[difficulty-1] + 10);
   if (antwoordSpeler == antwoord) {
     console.log("Game 2 done");
     dataget = false;
@@ -439,7 +448,7 @@ const Game2 = () => {
   const outOfRange = [];
   for (const [id, value] of Object.entries(hartslag)) {
     const elements = document.querySelectorAll(`[data-hartslagID="${id}"]`);
-    if (value < 95 || value > 105) {
+    if (value < game3moeilijkheid[difficulty-1] - 10 || value > game3moeilijkheid[difficulty-1]) {
       outOfRange.push({ id, value });
       elements.forEach(element => {
         if (element) {
@@ -528,7 +537,7 @@ function renderMaze(maze) {
 }
 
 const Game3 = () => {
-  checkHartslag(120, 130);
+  checkHartslag(game4moeilijkheid[difficulty-1] , game4moeilijkheid[difficulty-1] + 10);
   if (antwoordSpeler == antwoord) {
     antwoordSpeler = "";
     gamedone = true;
@@ -667,7 +676,7 @@ const Game5 = () => {
   if (currentPlayer) {
     console.log(currentPlayer.value);
     const currentPlayerID = parseInt(currentPlayer.value, 10);
-    if (hartslag[currentPlayerID] < 110) {
+    if (hartslag[currentPlayerID] < game6moeilijkheid[difficulty-1]) {
       timeleft = null;
       timerbpm.innerHTML = `00:30`;
     }
@@ -753,7 +762,7 @@ const Game6 = () => {
   if (dataget == true) {
     const notGoodbpms = [];
     Object.keys(hartslag).forEach((key) => {
-      if (hartslag[key] < 80) {
+      if (hartslag[key] < game7moeilijkheid[difficulty-1]) {
         notGoodbpms.push(hartslag[key]);
       }
     });
@@ -789,7 +798,7 @@ const Game7 = () => {
     let count = 0;
     const lengthdic = Math.round(Object.keys(hartslag).length / 2);
     for (let key in hartslag) {
-      if (hartslag[key] < 120) {
+      if (hartslag[key] < game8moeilijkheid[difficulty-1]) {
         count++;
       }
     }
@@ -809,11 +818,11 @@ const Game8 = () => {
   const sum = values.reduce((acc, rate) => acc + rate, 0);
   const average = Math.round(sum / values.length);
   gem.innerHTML = average;
-  if (average >= 130 && !countdownActive) {
+  if (average >= game9moeilijkheid[difficulty-1] && !countdownActive) {
     console.log("Start countdown 5 seconds");
     startCountdown(5);
   }
-  else if (average < 130 && countdownActive) {
+  else if (average < game9moeilijkheid[difficulty-1] && countdownActive) {
     console.log("Stop countdown");
     countdownActive = false;
     document.querySelector(".js-loadbar").value = 0;
@@ -865,7 +874,7 @@ const Game9 = () => {
 
   for (const [id, value] of Object.entries(hartslag)) {
     const element = document.querySelector(`[data-hartslagID="${id}"]`);
-    if (value > 90) {
+    if (value > game10moeilijkheid[difficulty-1]) {
       outOfRange.push({ id, value });
       if (element) {
         element.classList.remove('c-heartrate--green');
@@ -1057,6 +1066,8 @@ const ShowReconnect = () => {
   }, 1000);
 }
 
+const SetDifficulty = () => {};
+
 const init = () => {
   console.log("JavaScript loaded");
   if (document.querySelector(".js-instellingen")) {
@@ -1066,6 +1077,7 @@ const init = () => {
   }
   if (document.querySelector(".js-games")) {
     GetSession();
+    SetDifficulty();
     document.querySelector('.js-nextgame').addEventListener('click', () => {
       gamedone = true;
       SelectGame();
