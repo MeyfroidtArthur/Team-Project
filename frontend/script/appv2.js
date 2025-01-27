@@ -9,7 +9,7 @@ const backButton = document.querySelector(".js-back-button");
 const confirmButton = document.querySelector(".js-confirm-button");
 const hintButton = document.querySelector(".js-hint-button");
 const gethint = document.querySelector(".js-get__hint");
-
+let countdownActive;
 const gameHints = {
   2: "De sleutel zit verstopt.",
   4: "Het juiste pad leidt tot de juiste code.",
@@ -20,6 +20,7 @@ let gamegoing = false;
 let hartslag = {}
 let gamedone = false;
 let game = 1;
+let gameprogress = 1;
 let games = [2, 3, 4, 5, 6, 7, 8, 9,];
 let antwoord = "";
 let antwoordSpeler = "";
@@ -276,6 +277,7 @@ const SelectGame = () => {
     const showHint = document.querySelector(".js-hint--show");
     const hintElement = document.querySelector(".js-hint");
     const getHint = document.querySelector(".js-get__hint");
+    
     isSelectingGame = true;
     let currentGameElement;
     if (game == 4 || game == 5) {
@@ -304,6 +306,7 @@ const SelectGame = () => {
         else{
           game = 10;
         }
+        gameprogress += 1;
         if (game in gameHints) {
           console.log("Show hint");
           showHint.classList.remove("u-game__hidden");
@@ -315,7 +318,7 @@ const SelectGame = () => {
         if (nextGameElement) {
           nextGameElement.classList.remove('u-game__hidden', 'fadeOutFlex');
           nextGameElement.classList.add('c-main');
-          const progressBar = document.querySelector(`.c-progressbar__bar[data-GameDone="${game}"]`);
+          const progressBar = document.querySelector(`.c-progressbar__bar[data-GameDone="${gameprogress}"]`);
           if (progressBar) {
             progressBar.classList.add('c-progressbar__bar--checked');
           }
@@ -747,7 +750,7 @@ const Game5 = () => {
 }
 
 const Game6 = () => {
-  const inputFields = document.querySelectorAll('.js-antwoord');
+  const inputFields = document.querySelectorAll('.js-antwoord__lock');
   if (antwoordSpeler != "") {
     console.log(antwoordSpeler);
     const dict = {};
@@ -805,7 +808,6 @@ const Game6 = () => {
     });
     console.log(notGoodbpms);
     if (notGoodbpms.length > 0) {
-      const inputFields = document.querySelectorAll('.js-antwoord');
       inputFields.forEach(function (inputField) {
         inputField.setAttribute('readonly', true);
       });
