@@ -820,6 +820,12 @@ input::placeholder {
       width: 100px;
     }
   }
+  &--scorebord{
+   width: 250px;
+    @media (max-height: 800px) {
+      width: 150px;
+    }
+  }
 }
 /*
   Components: account
