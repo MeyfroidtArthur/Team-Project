@@ -1661,7 +1661,7 @@ input::placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: $space-xs $space-xxxl;
+  padding: $space-xxs $space-xl;
   border-radius: $space-l;
   color: white;
   background-color: $color-primary;
@@ -1835,11 +1835,11 @@ input::placeholder {
     width: 10px;
     height: 10px;
   }
-  @media (max-height: 800px) {
+  @media (max-height: 900px) {
     width: 12px;
     height: 12px;
   }
-  @media (max-height: 720px) {
+  @media (max-height: 800px) {
     width: 10px;
     height: 10px;
   }
