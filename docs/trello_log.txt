@@ -1,0 +1,124 @@
+-----------------  week 1  ------------------------
+
+dag 1
+
+Jakub ux
+
+yoran eerste wireframe design
+
+Arthur Bluetooth
+
+dag 2
+
+Arthur sensors inlezen
+
+Jakub database
+
+yoran wireframes
+
+dag 3
+yoran wireframes
+
+Arthur wireframes
+
+jakub database
+
+dag 4
+
+Arthur flows gemaakt, backend sensors
+
+yoran wireframe aangepast na consult
+
+Jakub bakend session eindtijd,
+
+------------   week 2	-------------
+
+dag 1
+
+Arthur meerdere sensors inlezen
+
+yoran usertests geimplementeerd in wireframe
+
+Jakob kitkraken, scorebord = 1
+
+dag 2
+
+Arthur database en error handeling =1
+
+yoran frontend, startpagina en header = 2
+
+Jakub backend memory game, morse code, maze begonnen = 2
+
+dag 3
+
+Yoran Functionele analyse, powerpoint Trello aangepast, fixen Trello, instellingen = 4
+
+Jakub powerpoint nog niet af , backend session, error handling backend, api voor gemiddelde, backend registereren = 3
+
+Arthur design document, wireframe fixt, backend fix nog niet = 2
+
+= 10
+
+dag 4
+
+Yoran frontend scoreboard, fronted escapegame 1, escapegame 2, escapegame 3
+
+Jakub scoreboard integration, moorsecode integration, maze integration, memmorygame integration = 4
+
+Arthur index backend, instellingen backend, fix backend, css aanpassen in sommige pagina's = 3
+
+= 10
+
+dag 5
+
+yoran
+
+Jakub
+
+arthur
+
+------------ week 3 -----------
+
+dag 1
+
+yoran frontend = 9
+
+jakub bezig met doolhof = 0
+
+arthur backend en frontend fusing = 0
+
+dag 2
+
+yoran Backend Hint, Image voor escapegame, design fix 8 = 2
+
+jakub = Fix doolhof = 1
+
+arthur = backend combinern game 1 en 2 = 2
+
+= 5
+
+dag 3
+
+yoran = design gemaakt en frontend deels gemaakt
+
+jakub = memory game en maze
+
+arthur = puzzel
+
+dag 4
+
+yoran, nieuw design implementatie = 1
+
+jakub reaserch for hosting webapp, in leverdocumenten fixn en scoreboard api verbeteren = 3
+
+arthur = maze en memory = 2
+
+=6
+
+dag 5
+
+yoran popup connection error, radio buttons en checkboxes implemented, responsivnes
+
+jakub
+
+arthur

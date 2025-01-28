@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scorebord</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="style/screen.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+
+<body>
+    <header class="c-header">
+        <div class="c-logo">
+            <img src="svg/icon.svg" alt="Icon" class="c-logo__icon">
+            <p class="c-logo__title">Escapegame</p>
+        </div>
+
+        <p class="o-button-reset c-bold--small">Het scorebord reset binnen: 00:00:00</p>
+    </header>
+    <div class="c-container__main--nofooter js-scorebord">
+        <div class="c-main c-main--scoreboard">
+            <img class="c-orion" src="images/ai.png" alt="Logo">
+            <h6>Jullie hebben mij verslagen... deze keer. Maar herinner dit moment. Ik zal sterker terugkeren.</h6>
+        <table class="table">
+            <thead class="table__header">
+                <tr>
+                    <th class="table__cell table__cell--header">Groepsnaam</th>
+                    <th class="table__cell table__cell--header">Tijd</th>
+                    <th class="table__cell table__cell--header">Score</th>
+                </tr>
+            </thead>
+            <tbody class="table__body js-scoreboard">
+                <tr class="table__row">
+                    <td class="table__cell">De Codekrakers</td>
+                    <td class="table__cell">15:35</td>
+                    <td class="table__cell">2054</td>
+                </tr>
+                <tr class="table__row table__row--checked">
+                    <td class="table__cell">De Tijdreizigers</td>
+                    <td class="table__cell">18:43</td>
+                    <td class="table__cell">1243</td>
+                </tr>
+                <tr class="table__row">
+                    <td class="table__cell">De Mysteriejagers</td>
+                    <td class="table__cell">25:12</td>
+                    <td class="table__cell">983</td>
+                </tr>
+                <tr class="table__row">
+                    <td class="table__cell">De Sleutelzoekers</td>
+                    <td class="table__cell">27:48</td>
+                    <td class="table__cell">874</td>
+                </tr>
+                <tr class="table__row">
+                    <td class="table__cell">De Ontsnappers</td>
+                    <td class="table__cell">31:42</td>
+                    <td class="table__cell">754</td>
+                </tr>
+            </tbody>
+        </table>
+        <div class="c-buttons__score">
+            <a class="o-button-reset c-btn__score js-stop__connection" href="index.html">Stoppen</a>
+            <button class="o-button-reset c-btn__score c-btn__score--white js-replay">Herstarten</button>
+        </div>
+        </div>
+    </div>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"
+    integrity="sha384-2huaZvOR9iDzHqslqwpR87isEmrfxqyWOF7hr7BY6KG0+hVKLoEXMPUJw3ynWuhO"
+    crossorigin="anonymous"></script>
+    <script src="script/appv2.js"></script>
+    <script src="script/datahandler.js"></script>
+</body>
+
+</html>

@@ -11,17 +11,19 @@ html{
 .bol{
     width: 200px;
     height: 200px;
-    border: solid red 5px;
+    border: solid #676767 5px;
     border-radius: 100%;
     display: flex;
     justify-content: center; /* Horizontaal centreren */
     align-items: center; /* Verticaal centreren */
+    cursor: pointer;
+
 }
 .normal{
     border-color: #4F46E5;
 }
 .active{
-    border-color: green;
+    border-color: #4F46E5;
 }
 .bollen{display: flex;flex-wrap: wrap;}
 .StartGame{

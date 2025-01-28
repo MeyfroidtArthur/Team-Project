@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Maze Game</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #4f46e5;
+            margin-bottom: 30px;
+        }
+
+        #maze {
+            display: inline-block;
+            margin: 20px auto;
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        #maze div {
+            display: flex;
+            justify-content: center;
+        }
+
+        #maze div div {
+            width: 25px;
+            height: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 1px;
+        }
+
+        #maze div div p {
+            margin: 0;
+            font-weight: bold;
+        }
+
+        #maze div div.wall {
+            background-color: #4f46e5;
+            border-radius: 3px;
+        }
+
+        #maze div div.wall p {
+            display: none;
+        }
+
+        #code-form {
+            margin: 20px 0;
+        }
+
+        input[type="text"] {
+            padding: 8px 12px;
+            font-size: 16px;
+            border: 2px solid #4f46e5;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+
+        button {
+            padding: 8px 16px;
+            font-size: 16px;
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+        button:hover {
+            background-color: #4338ca;
+        }
+
+        #response {
+            margin-top: 20px;
+            font-weight: bold;
+            font-size: 18px;
+        }
+
+        @keyframes success-pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+            100% { transform: scale(1); }
+        }
+
+        .instructions {
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            text-align: left;
+        }
+    </style>
+</head>
+<body>
+    <h1>Maze Game</h1>
+    <div class="instructions">
+        <h3>How to Play:</h3>
+        <ol>
+            <li>Find the path from 'E' (Entry) to 'X' (Exit)</li>
+            <li>Collect the red numbers along the correct path</li>
+            <li>Enter the numbers in the order you encounter them</li>
+            <li>Submit your code to check if you found the right path!</li>
+        </ol>
+    </div>
+    <div id="maze"></div>
+    <form id="code-form">
+        <label for="code">Enter the Path Code:</label>
+        <input type="text" id="code" name="code" placeholder="e.g., 12345" required />
+        <button type="submit">Submit</button>
+    </form>
+    <div id="response"></div>
+    <script src="script/maze.js"></script>
+</body>
+</html>

@@ -50,20 +50,20 @@ def connect_task():
     loop = asyncio.new_event_loop()  # Create a new event loop for ConnectBluetooth
     asyncio.set_event_loop(loop)  # Set this loop as the current event loop
     connect.Read_Devices(socketio)
+    
+def combined_task():
+    bluetooth_task()
+    connect_task()
 
+@socketio.on('start')
+def start_scanning():
+    print('Start scanning')
+    scanner.start_scanning(socketio)
 # START THE APP
 if __name__ == '__main__':
-    # Start Bluetooth scanning in a thread
-    bluetooth_thread = Thread(target=bluetooth_task)
-    bluetooth_thread.daemon = True
-    bluetooth_thread.start()
-    
-    # Start ConnectBluetooth in another thread
-    
-    connect_thread = Thread(target=connect_task)
-    connect_thread.daemon = True
-    connect_thread.start()
-    
+    combined_thread = Thread(target=combined_task)
+    combined_thread.daemon = True
+    combined_thread.start()
     # Start Flask-SocketIO app
     socketio.run(app, debug=False, host='0.0.0.0')
 

@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escapegame</title>
+    <link rel="stylesheet" type="text/css" media="screen" href="style/screen.css">
+    <link rel="icon" type="image/x-icon" href="favicon.ico">
+</head>
+
+<body>
+    <header class="c-header">
+        <div class="c-logo">
+            <img src="svg/Icon.svg" class="c-logo__icon" alt="Logo">
+            <p class="c-logo__title">Escapegame</p>
+        </div>
+        </div>
+        <div class="c-timer">
+            <p class="c-timer__bpm--small c-timer__clock js-timer">0:00</p>
+            <p class="c-bold--name js-groepsnaam">Groepsnaam</p>
+        </div>
+        <div class="c-buttons">
+            <a class="c-btn__round js-stop" href="index.html">
+                <svg width="30" height="30" viewBox="0 0 25 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M18.8 5.71022C18.41 5.32022 17.78 5.32022 17.39 5.71022L12.5 10.5902L7.60997 5.70021C7.21997 5.31021 6.58997 5.31021 6.19997 5.70021C5.80997 6.09021 5.80997 6.72022 6.19997 7.11022L11.09 12.0002L6.19997 16.8902C5.80997 17.2802 5.80997 17.9102 6.19997 18.3002C6.58997 18.6902 7.21997 18.6902 7.60997 18.3002L12.5 13.4102L17.39 18.3002C17.78 18.6902 18.41 18.6902 18.8 18.3002C19.19 17.9102 19.19 17.2802 18.8 16.8902L13.91 12.0002L18.8 7.11022C19.18 6.73022 19.18 6.09022 18.8 5.71022Z"
+                        fill="#EEF2FF" />
+                </svg>
+            </a>
+
+            <p class="c-points"><svg width="24" height="24" viewBox="0 0 24 24" fill="none"
+                    xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M19 5H17V3H7V5H5C3.9 5 3 5.9 3 7V8C3 10.55 4.92 12.63 7.39 12.94C8.02 14.44 9.37 15.57 11 15.9V19H7V21H17V19H13V15.9C14.63 15.57 15.98 14.44 16.61 12.94C19.08 12.63 21 10.55 21 8V7C21 5.9 20.1 5 19 5ZM5 8V7H7V10.82C5.84 10.4 5 9.3 5 8ZM12 14C10.35 14 9 12.65 9 11V5H15V11C15 12.65 13.65 14 12 14ZM19 8C19 9.3 18.16 10.4 17 10.82V7H19V8Z"
+                        fill="#4F46E5" />
+                </svg>
+                <span class="js-points"> 0</span>Punten
+            </p>
+        </div>
+    </header>
+    <main class="c-container__main js-games">
+        <div class="c-progressbar">
+            <svg class="c-progressbar--heart" width="53" height="45" viewBox="0 0 53 45" fill="none"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                    d="M26.5 43.375C26.5 43.375 1.71875 30.0312 1.71875 14.3047C1.71875 10.8921 3.0744 7.61928 5.48746 5.20621C7.90053 2.79315 11.1733 1.4375 14.5859 1.4375C19.9687 1.4375 24.5795 4.37074 26.5 9.0625C28.4205 4.37074 33.0313 1.4375 38.4141 1.4375C41.8267 1.4375 45.0995 2.79315 47.5125 5.20621C49.9256 7.61928 51.2812 10.8921 51.2812 14.3047C51.2812 30.0312 26.5 43.375 26.5 43.375Z"
+                    fill="#4F46E5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div data-GameDone="1" class="c-progressbar__bar c-progressbar__bar--checked"></div>
+            <div data-GameDone="2" class="c-progressbar__bar"></div>
+            <div data-GameDone="3" class="c-progressbar__bar"></div>
+            <div data-GameDone="4" class="c-progressbar__bar"></div>
+            <div data-GameDone="5" class="c-progressbar__bar"></div>
+            <div data-GameDone="6" class="c-progressbar__bar"></div>
+            <div data-GameDone="7" class="c-progressbar__bar"></div>
+            <div data-GameDone="8" class="c-progressbar__bar"></div>
+            <div data-GameDone="9" class="c-progressbar__bar"></div>
+            <div data-GameDone="10" class="c-progressbar__bar c-progressbar__bar--end"></div>
+        </div>
+        <button class="js-nextgame">next</button>
+        <div class="js-hint--show u-game__hidden">
+            <div class="u-game__hidden js-popup__hint">
+                <div class="c-popup--hint">
+                    <div class="c-popup__content">
+                        <img class="c-popup__image" src="images/Professor.png" alt="Professor">
+                        <div class="js-get__hint c-popup__items">
+                            <h3>Pas op!</h3>
+                            <p>Een hint kost <span class="c-bold--small">100 punten</span>. Ben je zeker dat je wilt
+                                doorgaan?</p>
+                            <div class="c-popup__buttons">
+                                <button class="c-btn__hint--pop-up js-back-button">Ga terug</button>
+                                <button class="c-btn__hint--pop-up js-confirm-button">Doorgaan</button>
+                            </div>
+                        </div>
+                        <div class="js-hint u-game__hidden">
+                            <h2 class="c-popup__title">Hier is je hint!</h2>
+                            <p class="js-hint__text">Hint</p>
+                            <button class="c-btn__hint--pop-up js-close-popup">Sluiten</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="c-btn__score c-btn__hint js-hint-button">
+                <span class="icon">
+                    <svg width="14" height="19" viewBox="0 0 14 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M10.7501 17.625C10.7501 17.7908 10.6843 17.9498 10.567 18.067C10.4498 18.1842 10.2909 18.25 10.1251 18.25H3.8751C3.70934 18.25 3.55037 18.1842 3.43316 18.067C3.31595 17.9498 3.2501 17.7908 3.2501 17.625C3.2501 17.4593 3.31595 17.3003 3.43316 17.1831C3.55037 17.0659 3.70934 17 3.8751 17H10.1251C10.2909 17 10.4498 17.0659 10.567 17.1831C10.6843 17.3003 10.7501 17.4593 10.7501 17.625ZM13.8751 7.62504C13.8778 8.66695 13.6424 9.6957 13.1869 10.6328C12.7315 11.5699 12.0679 12.3905 11.247 13.0321C11.0935 13.1497 10.9689 13.3009 10.8828 13.4741C10.7967 13.6473 10.7513 13.8379 10.7501 14.0313V14.5C10.7501 14.8316 10.6184 15.1495 10.384 15.3839C10.1496 15.6183 9.83162 15.75 9.5001 15.75H4.5001C4.16858 15.75 3.85064 15.6183 3.61622 15.3839C3.3818 15.1495 3.2501 14.8316 3.2501 14.5V14.0313C3.24997 13.8402 3.20603 13.6517 3.12166 13.4802C3.03728 13.3088 2.91472 13.1589 2.76338 13.0422C1.94448 12.4045 1.28139 11.5887 0.824304 10.6568C0.36722 9.72495 0.12812 8.70128 0.125102 7.66332C0.10479 3.93989 3.11416 0.839105 6.83448 0.750042C7.75116 0.727952 8.66299 0.889459 9.51632 1.22506C10.3696 1.56065 11.1472 2.06356 11.8033 2.70418C12.4593 3.34479 12.9806 4.11017 13.3364 4.95527C13.6922 5.80036 13.8754 6.7081 13.8751 7.62504ZM12.6251 7.62504C12.6253 6.87478 12.4754 6.13205 12.1843 5.44058C11.8932 4.74911 11.4666 4.12287 10.9298 3.59872C10.393 3.07458 9.75675 2.66312 9.05853 2.38856C8.3603 2.11401 7.61421 1.98191 6.86417 2.00004C3.81729 2.07192 1.3587 4.60864 1.3751 7.65551C1.37796 8.50441 1.57385 9.34153 1.94796 10.1036C2.32206 10.8656 2.86459 11.5325 3.53448 12.0539C3.8356 12.288 4.07918 12.5879 4.24655 12.9307C4.41392 13.2734 4.50065 13.6499 4.5001 14.0313V14.5H9.5001V14.0313C9.50097 13.6488 9.58919 13.2715 9.75802 12.9283C9.92686 12.5851 10.1719 12.285 10.4743 12.0508C11.1463 11.5257 11.6894 10.854 12.0621 10.0869C12.4349 9.31991 12.6274 8.47785 12.6251 7.62504ZM11.3665 6.89536C11.2044 5.99012 10.7689 5.15626 10.1186 4.50606C9.46823 3.85585 8.63428 3.42051 7.72901 3.25864C7.64806 3.24499 7.56522 3.24742 7.48521 3.26579C7.4052 3.28416 7.3296 3.31811 7.26271 3.3657C7.19582 3.41329 7.13896 3.47359 7.09538 3.54316C7.0518 3.61272 7.02234 3.69019 7.0087 3.77114C6.99505 3.85208 6.99748 3.93493 7.01585 4.01493C7.03422 4.09494 7.06817 4.17055 7.11576 4.23743C7.16335 4.30432 7.22365 4.36118 7.29322 4.40476C7.36278 4.44835 7.44025 4.4778 7.5212 4.49145C8.81573 4.70942 9.91417 5.80785 10.1337 7.10473C10.1584 7.25029 10.2339 7.3824 10.3467 7.47764C10.4595 7.57288 10.6025 7.6251 10.7501 7.62504C10.7854 7.62483 10.8207 7.62196 10.8556 7.61645C11.0189 7.58856 11.1645 7.49693 11.2604 7.3617C11.3562 7.22647 11.3944 7.05873 11.3665 6.89536Z"
+                            fill="white" />
+                    </svg>
+                </span>
+                <span>Hint</span>
+            </button>
+        </div>
+        <!-- Game 1 -->
+        <div data-game="1" class="c-main">
+            <img class="c-orion c-orion--big" src="images/ai.png" alt="ai robot">
+            <h6>
+                Welkom, wetenschappers. Laat zien dat jullie sterk genoeg zijn om
+                mijn uitdaging aan te gaan. Verhoog je hartslag naar <span class="js-game__difficulty--1">110</span> bpm
+                en
+                bewijs dat jullie fysiek voorbereid zijn. Als je faalt, ben je niet
+                klaar voor wat komen gaat
+            </h6>
+        </div>
+        <!-- Game 2 -->
+        <div data-game="2" class="c-main--game2 u-game__hidden">
+            <img class="c-orion c-orion--game2" src="images/ai.png" alt="ai robot">
+            <h6>Sterk genoeg? Dat is pas het begin. Jullie brein moet net zo scherp zijn als
+                jullie lichaam. Eén van jullie moet zijn
+                hartslag naar <span class="js-game__difficulty--2">110</span> bpm brengen om mijn boodschap te
+                onthullen. Deze code geeft toegang tot het eerste
+                beveiligingspaneel.
+            </h6>
+            <p class="c-bold--important js-morscode c-morsecode__game">--- .-. .---- --- -. ....- .-.. .. ..-. .</p>
+            <div class="c-form__morsecode" id="morsecode-form">
+                <div>
+                    <input type="text" class="c-input js-antwoord" name="morsecode" required>
+                </div>
+                <button class="js-antwoord__button o-button-reset c-btn">
+                    Indienen
+                </button>
+                <p class="c-error js-error--morsecode"></p>
+            </div>
+        </div>
+        <!-- Game 3 -->
+        <div data-game="3" class="u-game__hidden">
+            <img class="c-orion c-orion--big" src="images/ai.png" alt="ai robot">
+            <h6>
+                Wat is een team zonder samenwerking? Synchroniseer je hartslag of
+                blijf voor altijd opgesloten (<span class="js-game__difficulty--3">110</span> bpm)
+            </h6>
+        </div>
+        <!-- Game 4 -->
+
+        <!-- A -->
+        <div data-game="4" class="u-game__hidden">
+            <img class="c-orion" src="images/ai.png" alt="ai robot">
+            <h6>
+                Wat een zoektocht! Maar hier is de twist. De codefragmenten die
+                jullie nodig hebben om te ontsnappen, verschijnen pas als één van
+                jullie zijn hartslag naar <span class="js-game__difficulty--4">110</span> bpm brengt. Zullen jullie de
+                druk aan kunnen? Of verdwalen jullie voorgoed in mijn doolhof?
+            </h6>
+            <p class="c-error" id="errordivID"></p>
+            <div>
+                <button class="c-btn js-next" type="button">Volgende</button>
+            </div>
+        </div>
+        <!-- B -->
+        <div data-game="4b" class="u-game__hidden">
+            <div id="maze">
+            </div>
+
+            <div class="c-form__maze">
+                <input type="text" class="c-input js-antwoord">
+                <div class="c-buttons__maze">
+                    <button class="c-btn__maze c-btn__maze--white js-back">Ga Terug</button>
+                    <button class="js-antwoord__button c-btn__maze">Indienen</button>
+                </div>
+                <p class="c-error js-error--maze"></p>
+            </div>
+        </div>
+
+
+
+        <!-- Game 5 -->
+        <!-- Memory Game -->
+
+        <div data-game="5" class="u-game__hidden">
+            <img class="c-orion c-orion--big" src="images/ai.png" alt="ai robot">
+            <h6 id="instructions">Je geheugen is je zwakste schakel. Probeer deze reeks getallen niet te vergeten… als
+                je dat kunt. Maar let op: zorg ervoor dat je hartslag boven de <span
+                    class="js-game__difficulty--5">110</span> bpm ligt, anders zul je het niet kunnen zien.
+            </h6>
+        </div>
+        <h2 class="js-number u-game__hidden">1234</h2>
+        <div data-game="5b" class="u-game__hidden">
+            <h5>Level: <span class="js-level">1</span></h5>
+            <input type="text" class="c-input c-input__memory js-antwoord" name="morsecode" required>
+            <button id="submit-button" class="c-btn__maze js-antwoord__button">Indienen</button>
+            <p class="js-fail__memory c-error u-game__hidden">Fout antwoord doorgaan naar volgend level binnen <span
+                    class="js-fail__memory--time"></span></p>
+        </div>
+
+        <!-- Game 6 -->
+
+        <div data-game="6" class="c-main--game6 u-game__hidden">
+            <h5>Selecteer een speler</h5>
+            <div class="c-form__player js-radio__player">
+                <label class="c-player__option">
+                    <input type="radio" name="scientist" value="rood">
+                    <img class="c-img--small c-scientist__rood" src="images/Scientist_rood.png" alt="rood Scientist">
+                </label>
+                <label class="c-player__option">
+                    <input type="radio" name="scientist" value="groen">
+                    <img class="c-img--small c-scientist__groen" src="images/Scientist_groen.png" alt="groen Scientist">
+                </label>
+                <label class="c-player__option">
+                    <input type="radio" name="scientist" value="blauw">
+                    <img class="c-img--small c-scientist__blauw" src="images/Scientist_blauw.png"
+                        alt="blauw Scientist">
+                </label>
+                <label class="c-player__option">
+                    <input type="radio" name="scientist" value="geel">
+                    <img class="c-img--small c-scientist__geel" src="images/Scientist_geel.png"
+                        alt="geel Scientist">
+                </label>
+                <label class="c-player__option">
+                    <input type="radio" name="scientist" value="paars">
+                    <img class="c-img--small c-scientist__paars" src="images/Scientist_paars.png"
+                        alt="paars Scientist">
+                </label>
+            </div>
+
+            <img class="c-orion c-orion--game6" src="images/ai.png" alt="ai robot">
+            <h6>Kies één van jullie om de druk te doorstaan. Deze speler moet 30 seconden hun
+                hartslag boven de <span class="js-game__difficulty--6">110</span> bpm houden om het
+                slot te openen. Maar pas op: als de hartslag zakt, reset de tijd. Lukt het jullie, of falen jullie
+                zoals zovelen voor
+                jullie? De tijd tikt...
+            </h6>
+            <p class="c-timer__bpm js-timer__bpm">00:30</p>
+        </div>
+
+        <!-- Game 7 -->
+
+        <div data-game="7" class="u-game__hidden">
+            <img class="c-orion" src="images/ai.png" alt="ai robot">
+            <h6 class="c-text--game7">Wat denken jullie? Denken jullie dat ik het simpel maak? De code die jullie nodig hebben zit verstopt in de kamer, Zoek goed. Elk vakje vereist een getal. Maar jullie kunnen de cijfers pas invoeren als jullie allemaal hun hartslag boven de <span class="js-game__difficulty--7">110</span> bpm hebben. Als je het fout hebt, blijft de deur gesloten… voor altijd.
+            </h6>
+            <div class="input-container">
+                <div class="input-wrapper rood">
+                    <input data-color="R" class="o-button-reset js-antwoord js-antwoord__lock" type="number" min="0"
+                        max="99" placeholder="0">
+                </div>
+                <div class="input-wrapper blauw">
+                    <input data-color="B" class="o-button-reset js-antwoord js-antwoord__lock" type="number" min="0"
+                        max="99" placeholder="0">
+                </div>
+                <div class="input-wrapper groen">
+                    <input data-color="G" class="o-button-reset js-antwoord js-antwoord__lock" type="number" min="0"
+                        max="99" placeholder="0">
+                </div>
+                <div class="input-wrapper geel">
+                    <input data-color="Y" class="o-button-reset js-antwoord js-antwoord__lock" type="number" min="0"
+                        max="99" placeholder="0">
+                </div>
+            </div>
+            <div><button class="c-btn js-antwoord__button">Indienen</button></div>
+            <p class="c-error js-error--colorpuzzel"></p>
+        </div>
+
+        <!-- Game 8 -->
+        <div data-game="8" class="u-game__hidden">
+            <img class="c-orion" src="images/ai.png" alt="ai robot">
+            <h6 class="c-text--game8">
+                Hier scheiden we de sterken van de zwakken. Jullie mogen de puzzel maken, maar let op: alleen als jullie allemaal een hartslag van minstens 
+                <span class="js-game__difficulty--8">110</span> bpm halen, blijven jullie veilig. 
+                Blijven jullie daaronder, dan trek ik punten van jullie score af. 
+                Toon me dat jullie de moeite waard zijn!
+            </h6>
+
+            <div class="c-form__register">
+                <input type="text" class="c-input js-puzzle js-antwoord" required>
+            </div>
+            <div><button class="c-btn js-antwoord__button">Indienen</button></div>
+            <p class="c-error js-error--puzzel"></p>
+        </div>
+
+        <!-- game 9 -->
+
+        <div data-game="9" class="c-main--game9 u-game__hidden">
+            <img class="c-orion c-orion--game9" src="images/ai.png" alt="ai robot">
+            <h6 class="c-text--game9">Een team werkt als een machine. Eén fout, en alles stort in. Jullie moeten als
+                groep samen gemiddeld <span class="js-game__difficulty--9">110</span> bpm voor 5
+                seconden behalen. Beweeg, adem, en werk samen… anders wordt het einde van jullie avontuur.
+            </h6>
+            <h4>Gemiddelde</h4>
+            <div class="c-footer__player__content c-footer__player__content--average">
+                <svg width="175" height="153" viewBox="0 0 149 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M74.5 128C74.5 128 2 87.9091 2 40.6591C2 30.4061 5.96608 20.573 13.0257 13.323C20.0854 6.073 29.6604 2 39.6442 2C55.3921 2 68.8812 10.8128 74.5 24.9091C80.1187 10.8128 93.6079 2 109.356 2C119.34 2 128.915 6.073 135.974 13.323C143.034 20.573 147 30.4061 147 40.6591C147 87.9091 74.5 128 74.5 128Z"
+                        fill="white" stroke="#4f46e5" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div class="c-footer__player__content__text">
+                    <h2 class="c-bpm_text c-bpm_text--average js-hartslag__gem">0</h2>
+                    <p>BPM</p>
+                </div>
+            </div>
+            <div class="c-loadbar">
+                <progress class="c-loadbar__bar js-loadbar" id="file" max="100" value="0">0</progress>
+                <p class="c-loadbar__text"><span class="js-loadbar--procent">0</span>%</p>
+            </div>
+        </div>
+
+        <!-- Game 10 -->
+
+        <div data-game="10" class="u-game__hidden">
+            <img class="c-orion c-orion--big" src="images/ai.png" alt="ai robot">
+            <h6>De ultieme test: kalmeer je geest, stabiliseer je hart. Alleen dan ben je vrij.
+                Als je hartslag onder de <span class="js-game__difficulty--10">110</span> bpm is en
+                vasthoudt voor 5 seconden, zijn jullie vrij.
+            </h6>
+        </div>
+
+        <!-- Poppup opnieuw verbinden  -->
+        <div class="u-game__hidden js-reconnect">
+            <div class="c-popup--connection">
+                <div class="c-popup__content">
+                    <img class="c-popup__image" src="images/Professor.png" alt="Professor">
+                    <div class="c-popup__items">
+                        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path fill-rule="evenodd" clip-rule="evenodd"
+                                d="M0.500423 0.50015C-0.169046 1.16962 -0.169046 2.25505 0.500423 2.92452L0.907506 3.3316C0.947936 3.36406 0.98701 3.39906 1.02452 3.43656L29.2025 31.6147C29.8759 32.166 30.8709 32.1274 31.4994 31.499C32.1687 30.8295 32.1687 29.744 31.4994 29.0748L25.2567 22.8321C25.2839 22.6975 25.2951 22.5588 25.2891 22.4188C25.2667 21.8991 25.0096 21.4177 24.5902 21.1101L20.6324 18.2078L18.0827 15.6581L24.5902 10.886C25.0096 10.5783 25.2667 10.097 25.2891 9.5773C25.3115 9.05764 25.0967 8.55592 24.7054 8.21341L16.0459 0.636486C15.5397 0.193546 14.8212 0.0875847 14.2087 0.365533C13.5962 0.643481 13.2028 1.25397 13.2028 1.92662V10.7781L2.9248 0.50015C2.25532 -0.169321 1.16989 -0.169321 0.500423 0.50015ZM20.7718 27.2245L18.3421 24.7948L16.6314 26.2917V23.0839L13.2028 19.6554V30.0695C13.2028 30.7422 13.5962 31.3527 14.2087 31.6307C14.8212 31.9086 15.5397 31.8026 16.0459 31.3596L20.7718 27.2245ZM12.9612 19.4139L10.5083 16.961L6.3264 20.0277C5.5629 20.5876 5.39785 21.6604 5.95773 22.4239C6.51764 23.1875 7.59044 23.3525 8.35392 22.7925L12.9612 19.4139ZM16.6314 12.4707V5.7045L20.8383 9.38562L16.6314 12.4707Z"
+                                fill="#4F46E5" />
+                        </svg>
+
+                        <p>Connectie verbroken met <span class="c-bold js-reconnect__text">Groen</span></p>
+                        <p>Verbinding wordt automatisch hersteld<br>(herstart het apparaat als dit te lang duurt)</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="c-footer">
+        <div class="c-footer__player">
+            <div class="c-footer__player__content">
+                <svg width="175" height="153" viewBox="0 0 149 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M74.5 128C74.5 128 2 87.9091 2 40.6591C2 30.4061 5.96608 20.573 13.0257 13.323C20.0854 6.073 29.6604 2 39.6442 2C55.3921 2 68.8812 10.8128 74.5 24.9091C80.1187 10.8128 93.6079 2 109.356 2C119.34 2 128.915 6.073 135.974 13.323C143.034 20.573 147 30.4061 147 40.6591C147 87.9091 74.5 128 74.5 128Z"
+                        fill="white" stroke="#C13700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div class="c-footer__player__content__text">
+                    <h2 class="c-bpm_text c-bpm--low">104</h2>
+                    <p class="c-bpm--low">BPM</p>
+                </div>
+            </div>
+        </div>
+        <div class="c-footer__player">
+            <div class="c-footer__player__content">
+                <svg width="175" height="153" viewBox="0 0 149 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M74.5 128C74.5 128 2 87.9091 2 40.6591C2 30.4061 5.96608 20.573 13.0257 13.323C20.0854 6.073 29.6604 2 39.6442 2C55.3921 2 68.8812 10.8128 74.5 24.9091C80.1187 10.8128 93.6079 2 109.356 2C119.34 2 128.915 6.073 135.974 13.323C143.034 20.573 147 30.4061 147 40.6591C147 87.9091 74.5 128 74.5 128Z"
+                        fill="white" stroke="#6AC100" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div class="c-footer__player__content__text">
+                    <h2 class="c-bpm_text">104</h2>
+                    <p>BPM</p>
+                </div>
+            </div>
+        </div>
+        <div class="c-footer__player">
+            <div class="c-footer__player__content">
+                <svg width="175" height="153" viewBox="0 0 149 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M74.5 128C74.5 128 2 87.9091 2 40.6591C2 30.4061 5.96608 20.573 13.0257 13.323C20.0854 6.073 29.6604 2 39.6442 2C55.3921 2 68.8812 10.8128 74.5 24.9091C80.1187 10.8128 93.6079 2 109.356 2C119.34 2 128.915 6.073 135.974 13.323C143.034 20.573 147 30.4061 147 40.6591C147 87.9091 74.5 128 74.5 128Z"
+                        fill="white" stroke="#00A9C1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div class="c-footer__player__content__text">
+                    <h2 class="c-bpm_text">104</h2>
+                    <p>BPM</p>
+                </div>
+            </div>
+        </div>
+        <div class="c-footer__player">
+            <div class="c-footer__player__content">
+                <svg width="175" height="153" viewBox="0 0 149 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M74.5 128C74.5 128 2 87.9091 2 40.6591C2 30.4061 5.96608 20.573 13.0257 13.323C20.0854 6.073 29.6604 2 39.6442 2C55.3921 2 68.8812 10.8128 74.5 24.9091C80.1187 10.8128 93.6079 2 109.356 2C119.34 2 128.915 6.073 135.974 13.323C143.034 20.573 147 30.4061 147 40.6591C147 87.9091 74.5 128 74.5 128Z"
+                        fill="white" stroke="#C1B700" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div class="c-footer__player__content__text">
+                    <h2 class="c-bpm_text">104</h2>
+                    <p>BPM</p>
+                </div>
+            </div>
+        </div>
+        <div class="c-footer__player">
+            <div class="c-footer__player__content">
+                <svg width="175" height="153" viewBox="0 0 149 130" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path
+                        d="M74.5 128C74.5 128 2 87.9091 2 40.6591C2 30.4061 5.96608 20.573 13.0257 13.323C20.0854 6.073 29.6604 2 39.6442 2C55.3921 2 68.8812 10.8128 74.5 24.9091C80.1187 10.8128 93.6079 2 109.356 2C119.34 2 128.915 6.073 135.974 13.323C143.034 20.573 147 30.4061 147 40.6591C147 87.9091 74.5 128 74.5 128Z"
+                        fill="white" stroke="#9700C1" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <div class="c-footer__player__content__text">
+                    <h2 class="c-bpm_text c-bpm--low">104</h2>
+                    <p class="c-bpm--low">BPM</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.socket.io/4.7.5/socket.io.min.js"
+        integrity="sha384-2huaZvOR9iDzHqslqwpR87isEmrfxqyWOF7hr7BY6KG0+hVKLoEXMPUJw3ynWuhO"
+        crossorigin="anonymous"></script>
+    <script src="script/appv2.js"></script>
+    <script src="script/datahandler.js"></script>
+</body>
+
+</html>
