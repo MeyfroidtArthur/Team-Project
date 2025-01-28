@@ -794,10 +794,31 @@ input::placeholder {
 .c-orion {
   width: 250px;
   @media (max-height: 1000px) {
-    width: 150px
+    width: 150px;
   }
   @media (max-height: 800px) {
     width: 100px;
+  }
+  &--big {
+    width: 250px;
+    @media (max-height: 750px) {
+      width: 150px;
+    }
+  }
+  &--game2 {
+    @media (max-height: 900px) {
+      width: 100px;
+    }
+  }
+  &--game6 {
+    @media (max-height: 900px) {
+      width: 100px;
+    }
+  }
+  &--game9 {
+    @media (max-height: 900px) {
+      width: 100px;
+    }
   }
 }
 /*
@@ -1905,7 +1926,28 @@ input::placeholder {
     gap: 0.5rem;
   }
   @media (max-height: 800px) {
-    gap: 0;
+    gap: 1.5rem;
+  }
+  &--game2 {
+    gap: 0.5rem;
+  }
+  &--game6 {
+    gap: 0.5rem;
+  }
+  &--game9 {
+    gap: 1.5rem;
+    @media (min-width: 1000px) {
+      gap: 1.5rem !important;
+    }
+    @media (max-height: 950px) {
+      gap: 1rem;
+    }
+    @media (max-height: 850px) {
+      gap: 0.5rem;
+    }
+    @media (max-height: 800px) {
+      gap: 0.5rem;
+    }
   }
   &--settings {
     gap: 3rem;
@@ -2272,6 +2314,27 @@ input::placeholder {
     ---
     The timeline component is used to display a list of timeline items
 */
+
+/*
+    Components: Text
+*/
+.c-text {
+  &--game7 {
+    @media (max-height: 800px) {
+      width: 75%;
+    }
+  }
+  &--game8 {
+    @media (max-height: 800px) {
+      width: 75%;
+    }
+  }
+  &--game9 {
+    @media (max-height: 1100px) {
+      width: 75%;
+    }
+  }
+}
 
 .c-timeline {
   display: flex;
