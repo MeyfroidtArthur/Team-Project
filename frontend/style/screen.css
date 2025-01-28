@@ -651,14 +651,9 @@ input::placeholder {
   Components: orion
 */
 .c-orion {
-  width: 300px;
+  width: 250px;
 }
 @media (max-height: 1000px) {
-  .c-orion {
-    width: 200px;
-  }
-}
-@media (max-height: 900px) {
   .c-orion {
     width: 150px;
   }
@@ -666,6 +661,37 @@ input::placeholder {
 @media (max-height: 800px) {
   .c-orion {
     width: 100px;
+  }
+}
+.c-orion--big {
+  width: 250px;
+}
+@media (max-height: 750px) {
+  .c-orion--big {
+    width: 150px;
+  }
+}
+@media (max-height: 900px) {
+  .c-orion--game2 {
+    width: 100px;
+  }
+}
+@media (max-height: 900px) {
+  .c-orion--game6 {
+    width: 100px;
+  }
+}
+@media (max-height: 900px) {
+  .c-orion--game9 {
+    width: 100px;
+  }
+}
+.c-orion--scorebord {
+  width: 250px;
+}
+@media (max-height: 800px) {
+  .c-orion--scorebord {
+    width: 150px;
   }
 }
 
@@ -847,10 +873,10 @@ input::placeholder {
   flex-direction: column;
   align-items: center;
 }
-.c-heartrate--green {
+.c-heartrate--groen {
   color: #37b24d;
 }
-.c-heartrate--red {
+.c-heartrate--rood {
   color: #f03e3e;
 }
 
@@ -915,7 +941,7 @@ input::placeholder {
 }
 
 .c-bpm--low {
-  color: #e03131 !important;
+  color: #e03131;
 }
 
 /*
@@ -1098,6 +1124,7 @@ input::placeholder {
 .c-form__maze {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 1.5rem;
 }
 
@@ -1230,8 +1257,8 @@ input::placeholder {
   gap: 1.5rem;
 }
 .c-form__player img {
-  width: 130px;
-  height: 130px;
+  width: 120px;
+  height: 120px;
   -o-object-fit: cover;
      object-fit: cover;
   display: block;
@@ -1244,19 +1271,19 @@ input::placeholder {
   width: 65px;
   height: 65px;
 }
-.c-form__player img.c-scientist__red {
+.c-form__player img.c-scientist__rood {
   background-color: #ffd3c2;
 }
-.c-form__player img.c-scientist__green {
+.c-form__player img.c-scientist__groen {
   background-color: #e3ffc2;
 }
-.c-form__player img.c-scientist__blue {
+.c-form__player img.c-scientist__blauw {
   background-color: #c2f7ff;
 }
-.c-form__player img.c-scientist__yellow {
+.c-form__player img.c-scientist__geel {
   background-color: #fffcc2;
 }
-.c-form__player img.c-scientist__purple {
+.c-form__player img.c-scientist__paars {
   background-color: #f2c2ff;
 }
 .c-form__player img:hover {
@@ -1281,9 +1308,6 @@ input::placeholder {
   padding: 0.4285714286rem 0.8571428571rem;
 }
 
-.c-difficulty__option {
-  cursor: pointer;
-}
 .c-difficulty__option:hover {
   fill: #726ceb;
 }
@@ -1482,7 +1506,7 @@ input::placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.2857142857rem 10.2857142857rem;
+  padding: 0.8571428571rem 5.1428571429rem;
   border-radius: 3.4285714286rem;
   color: white;
   background-color: #4f46e5;
@@ -1539,18 +1563,25 @@ input::placeholder {
 .c-loadbar__bar::-webkit-progress-value {
   background-color: #4f46e5;
   border-radius: 8px;
+  -webkit-transition: 1s;
+  transition: 1s;
 }
 
 .c-loadbar__bar::-webkit-progress-bar {
   background-color: #eef2ff;
+  -webkit-transition: 1s;
+  transition: 1s;
 }
 
 .c-loadbar__bar::-moz-progress-bar {
   background-color: #4f46e5;
+  -moz-transition: 1s;
+  transition: 1s;
 }
 
 .c-loadbar__bar::-ms-fill {
   background-color: #4f46e5;
+  transistion: 1s;
 }
 
 /*
@@ -1638,13 +1669,13 @@ input::placeholder {
     height: 10px;
   }
 }
-@media (max-height: 800px) {
+@media (max-height: 900px) {
   #maze div div {
     width: 12px;
     height: 12px;
   }
 }
-@media (max-height: 720px) {
+@media (max-height: 800px) {
   #maze div div {
     width: 10px;
     height: 10px;
@@ -1748,14 +1779,43 @@ input::placeholder {
   gap: 1.5rem;
   animation: fadeInFlex 1s forwards;
 }
-@media (max-height: 900px) {
+@media (max-height: 950px) {
   .c-main {
     gap: 1rem;
   }
 }
-@media (max-height: 900px) {
-  .c-main--scoreboard {
+@media (max-height: 850px) {
+  .c-main {
+    gap: 0.5rem;
+  }
+}
+.c-main--game2 {
+  gap: 0.5rem;
+}
+.c-main--game6 {
+  gap: 0.5rem;
+}
+.c-main--game9 {
+  gap: 1.5rem;
+}
+@media (min-width: 1000px) {
+  .c-main--game9 {
     gap: 1.5rem;
+  }
+}
+@media (max-height: 950px) {
+  .c-main--game9 {
+    gap: 1rem;
+  }
+}
+@media (max-height: 850px) {
+  .c-main--game9 {
+    gap: 0.5rem;
+  }
+}
+@media (max-height: 800px) {
+  .c-main--game9 {
+    gap: 0.5rem;
   }
 }
 .c-main--settings {
@@ -1864,16 +1924,16 @@ input::placeholder {
   color: #aaa;
   font-size: 16px;
 }
-.input-container .input-wrapper.red {
+.input-container .input-wrapper.rood {
   border-color: #f03e3e;
 }
-.input-container .input-wrapper.blue {
+.input-container .input-wrapper.blauw {
   border-color: #1c7ed6;
 }
-.input-container .input-wrapper.green {
+.input-container .input-wrapper.groen {
   border-color: #37b24d;
 }
-.input-container .input-wrapper.yellow {
+.input-container .input-wrapper.geel {
   border-color: #f59f00;
 }
 .input-container .label {
@@ -2117,6 +2177,25 @@ input::placeholder {
     ---
     The timeline component is used to display a list of timeline items
 */
+/*
+    Components: Text
+*/
+@media (max-height: 800px) {
+  .c-text--game7 {
+    width: 75%;
+  }
+}
+@media (max-height: 800px) {
+  .c-text--game8 {
+    width: 75%;
+  }
+}
+@media (max-height: 1100px) {
+  .c-text--game9 {
+    width: 75%;
+  }
+}
+
 .c-timeline {
   display: flex;
   flex-direction: column;
@@ -2726,6 +2805,26 @@ input::placeholder {
     opacity: 0;
   }
 }
+.fadeOutFlex6 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  width: 100%;
+  animation: fadeOutFlex 1s forwards;
+}
+
+.fadeOutFlex2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  width: 100%;
+  animation: fadeOutFlex 1s forwards;
+}
+
 .fadeOutFlex {
   display: flex;
   flex-direction: column;
@@ -2735,9 +2834,19 @@ input::placeholder {
   width: 100%;
   animation: fadeOutFlex 1s forwards;
 }
-@media (max-height: 900px) {
+@media (max-height: 950px) {
   .fadeOutFlex {
     gap: 1rem;
+  }
+}
+@media (max-height: 850px) {
+  .fadeOutFlex {
+    gap: 0.5rem;
+  }
+}
+@media (max-height: 800px) {
+  .fadeOutFlex {
+    gap: 0.5rem;
   }
 }
 
@@ -2762,11 +2871,6 @@ input::placeholder {
   justify-content: center;
   gap: 1.5rem;
   animation: fadeOutFlex 1s forwards;
-}
-@media (max-height: 900px) {
-  .fadeOutFlexButHint {
-    gap: 1rem;
-  }
 }
 
 .fadeOutFlex--overlay--hint {
@@ -2861,38 +2965,64 @@ input::placeholder {
 /* Apply the fill to all previous stars including #star1 when #star2 is checked */
 /* When #star2 is checked, apply a style to itself and previous stars */
 .c-difficulty__container:has(#star1:checked) #star1 ~ .star {
-  fill: #4f46e5;
+  fill: #726ceb;
 }
 
 .c-difficulty__container:has(#star2:checked) #star1 ~ .star {
-  fill: #4f46e5;
+  fill: #726ceb;
 }
 .c-difficulty__container:has(#star2:checked) #star2 ~ .star {
-  fill: #4f46e5;
+  fill: #726ceb;
 }
 
 .c-difficulty__container:has(#star3:checked) #star1 ~ .star {
-  fill: #4f46e5;
+  fill: #726ceb;
 }
 .c-difficulty__container:has(#star3:checked) #star2 ~ .star {
-  fill: #4f46e5;
+  fill: #726ceb;
 }
 .c-difficulty__container:has(#star3:checked) #star3 ~ .star {
-  fill: #4f46e5;
+  fill: #726ceb;
 }
 
-.c-stroke--red {
+/* Vul sterren rood bij hover */
+.c-difficulty__container #star1:hover ~ .star {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-in-out;
+  fill: #726ceb;
+}
+
+.c-difficulty__container #star2:hover ~ .star {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-in-out;
+  fill: #726ceb;
+}
+.c-difficulty__container #star2:hover ~ .star #star1 ~ .star {
+  fill: #726ceb;
+}
+
+.c-difficulty__container #star3:hover ~ .star {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-in-out;
+  fill: #726ceb;
+}
+.c-difficulty__container #star3:hover ~ .star #star1 ~ .star,
+.c-difficulty__container #star3:hover ~ .star #star2 ~ .star {
+  fill: #726ceb;
+}
+
+.c-stroke--rood {
   stroke: #c13700;
 }
-.c-stroke--blue {
+.c-stroke--blauw {
   stroke: #00a9c1;
 }
-.c-stroke--green {
+.c-stroke--groen {
   stroke: #6ac100;
 }
-.c-stroke--yellow {
+.c-stroke--geel {
   stroke: #c1b700;
 }
-.c-stroke--purple {
+.c-stroke--paars {
   stroke: #9700c1;
 }/*# sourceMappingURL=screen.css.map */

@@ -792,15 +792,39 @@ input::placeholder {
   Components: orion
 */
 .c-orion {
-  width: 300px;
+  width: 250px;
   @media (max-height: 1000px) {
-    width: 200px;
-  }
-  @media (max-height: 900px) {
     width: 150px;
   }
   @media (max-height: 800px) {
     width: 100px;
+  }
+  &--big {
+    width: 250px;
+    @media (max-height: 750px) {
+      width: 150px;
+    }
+  }
+  &--game2 {
+    @media (max-height: 900px) {
+      width: 100px;
+    }
+  }
+  &--game6 {
+    @media (max-height: 900px) {
+      width: 100px;
+    }
+  }
+  &--game9 {
+    @media (max-height: 900px) {
+      width: 100px;
+    }
+  }
+  &--scorebord{
+   width: 250px;
+    @media (max-height: 800px) {
+      width: 150px;
+    }
   }
 }
 /*
@@ -984,10 +1008,10 @@ input::placeholder {
   display: flex;
   flex-direction: column;
   align-items: center;
-  &--green {
+  &--groen {
     color: $oc-green-7;
   }
-  &--red {
+  &--rood {
     color: $oc-red-7;
   }
 }
@@ -1052,7 +1076,7 @@ input::placeholder {
   }
 }
 .c-bpm--low {
-  color: $oc-red-8 !important;
+  color: $oc-red-8 ;
 }
 
 /*
@@ -1236,6 +1260,7 @@ input::placeholder {
 .c-form__maze {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 1.5rem;
 }
 
@@ -1370,8 +1395,8 @@ input::placeholder {
   gap: 1.5rem;
 
   img {
-    width: 130px;
-    height: 130px;
+    width: 120px;
+    height: 120px;
     object-fit: cover; // Zorg dat de afbeelding mooi past zonder vervorming
     display: block; // Verwijder mogelijke inline whitespace
     border-radius: 50%;
@@ -1382,19 +1407,19 @@ input::placeholder {
       width: 65px;
       height: 65px;
     }
-    &.c-scientist__red {
+    &.c-scientist__rood {
       background-color: #ffd3c2;
     }
-    &.c-scientist__green {
+    &.c-scientist__groen {
       background-color: #e3ffc2;
     }
-    &.c-scientist__blue {
+    &.c-scientist__blauw {
       background-color: #c2f7ff;
     }
-    &.c-scientist__yellow {
+    &.c-scientist__geel {
       background-color: #fffcc2;
     }
-    &.c-scientist__purple {
+    &.c-scientist__paars {
       background-color: #f2c2ff;
     }
 
@@ -1424,7 +1449,7 @@ input::placeholder {
 }
 
 .c-difficulty__option {
-  cursor: pointer;
+  // cursor: pointer;
   &:hover {
     fill: $color-primary-lightest;
   }
@@ -1636,7 +1661,7 @@ input::placeholder {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: $space-xs $space-xxxl;
+  padding: $space-xxs $space-xl;
   border-radius: $space-l;
   color: white;
   background-color: $color-primary;
@@ -1694,27 +1719,32 @@ input::placeholder {
   border-radius: 8px; /* Optional rounded corners */
   background-color: #ffffff; /* White background */
   overflow: hidden; /* Prevent content overflow */
+
 }
 
 // Style the progress value for WebKit browsers (Chrome, Safari, etc.)
 .c-loadbar__bar::-webkit-progress-value {
   background-color: $color-primary;
   border-radius: 8px;
+  transition: 1s;
 }
 
 // Style the remaining part of the progress bar for WebKit browsers
 .c-loadbar__bar::-webkit-progress-bar {
   background-color: $color-primary-light; // White background
+  transition: 1s;
 }
 
 // Style the progress value for Firefox
 .c-loadbar__bar::-moz-progress-bar {
   background-color: $color-primary; // Set progress color
+  transition: 1s;
 }
 
 // Style for legacy Edge/IE
 .c-loadbar__bar::-ms-fill {
   background-color: $color-primary; // Set progress color
+  transistion: 1s;
 }
 
 /*
@@ -1810,11 +1840,11 @@ input::placeholder {
     width: 10px;
     height: 10px;
   }
-  @media (max-height: 800px) {
+  @media (max-height: 900px) {
     width: 12px;
     height: 12px;
   }
-  @media (max-height: 720px) {
+  @media (max-height: 800px) {
     width: 10px;
     height: 10px;
   }
@@ -1900,13 +1930,32 @@ input::placeholder {
   width: 100%;
   gap: 1.5rem;
   animation: fadeInFlex 1s forwards;
-  @media (max-height: 900px) {
+  @media (max-height: 950px) {
     gap: 1rem;
   }
-  &--scoreboard{
-  @media (max-height: 900px) {
-    gap: 1.5rem;
+  @media (max-height: 850px) {
+    gap: 0.5rem;
   }
+  &--game2 {
+    gap: 0.5rem;
+  }
+  &--game6 {
+    gap: 0.5rem;
+  }
+  &--game9 {
+    gap: 1.5rem;
+    @media (min-width: 1000px) {
+      gap: 1.5rem;
+    }
+    @media (max-height: 950px) {
+      gap: 1rem;
+    }
+    @media (max-height: 850px) {
+      gap: 0.5rem;
+    }
+    @media (max-height: 800px) {
+      gap: 0.5rem;
+    }
   }
   &--settings {
     gap: 3rem;
@@ -2033,19 +2082,19 @@ input::placeholder {
       }
     }
 
-    &.red {
+    &.rood {
       border-color: $oc-red-7;
     }
 
-    &.blue {
+    &.blauw {
       border-color: $oc-blue-7;
     }
 
-    &.green {
+    &.groen {
       border-color: $oc-green-7;
     }
 
-    &.yellow {
+    &.geel {
       border-color: $oc-yellow-7;
     }
   }
@@ -2273,6 +2322,27 @@ input::placeholder {
     ---
     The timeline component is used to display a list of timeline items
 */
+
+/*
+    Components: Text
+*/
+.c-text {
+  &--game7 {
+    @media (max-height: 800px) {
+      width: 75%;
+    }
+  }
+  &--game8 {
+    @media (max-height: 800px) {
+      width: 75%;
+    }
+  }
+  &--game9 {
+    @media (max-height: 1100px) {
+      width: 75%;
+    }
+  }
+}
 
 .c-timeline {
   display: flex;
@@ -2546,6 +2616,26 @@ input::placeholder {
     opacity: 0;
   }
 }
+.fadeOutFlex6{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  width: 100%;
+  animation: fadeOutFlex 1s forwards;
+}
+
+.fadeOutFlex2{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.5rem;
+  width: 100%;
+  animation: fadeOutFlex 1s forwards;
+}
+
 .fadeOutFlex {
   display: flex;
   flex-direction: column;
@@ -2554,8 +2644,14 @@ input::placeholder {
   gap: 1.5rem;
   width: 100%;
   animation: fadeOutFlex 1s forwards;
-  @media (max-height: 900px) {
+  @media (max-height: 950px) {
     gap: 1rem;
+  }
+  @media (max-height: 850px) {
+    gap: 0.5rem;
+  }
+  @media (max-height: 800px) {
+    gap: 0.5rem;
   }
 }
 
@@ -2580,9 +2676,6 @@ input::placeholder {
   justify-content: center;
   gap: 1.5rem;
   animation: fadeOutFlex 1s forwards;
-  @media (max-height: 900px) {
-    gap: 1rem;
-  }
 }
 
 .fadeOutFlex--overlay--hint {
@@ -2687,42 +2780,66 @@ input::placeholder {
 /* When #star2 is checked, apply a style to itself and previous stars */
 .c-difficulty__container:has(#star1:checked) {
   #star1 ~ .star {
-    fill: $color-primary;
+    fill: $color-primary-lightest;
   }
 }
 .c-difficulty__container:has(#star2:checked) {
   #star1 ~ .star {
-    fill: $color-primary;
+    fill: $color-primary-lightest;
   }
   #star2 ~ .star {
-    fill: $color-primary;
+    fill: $color-primary-lightest;
   }
 }
 .c-difficulty__container:has(#star3:checked) {
   #star1 ~ .star {
-    fill: $color-primary;
+    fill: $color-primary-lightest;
   }
   #star2 ~ .star {
-    fill: $color-primary;
+    fill: $color-primary-lightest;
   }
   #star3 ~ .star {
-    fill: $color-primary;
+    fill: $color-primary-lightest;
   }
 }
+/* Vul sterren rood bij hover */
+.c-difficulty__container #star1:hover ~ .star {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-in-out;
+  fill: $color-primary-lightest;
+}
+.c-difficulty__container #star2:hover ~ .star {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-in-out;
+  fill: $color-primary-lightest;
+  #star1 ~ .star {
+    fill: $color-primary-lightest;
+  }
+}
+.c-difficulty__container #star3:hover ~ .star {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-in-out;
+  fill: $color-primary-lightest;
+  #star1 ~ .star,
+  #star2 ~ .star {
+    fill: $color-primary-lightest;
+  }
+}
+
 .c-stroke-- {
-  &red {
+  &rood {
     stroke: #c13700;
   }
-  &blue {
+  &blauw {
     stroke: #00a9c1;
   }
-  &green {
+  &groen {
     stroke: #6ac100;
   }
-  &yellow {
+  &geel {
     stroke: #c1b700;
   }
-  &purple {
+  &paars {
     stroke: #9700c1;
   }
 }

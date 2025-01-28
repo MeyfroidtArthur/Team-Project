@@ -162,8 +162,8 @@ def get_number(level):
     return jsonify({
         'number': numbers
     })
-@app.route(f"{endpoint}/calculate_score", methods=["POST","PUT"])
-def calculate_score():
+@app.route(f"{endpoint}/calculate_score_send", methods=["POST"])
+def calculate_score_send():
     try:
         # Parse de JSON-payload van de request
         data = request.get_json()
@@ -183,12 +183,43 @@ def calculate_score():
         
         if request.method == "POST":
             id = DataRepository.insert_scores(sessionID, gameID, score)
-        if request.method == "PUT":
-            id = DataRepository.update_scores(sessionID, gameID, score)
+            return jsonify({
+                "gamePerSessionID": id,
+                "score": score
+            }), 200
+    except Exception as ex:
+        print(f"Fout bij het verwerken van het verzoek: {ex}")
         return jsonify({
-            "gamePerSessionID": id,
-            "score": score
-        }), 200
+            "status": "error",
+            "message": "Er is een interne fout opgetreden."
+        }), 500
+
+
+@app.route(f"{endpoint}/calculate_score", methods=["POST"])
+def calculate_score():
+    try:
+        # Parse de JSON-payload van de request
+        data = request.get_json()
+        starttijd = data.get("starttijd")
+        eindtijd = data.get("eindtijd")
+        maxpunten = data.get("maxpunten")
+        starttijd_dt = datetime.fromisoformat(starttijd.replace('Z', '+00:00'))
+        eindtijd_dt = datetime.fromisoformat(eindtijd.replace('Z', '+00:00'))
+
+        starttijd_python = starttijd_dt.strftime('%Y-%m-%d %H:%M:%S')
+        eindtijd_python = eindtijd_dt.strftime('%Y-%m-%d %H:%M:%S')
+
+        score = ScoreCalculation.calculateScoreHeartrate(starttijd_python, eindtijd_python, maxpunten)
+        # Bereken de score en voer deze in de database in
+        
+        if request.method == "POST":
+            return jsonify({
+                "score": score
+            }), 200
+        if request.method == "GET":
+            return jsonify({
+                "score": score
+            }), 200
 
     except Exception as ex:
         print(f"Fout bij het verwerken van het verzoek: {ex}")
@@ -265,8 +296,24 @@ def old_tips_Delete(id,amount):
             return jsonify({'success': True}), 200
         except Exception as e:
             return jsonify({'success': False, 'message': str(e)}), 500
-        
 
+@app.route(f"{endpoint}/replay/<id>", methods=["PUT"])      
+def replay(id):  
+    if request.method == 'PUT':
+        try:
+            data = request.get_json()
+            score = data.get('score')
+            tips = data.get('tips')
+
+            for key, value in score.items():
+                DataRepository.update_scores(id, key, value)
+
+            for tip in range(tips):
+                DataRepository.update_scores(id,11,-100)
+            
+            return jsonify({'success': True}), 200
+        except Exception as e:
+            return jsonify({'success': False, 'message': str(e)}), 500
 @socketio.on('B2F_Scanning_start')
 def start_scanning_event():
     print("Start scanning via SocketIO")

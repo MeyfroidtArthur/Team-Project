@@ -90,7 +90,16 @@ class ConnectBluetooth:
 
         self.active = True
         for device_id, (mac_address, _) in devices_to_connect.items():
-            await self.connect_device(device_id, mac_address)
+            for attempt in range(3):  # Retry up to 3 times
+                try:
+                    async with asyncio.timeout(30):  # Increase timeout to 30 seconds
+                        await self.connect_device(device_id, mac_address)
+                        break  # Exit retry loop if successful
+                except asyncio.TimeoutError:
+                    print(f"Timeout while connecting to {mac_address}, retrying ({attempt + 1}/3)...")
+                except Exception as e:
+                    print(f"Failed to connect to {mac_address}: {e}")
+                    break  # Exit retry loop on other exceptions
 
         self.socketio.emit('BF2_Devices_Connected')
 
