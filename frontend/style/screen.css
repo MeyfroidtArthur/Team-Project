@@ -1257,8 +1257,8 @@ input::placeholder {
   gap: 1.5rem;
 }
 .c-form__player img {
-  width: 130px;
-  height: 130px;
+  width: 120px;
+  height: 120px;
   -o-object-fit: cover;
      object-fit: cover;
   display: block;
