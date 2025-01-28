@@ -69,7 +69,6 @@ const ShowSession = (data) => {
   const Groepsnaam = data.groepName;
   difficulty = data.moeilijkheid;
   if (document.querySelector('.js-scorebord')) {
-    console.log("Scoreboard");
     const url = `http://${lanIP}/api/v1/scoreboard/${difficulty}/${SessionId}`;
     handleData(url, ShowScores, (error) => {
       const scoreboard = document.querySelector(".js-scoreboard");
@@ -146,7 +145,6 @@ const CreateUser = (data, sessiondata) => {
     }
   }
   if (created == false) {
-    console.log(sessiondata);
     const creategame = JSON.stringify({
       groepsnaam: sessiondata.groepsnaam,
       moeilijkheidsgraad: sessiondata.moeilijkheidsgraad
@@ -166,7 +164,6 @@ const CreateUserDevices = (session, devices) => {
       deviceID: device.id
     });
     const devicesession = `http://${lanIP}/api/v1/devices`;
-    console.log(creategamedevice);
     handleData(devicesession, null, (error) => { console.error("Something went wrong", error); }, "POST", creategamedevice);
     ConnectDevices.push(parseInt(device.id));
   }
@@ -279,10 +276,8 @@ const StartTimer = () => {
 
 const MorseCode = (data) => {
   antwoord = data.antwoord.toLowerCase();
-  console.log(antwoord);
   const morse = document.querySelector(".js-morscode");
   morse.innerHTML = data.morse;
-  console.log("Morse code is fetched");
   dataget = true;
 }
 
@@ -334,7 +329,6 @@ const SelectGame = () => {
         }
         gameprogress += 1;
         if (game in gameHints) {
-          console.log("Show hint");
           showHint.classList.remove("u-game__hidden");
         }
         else {
@@ -399,7 +393,6 @@ const SelectGame = () => {
         roundpoints = 0;
       } else {
         if (show == true) {
-          console.log("show number");
           checkHartslag(game5moeilijkheid[difficulty - 1], game5moeilijkheid[difficulty - 1] + 10);
           showNumber();
         } else {
@@ -424,7 +417,6 @@ const SelectGame = () => {
         antwoordSpeler = "";
         dataget = true;
       } else {
-        console.log(antwoord)
         Game6();
       }
       break;
@@ -458,7 +450,6 @@ const SelectGame = () => {
 
 const Game0 = () => {
   const outOfRange = [];
-  console.log(hartslag);
   for (const [id, value] of Object.entries(hartslag)) {
     const elements = document.querySelectorAll(`[data-hartslagid="${id}"]`);
     if (value < game1moeilijkheid[difficulty - 1]) {
@@ -491,7 +482,6 @@ const Game0 = () => {
 const Game1 = () => {
   checkHartslag(game2moeilijkheid[difficulty - 1], game2moeilijkheid[difficulty - 1] + 10);
   if (antwoordSpeler == antwoord) {
-    console.log("Game 2 done");
     dataget = false;
     antwoordSpeler = "";
     CreatePoints(2, 250, new Date().toISOString());
@@ -532,7 +522,6 @@ const Game2 = () => {
         }
       });
     }
-    console.log("Game 3 done");
     CreatePoints(3, 100, new Date().toISOString());
     gamedone = true;
     dataget = false;
@@ -544,11 +533,9 @@ async function fetchMaze() {
   try {
     const url = `http://${lanIP}/api/v1/maze`;
     const response = await fetch(url);
-    console.log(response);
     const data = await response.json();
     mazeData = data.maze;
     antwoord = data.correct_path_code.join('');
-    console.log(antwoord);
     currentSeed = data.seed; // Save the seed for later validation
     renderMaze(mazeData);
   } catch (error) {
@@ -666,7 +653,6 @@ async function MemoryGame() {
   const response = await fetch(url);
   const data = await response.json();
   fases = data.number;
-  console.log(fases);
   dataget = true;
   setTimeout(() => {
     show = true;
@@ -705,7 +691,6 @@ const Game4 = () => {
     failmemory.classList.add("fadeInFlex");
     for (let i = 0; i < 6; i++) {
       let time = 5 - i;
-      console.log(time);
       setTimeout(() => {
         errortime.innerHTML = time;
       }, i * 1000);
@@ -738,24 +723,20 @@ const Game4 = () => {
 }
 
 const Game5 = () => {
-  console.log("Game 6");
   const currentPlayer = document.querySelector('input[name="scientist"]:checked');
   const timerbpm = document.querySelector(".js-timer__bpm");
   if (currentPlayer) {
-    console.log(currentPlayer.value);
     const currentPlayerID = parseInt(currentPlayer.value, 10);
     if (hartslag[currentPlayerID] < game6moeilijkheid[difficulty - 1]) {
       timeleft = null;
       timerbpm.innerHTML = `00:30`;
     }
     else if (currentPlayerID !== currentPlayertime) {
-      console.log("Start timer");
       timeleft = null;
       timerbpm.innerHTML = `00:30`;
       currentPlayertime = currentPlayerID;
     }
     else {
-      console.log(hartslag[currentPlayerID]);
       if (timeleft === null) {
         currentPlayertime = currentPlayerID;
         timeleft = 31;
@@ -768,7 +749,6 @@ const Game5 = () => {
             else {
               timerbpm.innerHTML = `00:${timeleft}`;
             }
-            console.log(timeleft);
           } else {
             clearInterval(countdown);
             gamedone = true;
@@ -786,13 +766,11 @@ const Game5 = () => {
 const Game6 = () => {
   const inputFields = document.querySelectorAll('.js-antwoord__lock');
   if (antwoordSpeler != "") {
-    console.log(antwoordSpeler);
     const dict = {};
     antwoordSpeler.split(", ").forEach(item => {
       const [key, value] = item.split(":");
       dict[key] = parseInt(value, 10);
     });
-    console.log(dict);
     const differences = {};
 
     // Check for keys in `antwoord` that are not in `dict` or have different values
@@ -812,7 +790,6 @@ const Game6 = () => {
     }
 
     if (Object.keys(differences).length > 0) {
-      console.log("Differences found:");
       for (const key in differences) {
         const value = document.querySelector(`[data-color="${key}"]`);
         if (value) {
@@ -840,7 +817,6 @@ const Game6 = () => {
         notGoodbpms.push(hartslag[key]);
       }
     });
-    console.log(notGoodbpms);
     if (notGoodbpms.length > 0) {
       inputFields.forEach(function (inputField) {
         inputField.setAttribute('readonly', true);
@@ -900,11 +876,9 @@ const Game8 = () => {
   const average = Math.round(sum / values.length);
   gem.innerHTML = average;
   if (average >= game9moeilijkheid[difficulty - 1] && !countdownActive) {
-    console.log("Start countdown 5 seconds");
     startCountdown(5);
   }
   else if (average < game9moeilijkheid[difficulty - 1] && countdownActive) {
-    console.log("Stop countdown");
     countdownActive = false;
     document.querySelector(".js-loadbar").value = 0;
     document.querySelector(".js-loadbar").innerHTML = 0;
@@ -939,7 +913,6 @@ const startCountdown = (seconds) => {
         if (counter < 0) {
           ShowPoints(-10)
           roundpoints -= 10;
-          console.log(roundpoints);
           clearInterval(interval);
           countdownActive = false;
         }
@@ -992,7 +965,6 @@ const GameEnd = () => {
 }
 
 const ShowPoints = (data) => {
-  console.log(data);
   if(replay == true){
     replaysave[game] = data.score;
   }
@@ -1099,14 +1071,11 @@ const ListenToButton = () => {
   const antwoordButton = document.querySelectorAll(".js-antwoord__button");
   for (const button of antwoordButton) {
     button.addEventListener("click", function () {
-      console.log("clicked");
       const allElements = document.querySelectorAll('.js-antwoord');
       const visibleElements = Array.from(allElements).filter(el => el.offsetParent !== null);
-      console.log(visibleElements.length);
       antwoordSpeler = "";
       for (const element of visibleElements) {
         if (visibleElements.length > 1) {
-          console.log(element.dataset.color);
           antwoordSpeler += `${element.dataset.color}:${element.value}`;
           if (element !== visibleElements[visibleElements.length - 1]) {
             antwoordSpeler += ", ";
@@ -1116,7 +1085,6 @@ const ListenToButton = () => {
           antwoordSpeler = element.value;
         }
       }
-      console.log(antwoordSpeler);
       SelectGame();
     });
   }
@@ -1172,7 +1140,6 @@ const ListenToButton = () => {
 }
 
 const ShowScores = (data) => {
-  console.log(data);
   const scoreboard = document.querySelector(".js-scoreboard");
   let scoreresults = "";
   for (const score of data) {
@@ -1180,12 +1147,10 @@ const ShowScores = (data) => {
   }
   scoreboard.innerHTML = scoreresults;
   const currentGame = document.querySelector(`[data-score="${SessionId}"]`);
-  console.log(currentGame);
   currentGame.classList.add('table__row--checked');
 }
 
 const ShowDisconnect = (data) => {
-  console.log("Device disconnected");
   const reconenctoverlay = document.querySelector(".js-reconnect");
   const reconenctoverlaytext = document.querySelector(".js-reconnect__text");
   reconenctoverlaytext.innerHTML = data;
@@ -1218,8 +1183,6 @@ const SetDifficulty = () => {
   ];
 
   for (let i = 1; i <= 10; i++) {
-    console.log(difficulties[i - 1][difficulty - 1]);
-    console.log(difficulties[i - 1][difficulty - 1]);
     const difficultyElement = document.querySelector(`.js-game__difficulty--${i}`);
     difficultyElement.innerHTML = difficulties[i - 1][difficulty - 1];
   }
@@ -1243,7 +1206,6 @@ function updateTimer() {
 
     // Als de tijd om is, reset de timer
     if (remainingTime <= 0) {
-      console.log("Resetting scoreboard");
       handleData(`http://${lanIP}/api/v1/reset_scoreboard`, null, (error) => {
         console.error("Error resetting scoreboard:", error);
       }, "DELETE");
@@ -1266,28 +1228,22 @@ const ListenToScoreButtons = () => {
     socketio.emit("BF2_Connect_Stop");
   });
   document.querySelector(".js-replay").addEventListener("click", () => {
-    console.log("Replay");
     window.location.href = `game.html?SessionId=${SessionId}&Restart=True`;
 });
 }
 
 const init = () => {
-  console.log("JavaScript loaded");
   if (document.querySelector(".js-instellingen")) {
+    socketio.emit("BF2_Connect_Stop");
     socketio.emit("B2F_Scanning_start");
     BluetoothDevices();
     ListenToStart();
   }
   if (document.querySelector(".js-games")) {
     GetSession();
-    document.querySelector('.js-nextgame').addEventListener('click', () => {
-      gamedone = true;
-      SelectGame();
-    });
     ListenToButton();
     socketio.on("B2F_device_disconnected", ShowDisconnect);
     socketio.on("B2F_device_reconnected", ShowReconnect);
-    console.log(replay);
     if(replay == true){
       const url = `http://${lanIP}/api/v1/old_tips/${SessionId}`;
       handleData(url, AmountOldTipsLook, (error) => {

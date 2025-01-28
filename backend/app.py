@@ -85,7 +85,6 @@ def get_device_session(id):
 def createsession():
     if request.method == "POST":
         payload = DataRepository.json_or_formdata(request)
-        print(payload)
         groepsnaam = payload.get('groepsnaam')
         moeilijkheidsgraad = payload.get('moeilijkheidsgraad')
         try:
@@ -146,7 +145,6 @@ def validate_code():
 
     submitted_code = ''.join(str(c) for c in code if str(c).isdigit())
     correct_code = ''.join(str(n) for n in maze_obj.correct_path_code)
-    print(correct_code)
 
     is_valid = submitted_code == correct_code
 
@@ -291,7 +289,6 @@ def old_tips(id):
 def old_tips_Delete(id,amount):
     if request.method == 'DELETE':
         try:
-            print(amount)
             DataRepository.delete_old_tips(id, 11,amount)
             return jsonify({'success': True}), 200
         except Exception as e:
@@ -316,8 +313,6 @@ def replay(id):
             return jsonify({'success': False, 'message': str(e)}), 500
 @socketio.on('B2F_Scanning_start')
 def start_scanning_event():
-    print("Start scanning via SocketIO")
-    
     # Create a new event loop for the thread if necessary
     loop = asyncio.new_event_loop()
     asyncio.set_event_loop(loop)  # Set it as the current event loop
@@ -326,7 +321,6 @@ def start_scanning_event():
     loop.run_until_complete(scanner.start_scanning())  # Ensure it runs and awaits properly
 
 async def bluetooth_task():
-    print("Bluetooth task started.")
     scanner.setup_socketio_handlers()
 
 def connect_task():
