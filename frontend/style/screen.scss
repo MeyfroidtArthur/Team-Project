@@ -2765,6 +2765,29 @@ input::placeholder {
     fill: $color-primary-lightest;
   }
 }
+/* Vul sterren rood bij hover */
+.c-difficulty__container #star1:hover ~ .star {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-in-out;
+  fill: $color-primary-lightest;
+}
+.c-difficulty__container #star2:hover ~ .star {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-in-out;
+  fill: $color-primary-lightest;
+  #star1 ~ .star {
+    fill: $color-primary-lightest;
+  }
+}
+.c-difficulty__container #star3:hover ~ .star {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-in-out;
+  fill: $color-primary-lightest;
+  #star1 ~ .star,
+  #star2 ~ .star {
+    fill: $color-primary-lightest;
+  }
+}
 .c-stroke-- {
   &red {
     stroke: #c13700;

@@ -2940,6 +2940,32 @@ input::placeholder {
   fill: #726ceb;
 }
 
+/* Vul sterren rood bij hover */
+.c-difficulty__container #star1:hover ~ .star {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-in-out;
+  fill: #726ceb;
+}
+
+.c-difficulty__container #star2:hover ~ .star {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-in-out;
+  fill: #726ceb;
+}
+.c-difficulty__container #star2:hover ~ .star #star1 ~ .star {
+  fill: #726ceb;
+}
+
+.c-difficulty__container #star3:hover ~ .star {
+  transform: scale(1.1);
+  transition: transform 0.2s ease-in-out;
+  fill: #726ceb;
+}
+.c-difficulty__container #star3:hover ~ .star #star1 ~ .star,
+.c-difficulty__container #star3:hover ~ .star #star2 ~ .star {
+  fill: #726ceb;
+}
+
 .c-stroke--red {
   stroke: #c13700;
 }
