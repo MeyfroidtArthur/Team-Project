@@ -1401,19 +1401,19 @@ input::placeholder {
       width: 65px;
       height: 65px;
     }
-    &.c-scientist__red {
+    &.c-scientist__rood {
       background-color: #ffd3c2;
     }
-    &.c-scientist__green {
+    &.c-scientist__groen {
       background-color: #e3ffc2;
     }
-    &.c-scientist__blue {
+    &.c-scientist__blauw {
       background-color: #c2f7ff;
     }
-    &.c-scientist__yellow {
+    &.c-scientist__geel {
       background-color: #fffcc2;
     }
-    &.c-scientist__purple {
+    &.c-scientist__paars {
       background-color: #f2c2ff;
     }
 
@@ -1443,7 +1443,7 @@ input::placeholder {
 }
 
 .c-difficulty__option {
-  cursor: pointer;
+  // cursor: pointer;
   &:hover {
     fill: $color-primary-lightest;
   }
@@ -2743,26 +2743,26 @@ input::placeholder {
 /* When #star2 is checked, apply a style to itself and previous stars */
 .c-difficulty__container:has(#star1:checked) {
   #star1 ~ .star {
-    fill: $color-primary;
+    fill: $color-primary-lightest;
   }
 }
 .c-difficulty__container:has(#star2:checked) {
   #star1 ~ .star {
-    fill: $color-primary;
+    fill: $color-primary-lightest;
   }
   #star2 ~ .star {
-    fill: $color-primary;
+    fill: $color-primary-lightest;
   }
 }
 .c-difficulty__container:has(#star3:checked) {
   #star1 ~ .star {
-    fill: $color-primary;
+    fill: $color-primary-lightest;
   }
   #star2 ~ .star {
-    fill: $color-primary;
+    fill: $color-primary-lightest;
   }
   #star3 ~ .star {
-    fill: $color-primary;
+    fill: $color-primary-lightest;
   }
 }
 .c-stroke-- {

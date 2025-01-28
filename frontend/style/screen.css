@@ -1263,19 +1263,19 @@ input::placeholder {
   width: 65px;
   height: 65px;
 }
-.c-form__player img.c-scientist__red {
+.c-form__player img.c-scientist__rood {
   background-color: #ffd3c2;
 }
-.c-form__player img.c-scientist__green {
+.c-form__player img.c-scientist__groen {
   background-color: #e3ffc2;
 }
-.c-form__player img.c-scientist__blue {
+.c-form__player img.c-scientist__blauw {
   background-color: #c2f7ff;
 }
-.c-form__player img.c-scientist__yellow {
+.c-form__player img.c-scientist__geel {
   background-color: #fffcc2;
 }
-.c-form__player img.c-scientist__purple {
+.c-form__player img.c-scientist__paars {
   background-color: #f2c2ff;
 }
 .c-form__player img:hover {
@@ -1300,9 +1300,6 @@ input::placeholder {
   padding: 0.4285714286rem 0.8571428571rem;
 }
 
-.c-difficulty__option {
-  cursor: pointer;
-}
 .c-difficulty__option:hover {
   fill: #726ceb;
 }
@@ -2923,24 +2920,24 @@ input::placeholder {
 /* Apply the fill to all previous stars including #star1 when #star2 is checked */
 /* When #star2 is checked, apply a style to itself and previous stars */
 .c-difficulty__container:has(#star1:checked) #star1 ~ .star {
-  fill: #4f46e5;
+  fill: #726ceb;
 }
 
 .c-difficulty__container:has(#star2:checked) #star1 ~ .star {
-  fill: #4f46e5;
+  fill: #726ceb;
 }
 .c-difficulty__container:has(#star2:checked) #star2 ~ .star {
-  fill: #4f46e5;
+  fill: #726ceb;
 }
 
 .c-difficulty__container:has(#star3:checked) #star1 ~ .star {
-  fill: #4f46e5;
+  fill: #726ceb;
 }
 .c-difficulty__container:has(#star3:checked) #star2 ~ .star {
-  fill: #4f46e5;
+  fill: #726ceb;
 }
 .c-difficulty__container:has(#star3:checked) #star3 ~ .star {
-  fill: #4f46e5;
+  fill: #726ceb;
 }
 
 .c-stroke--red {
