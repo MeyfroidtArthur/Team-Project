@@ -162,8 +162,7 @@ def get_number(level):
     return jsonify({
         'number': numbers
     })
-
-@app.route(f"{endpoint}/calculate_score", methods=["POST"])
+@app.route(f"{endpoint}/calculate_score", methods=["POST","PUT"])
 def calculate_score():
     try:
         # Parse de JSON-payload van de request
@@ -173,7 +172,6 @@ def calculate_score():
         sessionID = data.get("sessionID")
         gameID = data.get("gameID")
         maxpunten = data.get("maxpunten")
-        replay = data.get("replay")
         starttijd_dt = datetime.fromisoformat(starttijd.replace('Z', '+00:00'))
         eindtijd_dt = datetime.fromisoformat(eindtijd.replace('Z', '+00:00'))
 
@@ -182,9 +180,10 @@ def calculate_score():
 
         score = ScoreCalculation.calculateScoreHeartrate(starttijd_python, eindtijd_python, maxpunten)
         # Bereken de score en voer deze in de database in
-        if(replay == False):
+        
+        if request.method == "POST":
             id = DataRepository.insert_scores(sessionID, gameID, score)
-        else:
+        if request.method == "PUT":
             id = DataRepository.update_scores(sessionID, gameID, score)
         return jsonify({
             "gamePerSessionID": id,
@@ -198,14 +197,17 @@ def calculate_score():
             "message": "Er is een interne fout opgetreden."
         }), 500
 
-@app.route(f"{endpoint}/gamescore", methods=["POST"])
+@app.route(f"{endpoint}/gamescore", methods=["POST", "PUT"])
 def post_score():
     data = request.get_json()
     sessionID = data.get("sessionID")
     gameID = data.get("gameID")
     score = data.get("score")
     try:
-        id = DataRepository.insert_scores(sessionID, gameID, score)
+        if request.method == "POST":
+            id = DataRepository.insert_scores(sessionID, gameID, score)
+        if request.method == "PUT":
+            id = DataRepository.update_scores(sessionID, gameID, score)
         return jsonify({
             "gamePerSessionID": id
         }), 200
@@ -244,6 +246,26 @@ def delete_scoreboard():
                 return jsonify({'success': True}), 200
             except Exception as e:
                 return jsonify({'success': False, 'message': str(e)}), 500
+
+@app.route(f"{endpoint}/old_tips/<id>", methods=["GET"])
+def old_tips(id):
+    if request.method == 'GET':
+        data = DataRepository.get_old_tips(id, 11)
+        if data is not None:
+            return jsonify(data), 200
+        else:
+            return jsonify({'Tips': False}), 404
+        
+@app.route(f"{endpoint}/old_tips/<id>/<amount>", methods=["DELETE"])
+def old_tips_Delete(id,amount):
+    if request.method == 'DELETE':
+        try:
+            print(amount)
+            DataRepository.delete_old_tips(id, 11,amount)
+            return jsonify({'success': True}), 200
+        except Exception as e:
+            return jsonify({'success': False, 'message': str(e)}), 500
+        
 
 @socketio.on('B2F_Scanning_start')
 def start_scanning_event():

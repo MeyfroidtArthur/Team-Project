@@ -101,11 +101,32 @@ class DataRepository:
     def turn_on_Save_mode():
         sql = "SET SQL_SAFE_UPDATES = 1"
         return Database.execute_sql(sql)
-
+    
+    @staticmethod
     def update_scores(sessionID, gameID, score):
-        sql = "UPDATE gamespersession SET score = %s WHERE sessionID = %s and gameID = %S"
+        sql = "UPDATE gamespersession SET score = %s WHERE sessionID = %s and gameID = %s"
         params = [score, sessionID, gameID]
         return Database.execute_sql(sql, params)
+
+    @staticmethod
+    def delete_old_tips(sessionID, gameID, amount):
+        print(amount)
+        try:
+            amount = int(amount)
+            if amount < 0:
+                raise ValueError("Amount must be a non-negative integer")
+        except ValueError:
+            raise ValueError("Amount must be a non-negative integer")
+        
+        sql = "DELETE FROM gamespersession WHERE sessionID = %s and gameID = %s LIMIT %s"
+        params = [sessionID, gameID, amount]
+        return Database.execute_sql(sql, params)
+
+    @staticmethod
+    def get_old_tips(sessionID, gameID):
+        sql = "SELECT count(gamePerSessionID) as amount FROM gamespersession WHERE sessionID = %s and gameID = %s"
+        params = [sessionID, gameID]
+        return Database.get_one_row(sql, params)
 
     @staticmethod
     def get_devices():

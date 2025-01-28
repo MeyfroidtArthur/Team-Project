@@ -35,7 +35,11 @@ let fases = [];
 let fase = 0;
 let isSelectingGame = false;
 let currentPlayertime;
-const replay = urlParams.has("replay") ? urlParams.get("replay") === 'true' : false;
+let AmountOldTips = 0;
+const replay = urlParams.has("replay") ? urlParams.get("replay") === "POST" : "PUT";
+const AmountOldTipsLook = (data) => {
+  AmountOldTips = data.amount
+};
 const game1moeilijkheid = [100, 110, 120]
 const game2moeilijkheid = [110, 120, 130]
 const game3moeilijkheid = [95, 105, 115]
@@ -483,7 +487,7 @@ const Game2 = () => {
   const outOfRange = [];
   for (const [id, value] of Object.entries(hartslag)) {
     const elements = document.querySelectorAll(`[data-hartslagID="${id}"]`);
-    if (value < game3moeilijkheid[difficulty - 1] - 10 || value > game3moeilijkheid[difficulty - 1]) {
+    if (value < game3moeilijkheid[difficulty - 1] - 10 || value > game3moeilijkheid[difficulty - 1]+10) {
       outOfRange.push({ id, value });
       elements.forEach(element => {
         if (element) {
@@ -664,8 +668,8 @@ const Game4 = () => {
     }
     else {
       dataget = false;
-      const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 5, score: roundpoints });
-      handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, "POST", jsondata);
+      const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 5, score: roundpoints});
+      handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, replay, jsondata);
       gamedone = true;
       SelectGame();
     }
@@ -696,8 +700,8 @@ const Game4 = () => {
       else {
         wrong = false;
         dataget = false;
-        const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 5, score: roundpoints });
-        handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, "POST", jsondata);
+        const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 5, score: roundpoints});
+        handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, replay, jsondata);
         gamedone = true;
         SelectGame();
       }
@@ -829,8 +833,8 @@ const Game7 = () => {
     antwoordSpeler = "";
     dataget = false;
     countdownActive = false;
-    const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 8, score: roundpoints });
-    handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, "POST", jsondata);
+    const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 8, score: roundpoints});
+    handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, replay, jsondata);
     SelectGame();
   }
   else if (antwoordSpeler !== "" && antwoordSpeler !== antwoord) {
@@ -948,6 +952,7 @@ const Game9 = () => {
 }
 
 const GameEnd = () => {
+  handleData(`http://${lanIP}/api/v1/old_tips/${parseInt(SessionId, 10)}/${parseInt(AmountOldTips, 10)}`, HandleDataPlace, (error) => { }, "DELETE");
   handleData(`http://${lanIP}/api/v1/session/${SessionId}`, HandleDataPlace, (error) => { }, "PUT", JSON.stringify({ fase: "einde" }));
   window.location.href = `scorebord.html?SessionId=${SessionId}`;
 }
@@ -963,10 +968,10 @@ const ShowPoints = (data) => {
 }
 const CreatePoints = (GameID, Maxpunten, Endgametime) => {
   const url = `http://${lanIP}/api/v1/calculate_score`;
-  const points = JSON.stringify({ starttijd: Startgametime, eindtijd: Endgametime, sessionID: SessionId, gameID: GameID, maxpunten: Maxpunten, replay:replay });
+  const points = JSON.stringify({ starttijd: Startgametime, eindtijd: Endgametime, sessionID: SessionId, gameID: GameID, maxpunten: Maxpunten });
   handleData(url, ShowPoints, (error) => {
     console.error("Error making points:", error)
-  }, "POST", points);
+  }, replay, points);
 }
 
 function checkHartslag(min, max) {
@@ -1095,8 +1100,8 @@ const ListenToButton = () => {
       hint.classList.add('c-popup__items');
     }, 1000);
     ShowPoints(-100);
-    const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 11, score: -100 });
-    handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, "POST", jsondata);
+    const jsondata = JSON.stringify({ sessionID: SessionId, gameID: 11, score: -100});
+    handleData(`http://${lanIP}/api/v1/gamescore`, HandleDataPlace, (error) => { }, replay, jsondata);
   });
 
   hintCloseButton.addEventListener("click", () => {
@@ -1208,8 +1213,9 @@ const ListenToScoreButtons = () => {
   document.querySelector(".js-stop__connection").addEventListener("click", () => {
     socketio.emit("BF2_Connect_Stop");
   });
-  document.querySelector(".js-restart").addEventListener("click", () => {
-    window.location.href = `game.html?SessionId=${data.SessionId}&Restart=true`;
+  document.querySelector(".js-replay").addEventListener("click", () => {
+    console.log("Replay");
+    window.location.href = `game.html?SessionId=${SessionId}&Restart=True`;
 });
 }
 
@@ -1229,6 +1235,12 @@ const init = () => {
     ListenToButton();
     socketio.on("B2F_device_disconnected", ShowDisconnect);
     socketio.on("B2F_device_reconnected", ShowReconnect);
+    if(replay == "PUT"){
+      const url = `http://${lanIP}/api/v1/old_tips/${SessionId}`;
+      handleData(url, AmountOldTipsLook, (error) => {
+        console.error("Error fetching tips:", error)
+      });
+    }
   }
   if (document.querySelector(".js-scorebord")) {
     GetSession();
