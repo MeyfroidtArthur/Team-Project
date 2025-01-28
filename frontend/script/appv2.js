@@ -70,7 +70,7 @@ const ShowSession = (data) => {
   difficulty = data.moeilijkheid;
   if (document.querySelector('.js-scorebord')) {
     console.log("Scoreboard");
-    const url = `http://${lanIP}/api/v1/scoreboard/${difficulty}`;
+    const url = `http://${lanIP}/api/v1/scoreboard/${difficulty}/${SessionId}`;
     handleData(url, ShowScores, (error) => {
       const scoreboard = document.querySelector(".js-scoreboard");
       scoreboard.innerHTML = "";
@@ -1176,7 +1176,7 @@ const ShowScores = (data) => {
   const scoreboard = document.querySelector(".js-scoreboard");
   let scoreresults = "";
   for (const score of data) {
-    scoreresults += `<tr class="table__row" data-score="${score.sessionID}"><td class="table__cell">${score.groepName}</td><td class="table__cell">${score.sessionDurationInMinSec}</td><td class="table__cell">${score.score}</td></tr>`
+    scoreresults += `<tr class="table__row" data-score="${score.sessionID}"><td class="table__cell">${score.groepName}</td><td class="table__cell">${score.sessionDurationInSeconds}</td><td class="table__cell">${score.score}</td></tr>`
   }
   scoreboard.innerHTML = scoreresults;
   const currentGame = document.querySelector(`[data-score="${SessionId}"]`);

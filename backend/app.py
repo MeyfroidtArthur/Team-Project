@@ -249,17 +249,17 @@ def post_score():
             "message": "Er is een interne fout opgetreden."
         }), 500
 
-@app.route(f"{endpoint}/scoreboard/<moeilijkheid>", methods=["GET"])
-def get_scoreboard(moeilijkheid):
+@app.route(f"{endpoint}/scoreboard/<moeilijkheid>/<id>", methods=["GET"])
+def get_scoreboard(moeilijkheid,id):
     def convert_seconds_to_min_sec(seconds):
         minutes = seconds // 60
         remaining_seconds = seconds % 60
         return f"{minutes}:{remaining_seconds:02}"
 
     # Assuming data is a list of dictionaries or objects
-    data = DataRepository.get_scores(moeilijkheid)
+    data = DataRepository.get_scores(moeilijkheid,id)
     for item in data:
-        item['sessionDurationInMinSec'] = convert_seconds_to_min_sec(item['sessionDurationInSeconds'])
+        item['sessionDurationInSeconds'] = convert_seconds_to_min_sec(item['sessionDurationInSeconds'])
     if data is not None:
         return jsonify(data), 200
     else:

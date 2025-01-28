@@ -70,9 +70,9 @@ class DataRepository:
         
     #scoreboard
     @staticmethod
-    def get_scores(moeilijkheid):
-        sql = "SELECT s.sessionID, s.groepName, TIMESTAMPDIFF(SECOND, s.starttijd, s.eindtijd) AS sessionDurationInSeconds, sum(gps.score) as score FROM GamesPerSession gps JOIN Sessions s ON gps.sessionID = s.sessionID where eindtijd is not null and moeilijkheid = %s group by sessionID order by score desc;"
-        params = [moeilijkheid]
+    def get_scores(moeilijkheid,id):
+        sql = "(SELECT s.sessionID, s.groepName, TIMESTAMPDIFF(SECOND, s.starttijd, s.eindtijd) AS sessionDurationInSeconds, SUM(gps.score) AS score FROM GamesPerSession gps JOIN Sessions s ON gps.sessionID = s.sessionID WHERE s.sessionID = %s AND s.eindtijd IS NOT NULL AND s.moeilijkheid = %s GROUP BY s.sessionID) UNION (SELECT s.sessionID, s.groepName, TIMESTAMPDIFF(SECOND, s.starttijd, s.eindtijd) AS sessionDurationInSeconds, SUM(gps.score) AS score FROM GamesPerSession gps JOIN Sessions s ON gps.sessionID = s.sessionID WHERE s.sessionID != %s AND s.eindtijd IS NOT NULL AND s.moeilijkheid = %s GROUP BY s.sessionID ORDER BY score DESC LIMIT %s) ORDER BY score DESC;"
+        params = [id,moeilijkheid,id,moeilijkheid,4]
         try:
             return Database.get_rows(sql, params)
         except Exception as e:
@@ -107,7 +107,7 @@ class DataRepository:
         sql = "UPDATE gamespersession SET score = %s WHERE sessionID = %s and gameID = %s"
         params = [score, sessionID, gameID]
         return Database.execute_sql(sql, params)
-
+    
     @staticmethod
     def delete_old_tips(sessionID, gameID, amount):
         print(amount)
