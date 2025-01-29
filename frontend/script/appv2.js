@@ -276,6 +276,7 @@ const StartTimer = () => {
 
 const MorseCode = (data) => {
   antwoord = data.antwoord.toLowerCase();
+  console.log(antwoord);
   const morse = document.querySelector(".js-morscode");
   morse.innerHTML = data.morse;
   dataget = true;

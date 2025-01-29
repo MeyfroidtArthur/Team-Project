@@ -23,6 +23,7 @@ class ConnectBluetooth:
 
         try:
             await client.start_notify(heart_rate_data, heart_rate_callback)
+            await asyncio.sleep(0.1)
         except (BleakError, OSError) as e:
             print(f"Error while reading heart rate for {device}: {e}")
             await self.handle_reconnection(device, client.address)
