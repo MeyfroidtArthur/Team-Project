@@ -16,7 +16,6 @@ class ConnectBluetooth:
             try:
                 heart_rate = data[1]
                 if heart_rate != self.device_dict[device]:
-                    print(f"Heart Rate for {device}: {heart_rate}")
                     self.socketio.emit('BF2_HeartRate', {'Device': device, 'Heart_rate': heart_rate})
                     self.device_dict[device] = heart_rate
             except Exception as e:
@@ -24,6 +23,7 @@ class ConnectBluetooth:
 
         try:
             await client.start_notify(heart_rate_data, heart_rate_callback)
+            await asyncio.sleep(0.1)
         except (BleakError, OSError) as e:
             print(f"Error while reading heart rate for {device}: {e}")
             await self.handle_reconnection(device, client.address)
@@ -84,7 +84,6 @@ class ConnectBluetooth:
         devices_info = {d['deviceID']: (d['macadres'], d['name']) for d in DataRepository.get_devices()}
         for device_id, device_info in devices_info.items():
             self.connect_devicesDic[device_id] = device_info[1]
-        print(self.connect_devicesDic)
         devices_to_connect = {d: devices_info[d] for d in devices['ConnectDevices']}
         heart_rate_data = "00002a37-0000-1000-8000-00805f9b34fb"
 
